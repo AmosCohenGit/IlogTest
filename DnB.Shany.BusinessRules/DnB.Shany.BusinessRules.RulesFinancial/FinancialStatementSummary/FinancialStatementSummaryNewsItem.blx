@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">97ff4df9-6533-462a-9b3e-5d521a213d85</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.RulesFinancial.FinancialStatementSummary</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">FinancialStatementSummaryNewsItem 2</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">administrator</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-12-18T06:43:42.9966043Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-12-13T12:32:08.3517901Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">hajajm</Author>
+    </Properties>
+    <Body><![CDATA[
+	]]></Body>
+  </Rule>
+</Rules>

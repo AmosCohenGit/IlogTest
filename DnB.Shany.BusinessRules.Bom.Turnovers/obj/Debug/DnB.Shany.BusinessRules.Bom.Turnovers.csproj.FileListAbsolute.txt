@@ -1,0 +1,2 @@
+C:\DevProjects\Shany\Shany-BackOffice_1_159_1\VS-2008\DnB.Shany.BusinessRules\DnB.Shany.BusinessRules.Bom.Turnovers\obj\Debug\ResolveAssemblyReference.cache
+C:\DevProjects\Shany\Main\VS-2008\DnB.Shany.BusinessRules\DnB.Shany.BusinessRules.Bom.Turnovers\obj\Debug\ResolveAssemblyReference.cache

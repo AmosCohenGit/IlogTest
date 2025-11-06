@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Ruleflow xmlns="http://schemas.ilog.com/Rules/7.0/Ruleflow">
+  <Properties>
+    <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">87338171-6333-49e4-88bb-a9390b3201e2</Uuid>
+    <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.RulesCourtHouse.CourtHouse</Package>
+    <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">LoadCaseToQueue</Name>
+    <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">rane</LastModificationAuthor>
+    <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-01-03T18:31:55.2057037Z</LastModificationDate>
+    <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-01-03T18:30:18.4080415Z</CreationDate>
+    <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">rane</Author>
+  </Properties>
+  <Body>
+    <TaskList>
+      <StartTask Identifier="StartTask" />
+      <StopTask Identifier="StopTask" />
+      <RuleTask Identifier="Rule Task1">
+        <RuleList>
+          <Rule Uuid="61132fa7-8d20-4269-93f2-00d818e989f7" />
+        </RuleList>
+      </RuleTask>
+    </TaskList>
+    <NodeList>
+      <TaskNode Task="StartTask" Identifier="startTaskNode1" />
+      <TaskNode Task="StopTask" Identifier="stopTaskNode1" />
+      <TaskNode Task="Rule Task1" Identifier="ruleTaskNode1" />
+    </NodeList>
+    <TransitionList>
+      <Transition Identifier="transition1" Source="startTaskNode1" Target="ruleTaskNode1" />
+      <Transition Identifier="transition2" Source="ruleTaskNode1" Target="stopTaskNode1" />
+    </TransitionList>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="ruleTaskNode1#Rectangle">-8,208,110,51.13671</Data>
+      <Data Name="ruleTaskNode1#TaskAnchors">{{boundsAnchor2;0,0;Top};{boundsAnchor3;0,0;Bottom}}</Data>
+      <Data Name="ruleTaskNode1#TaskName"><![CDATA[Rule Task1]]></Data>
+      <Data Name="ruleTaskNode1#ZOrder">2</Data>
+      <Data Name="startTaskNode1#Rectangle">32,96,32,32</Data>
+      <Data Name="startTaskNode1#TaskAnchors">{{boundsAnchor1;0,0;Bottom}}</Data>
+      <Data Name="startTaskNode1#ZOrder">0</Data>
+      <Data Name="stopTaskNode1#Rectangle">32,320,32,32</Data>
+      <Data Name="stopTaskNode1#TaskAnchors">{{boundsAnchor4;0,0;Top}}</Data>
+      <Data Name="stopTaskNode1#ZOrder">1</Data>
+      <Data Name="transition1#EndAnchorName"><![CDATA[boundsAnchor2]]></Data>
+      <Data Name="transition1#LinkPoints">{48.00555,129.0029;47.00884,207.0013}</Data>
+      <Data Name="transition1#LinkShapeType">Free</Data>
+      <Data Name="transition1#StartAnchorName"><![CDATA[boundsAnchor1]]></Data>
+      <Data Name="transition1#ZOrder">3</Data>
+      <Data Name="transition2#EndAnchorName"><![CDATA[boundsAnchor4]]></Data>
+      <Data Name="transition2#LinkPoints">{47.00884,260.1476;48,320}</Data>
+      <Data Name="transition2#LinkShapeType">Free</Data>
+      <Data Name="transition2#StartAnchorName"><![CDATA[boundsAnchor3]]></Data>
+      <Data Name="transition2#ZOrder">4</Data>
+    </ResourceSet>
+  </Resources>
+</Ruleflow>

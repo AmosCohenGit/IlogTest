@@ -1,0 +1,117 @@
+<?xml version="1.0"?>
+<Project Guid="359f6bfb-8b01-4ef3-b68e-7f1bb97bcb01" SccAuxPath="SAK" SccLocalPath="SAK" SccProjectName="SAK" SccProvider="SAK" xmlns="http://www.ilog.com/rules/visual_studio/7.0">
+  <Properties AssemblyName="DnB.Shany.BusinessRules.Rules" RulesetNamespace="" DefaultPackage="DnB.Shany.BusinessRules.Rules" RulesetName="ShanyRules" OutputType="ClassLibrary" PreBuildEvent="" PostBuildEvent="" RunPostBuildEvent="OnBuildSuccessful" AssemblyInfoTitle="" AssemblyInfoDescription="" AssemblyInfoConfiguration="" AssemblyInfoCompany="" AssemblyInfoProduct="" AssemblyInfoCopyright="" AssemblyInfoTrademark="" AssemblyInfoCulture="" AssemblyInfoVersion="1.0.0.0" AssemblyInfoDelaySign="False" AssemblyInfoKeyFile="..\..\DnB.Shany.Forms\DnB.Shany.Forms.Infrastructure\ShanyKey.snk" AssemblyInfoKeyName="">
+    <Build>
+      <Config Name="Debug" ExtractorPath="" DebugSymbols="True" TreatWarningsAsErrors="False" EmbedRuleProperties="True" />
+      <Config Name="Release" ExtractorPath="" DebugSymbols="False" TreatWarningsAsErrors="False" EmbedRuleProperties="True" />
+    </Build>
+    <RulesetParameters>
+      <RulesetParameter Name="Teststr" Type="System.String" Mode="Out" />
+      <RulesetParameter Name="NewsItemCreationParameters" Type="DnB.Shany.BusinessRules.Entities.NewsItemCreationParameters" Mode="InOut" />
+      <RulesetParameter Name="QueueRecord" Type="DnB.Shany.QueueManager.BusinessEntities.QueueRecord" Mode="InOut" />
+    </RulesetParameters>
+    <AutomaticVariables>
+      <Type Name="DnB.Shany.Application.BusinessEntities.Address" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.AddressBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.City" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+CompanySize" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+CompanySubType" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+CompanyType" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+GuardianStatus" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+InquiryStatus" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+LimitationStatus" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+MainStatus" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+PrimaryStatus" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyName" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyName_PickListField" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyName_PickListField+CompanyNameCategory" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyName_PickListField+ItemOrigin" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanySic" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyTradeRelations" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyTradeRelations+CompanyTradeRelationStatus" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyTradeRelationsBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.ContractorClassification" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.ContractorClassificationAmountLimit" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.ContractorClassificationAmountLimitBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.ContractorClassificationBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.EmployeesStatistics" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.EmployeesStatisticsBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField+Destination" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField+Essential" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField+EssentialType" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField+ItemOrigin" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField+NewsItemSubType" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField+NewsItemType" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField+Status" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField+SubOrigin" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField+SummaryB" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItemAnalystChapter" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItemAnalystChapterTranslation" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItemAnalystSectionDescription" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItemAnalystSectionDescriptionTranslation" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItemBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItemClassificationCategory" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItemClassificationCategoryTranslation" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItemClassificationSubCategory" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItemClassificationSubCategoryTranslation" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItemPartResponse" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItemResultsDS" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItemResultsDS+NewsItemSearchDataTable" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItemResultsDS+NewsItemSearchRow" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItemResultsDS+NewsItemSearchRowChangeEvent" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItemResultsDS+NewsItemSearchRowChangeEventHandler" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItemTranslation" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItemView" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Sic" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Sic2Digits" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Sic4Digits" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.SourceRecord_PickListField" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.StandingOrder" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Street" />
+    </AutomaticVariables>
+    <SynchronizationParameters>
+      <Section name="Project.General.Category">
+        <Parameter name="NewRuleFile" value="" />
+        <Parameter name="FactoryName" value="" />
+        <Parameter name="PublishingLanguage" value="en-US" />
+      </Section>
+      <Section name="JavaRuleTeamServer">
+        <Parameter name="TeamServerURL" value="" />
+        <Parameter name="DataSource" value="" />
+        <Parameter name="ProjectName" value="" />
+      </Section>
+      <Section name="FileSystemTeamServer">
+        <Parameter name="Directory" value="" />
+      </Section>
+      <Section name="WindowsSharePointTeamServer">
+        <Parameter name="SiteURL" value="" />
+        <Parameter name="DocumentLibrary" value="" />
+      </Section>
+    </SynchronizationParameters>
+  </Properties>
+  <References>
+    <Reference Name="DnB.Shany.BusinessRules.IlogExtentions" AssemblyName="DnB.Shany.BusinessRules.IlogExtentions" Project="618e4938-5177-4e16-8308-2dd001d791e9" Private="True" />
+    <Reference Name="DnB.Shany.BusinessRules.Bom.Rules" AssemblyName="DnB.Shany.BusinessRules.Bom.Rules" HintPath="..\..\Shared\Shany\DnB.Shany.BusinessRules.Bom.Rules.dll" />
+  </References>
+  <Files>
+    <File Path="Address\Address.rfx" BuildAction="Compile" />
+    <File Path="Address\AddressSendNewsItem.dtx" BuildAction="Compile" />
+    <File Path="CompanyName\CompanyName.rfx" BuildAction="Compile" />
+    <File Path="CompanyName\CompanyNameSendNewsItem.dtx" BuildAction="Compile" />
+    <File Path="Customers\CustomersNewsItemsToCustomer.dtx" BuildAction="Compile" />
+    <File Path="Customers\CustomersNewsItemsToCustomer.rfx" BuildAction="Compile" />
+    <File Path="Customers\CustomersNewsItemsToProvider.dtx" BuildAction="Compile" />
+    <File Path="Customers\CustomersNewsItemsToProvider.rfx" BuildAction="Compile" />
+    <File Path="EmployeesStatistics\TotalEmployeesChanged.dtx" BuildAction="Compile" />
+    <File Path="EmployeesStatistics\TotalEmployeesChanged.rfx" BuildAction="Compile" />
+    <File Path="NewsItem\NewsItemPendingChanged.dtx" BuildAction="Compile" />
+    <File Path="NewsItem\NewsItemPendingChanged.rfx" BuildAction="Compile" />
+    <File Path="StandingOrder\SetAmountToDisplay.dtx" BuildAction="Compile" />
+    <File Path="StandingOrder\SetAmountToDisplay.rfx" BuildAction="Compile" />
+  </Files>
+</Project>

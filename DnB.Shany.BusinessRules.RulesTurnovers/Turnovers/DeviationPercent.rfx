@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Ruleflow xmlns="http://schemas.ilog.com/Rules/7.0/Ruleflow">
+  <Properties>
+    <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2e9b0e29-c291-4366-91a1-f534297ccb86</Uuid>
+    <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.RulesTurnovers.Turnovers</Package>
+    <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DeviationPercent</Name>
+    <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">rane</LastModificationAuthor>
+    <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-10-12T15:34:47.5213025Z</LastModificationDate>
+    <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-10-12T13:57:25.2203627Z</CreationDate>
+    <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">rane</Author>
+  </Properties>
+  <Body>
+    <TaskList>
+      <StartTask Identifier="StartTask" />
+      <StopTask Identifier="StopTask" />
+      <RuleTask Identifier="Rule Task1">
+        <RuleList>
+          <Rule Uuid="fb03d662-fc4a-4dae-91e3-1e87a3966a79" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Rule Task2">
+        <RuleList>
+          <Rule Uuid="d9af66f2-7971-4fba-8f23-87c53c44bcfe" />
+        </RuleList>
+      </RuleTask>
+    </TaskList>
+    <NodeList>
+      <TaskNode Task="StartTask" Identifier="startTaskNode1" />
+      <TaskNode Task="StopTask" Identifier="stopTaskNode1" />
+      <TaskNode Task="Rule Task1" Identifier="ruleTaskNode1" />
+      <TaskNode Task="Rule Task2" Identifier="ruleTaskNode2" />
+    </NodeList>
+    <TransitionList>
+      <Transition Identifier="transition1" Source="startTaskNode1" Target="ruleTaskNode1" />
+      <Transition Identifier="transition2" Source="ruleTaskNode1" Target="ruleTaskNode2" />
+      <Transition Identifier="transition3" Source="ruleTaskNode2" Target="stopTaskNode1" />
+    </TransitionList>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="ruleTaskNode1#Rectangle">-16,192,110,51.13671</Data>
+      <Data Name="ruleTaskNode1#TaskAnchors">{{boundsAnchor2;0,0;Top};{boundsAnchor3;0,0;Bottom}}</Data>
+      <Data Name="ruleTaskNode1#TaskName"><![CDATA[Rule Task1]]></Data>
+      <Data Name="ruleTaskNode1#ZOrder">2</Data>
+      <Data Name="ruleTaskNode2#Rectangle">-16,312,110,51.13671</Data>
+      <Data Name="ruleTaskNode2#TaskAnchors">{{boundsAnchor4;0,0;Top};{boundsAnchor5;0,0;Bottom}}</Data>
+      <Data Name="ruleTaskNode2#TaskName"><![CDATA[Rule Task2]]></Data>
+      <Data Name="ruleTaskNode2#ZOrder">3</Data>
+      <Data Name="startTaskNode1#Rectangle">26,79,32,32</Data>
+      <Data Name="startTaskNode1#TaskAnchors">{{boundsAnchor1;0,0;Bottom}}</Data>
+      <Data Name="startTaskNode1#ZOrder">0</Data>
+      <Data Name="stopTaskNode1#Rectangle">24,464,32,32</Data>
+      <Data Name="stopTaskNode1#TaskAnchors">{{boundsAnchor6;0,0;Top}}</Data>
+      <Data Name="stopTaskNode1#ZOrder">1</Data>
+      <Data Name="transition1#EndAnchorName"><![CDATA[boundsAnchor2]]></Data>
+      <Data Name="transition1#LinkPoints">{42.00557,112.0028;39.00885,191.0013}</Data>
+      <Data Name="transition1#LinkShapeType">Free</Data>
+      <Data Name="transition1#StartAnchorName"><![CDATA[boundsAnchor1]]></Data>
+      <Data Name="transition1#ZOrder">4</Data>
+      <Data Name="transition2#EndAnchorName"><![CDATA[boundsAnchor4]]></Data>
+      <Data Name="transition2#LinkPoints">{39.00885,244.1476;39.00885,311.0013}</Data>
+      <Data Name="transition2#LinkShapeType">Free</Data>
+      <Data Name="transition2#StartAnchorName"><![CDATA[boundsAnchor3]]></Data>
+      <Data Name="transition2#ZOrder">5</Data>
+      <Data Name="transition3#EndAnchorName"><![CDATA[boundsAnchor6]]></Data>
+      <Data Name="transition3#LinkPoints">{39.00884,364.1475;40,464}</Data>
+      <Data Name="transition3#LinkShapeType">Free</Data>
+      <Data Name="transition3#StartAnchorName"><![CDATA[boundsAnchor5]]></Data>
+      <Data Name="transition3#ZOrder">6</Data>
+    </ResourceSet>
+  </Resources>
+</Ruleflow>

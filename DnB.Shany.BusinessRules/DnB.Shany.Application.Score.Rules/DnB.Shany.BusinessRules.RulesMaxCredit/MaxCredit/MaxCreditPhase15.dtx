@@ -1,0 +1,246 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.RulesMaxCredit.MaxCredit</brprop:Package>
+    <brprop:LastModificationAuthor>adiy</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2012-11-22T15:14:22.944981Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2011-04-26T12:56:30.8523573Z</brprop:CreationDate>
+    <brprop:Author>rane</brprop:Author>
+    <brprop:Name>MaxCreditPhase15</brprop:Name>
+    <brprop:Uuid>e370881f-e84e-4b33-8986-5d67fd7f430f</brprop:Uuid>
+    <Locale xmlns="http://schemas.ilog.com/Rules/1.1/Properties">en_US</Locale>
+  </Properties>
+  <Body>
+    <Properties>
+      <Property Name="Check.Gap">false</Property>
+      <Property Name="Check.Overlap">false</Property>
+    </Properties>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the row num of the after of the max credit before after entity pair is <an object>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the max credit before after entity pair is not null and the after of the max credit before after entity pair is recomanded max credit defined is <an object>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C5">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the recomanded max credit of the after of the max credit before after entity pair is more than 0 is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C6">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[IsMDofMC ( the company score , the company score statistics , the company ) is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set Teststr to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A5">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the row num of the after of the max credit before after entity pair to <a number>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A6">
+          <ExpressionDefinition>
+            <Text><![CDATA[SetBasicMaxCredit ( <a max credit> , <a max credit> , <a company score> , <a max credit definition> , <a score model definition> )]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A3">
+          <ExpressionDefinition>
+            <Text><![CDATA[SetTemplate ( NewsItemCreationParameters , <a string> )]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[SetRecomendedMaxCreditToNull ( <a max credit> )]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C1">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[11]]></Param>
+          </Expression>
+          <Partition DefId="C4">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <ActionSet>
+                <Action DefId="A1">
+                  <Expression>
+                    <Param><![CDATA["15_1"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A5">
+                  <Expression>
+                    <Param><![CDATA[10]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A2">
+                  <Expression>
+                    <Param><![CDATA[the after of the max credit before after entity pair]]></Param>
+                  </Expression>
+                </Action>
+              </ActionSet>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C5">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["15_2"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A5">
+                      <Expression>
+                        <Param><![CDATA[11]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA[the after of the max credit before after entity pair]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C6">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA["15_3"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A5">
+                          <Expression>
+                            <Param><![CDATA[12]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A3">
+                          <Expression>
+                            <Param><![CDATA["NoSufficientData"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A2">
+                          <Expression>
+                            <Param><![CDATA[the after of the max credit before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA["15_4"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A5">
+                          <Expression>
+                            <Param><![CDATA[13]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A6">
+                          <Expression>
+                            <Param><![CDATA[the after of the max credit before after entity pair]]></Param>
+                            <Param><![CDATA[the before of the max credit before after entity pair]]></Param>
+                            <Param><![CDATA[the company score]]></Param>
+                            <Param><![CDATA[the max credit definition]]></Param>
+                            <Param><![CDATA[the score model definition]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A3">
+                          <Expression>
+                            <Param><![CDATA["DefualtCreditLine"]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[Test String]]></Data>
+      <Data Name="Definitions(A1)#TextAlign">Center</Data>
+      <Data Name="Definitions(A1)#Width">78</Data>
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[צא ללא הצגת אשראי]]></Data>
+      <Data Name="Definitions(A2)#TextAlign">Center</Data>
+      <Data Name="Definitions(A3)#HeaderText"><![CDATA[קבע תבנית משפט]]></Data>
+      <Data Name="Definitions(A3)#TextAlign">Center</Data>
+      <Data Name="Definitions(A5)#HeaderText"><![CDATA[קבע מספר שורה]]></Data>
+      <Data Name="Definitions(A5)#TextAlign">Center</Data>
+      <Data Name="Definitions(A5)#Width">77</Data>
+      <Data Name="Definitions(A6)#HeaderText"><![CDATA[קבע מקס קרדיט בסיסי]]></Data>
+      <Data Name="Definitions(A6)#Width">642</Data>
+      <Data Name="Definitions(A6)[0]#HeaderText"><![CDATA[current max credit]]></Data>
+      <Data Name="Definitions(A6)[1]#HeaderText"><![CDATA[former max credit]]></Data>
+      <Data Name="Definitions(A6)[2]#HeaderText"><![CDATA[a company score]]></Data>
+      <Data Name="Definitions(A6)[3]#HeaderText"><![CDATA[a max credit definition]]></Data>
+      <Data Name="Definitions(A6)[4]#HeaderText"><![CDATA[a score model definition]]></Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[מספר שורה]]></Data>
+      <Data Name="Definitions(C1)#TextAlign">Center</Data>
+      <Data Name="Definitions(C1)#Width">64</Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[ MC האם מוגדר]]></Data>
+      <Data Name="Definitions(C4)#TextAlign">Center</Data>
+      <Data Name="Definitions(C4)#Width">92</Data>
+      <Data Name="Definitions(C5)#HeaderText"><![CDATA[מאפס גדול MC האם]]></Data>
+      <Data Name="Definitions(C5)#TextAlign">Center</Data>
+      <Data Name="Definitions(C5)#Width">109</Data>
+      <Data Name="Definitions(C6)#HeaderText"><![CDATA[?MC של MD האם מתקיים]]></Data>
+      <Data Name="Definitions(C6)#TextAlign">Center</Data>
+      <Data Name="Definitions(C6)#Width">149</Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

@@ -1,0 +1,236 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.RulesCompany.BankOfIsrael</brprop:Package>
+    <brprop:LastModificationAuthor>Administrator</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2021-06-06T16:07:07.3350569Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2010-01-10T09:55:40.6018137Z</brprop:CreationDate>
+    <brprop:Author>adiy</brprop:Author>
+    <brprop:Name>DeleteSevereAccountLimitation</brprop:Name>
+    <brprop:Uuid>aefdd6ec-f6ae-4dcc-89ff-acfd6e0bd80f</brprop:Uuid>
+    <Locale xmlns="http://schemas.ilog.com/Rules/1.1/Properties">en_US</Locale>
+  </Properties>
+  <Body>
+    <Properties>
+      <Property Name="Check.Gap">false</Property>
+      <Property Name="Check.Overlap">false</Property>
+    </Properties>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the before of  the severe limitation history before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C4">
+          <ExpressionDefinition>
+            <Text><![CDATA[the company is limitation end date defined is <an object>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the limitation status of the company is not one of {the PickList Key for entityType "Company"  and field "LimitationStatus" when the Value of the field is "הוגבלה בעבר" , the PickList Key for entityType "Company"  and field "LimitationStatus" when the Value of the field is "ביטול הגבלה חמורה"} is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the limitation end date of the before of the severe limitation history before after entity pair is before Today is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A5">
+          <ExpressionDefinition>
+            <Text><![CDATA[set Teststr to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the limitation status of the company to the PickList Key for entityType "Company"  and field "LimitationStatus" when the Value of the field is <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the status of the before of the severe limitation history before after entity pair to the PickList Key for entityType "SevereLimitationHistory" and field "Status" when the Value of the field is <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A3">
+          <ExpressionDefinition>
+            <Text><![CDATA[Send the news item received in 'NewsItemCreationParameters' with the Template Name <a string> ,Title : <a string> + the PickList Value for the company of 'NewsItemCreationParameters'  and field "CompanyType"     , Status : <a status> , Item Origin : <an item origin> , Summary : <a string> , Essential : <an essential> ,Essential Type <an essential type> , Article summary : <a string> To Destination <a destination> , Relate it to the company of 'NewsItemCreationParameters',SummaryA "הגבלה חמורה"]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C1">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C4">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C2">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C3">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A5">
+                          <Expression>
+                            <Param><![CDATA["1"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA["הוגבלה בעבר"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A2">
+                          <Expression>
+                            <Param><![CDATA["תום הגבלה חמורה"]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A5">
+                          <Expression>
+                            <Param><![CDATA["2"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA["ביטול הגבלה חמורה"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A2">
+                          <Expression>
+                            <Param><![CDATA["ביטול הגבלה חמורה"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A3">
+                          <Expression>
+                            <Param><![CDATA["NewsItemTemplate_SevereLimitationDeleted"]]></Param>
+                            <Param><![CDATA["ביטול הגבלה חמורה של "]]></Param>
+                            <Param><![CDATA[Status_Auto]]></Param>
+                            <Param><![CDATA[ItemOrigin_RobotBankIsrael]]></Param>
+                            <Param><![CDATA["ביטול הגבלה חמורה של " + the PickList Value for the company of 'NewsItemCreationParameters' and field "CompanyType"]]></Param>
+                            <Param><![CDATA[Essential_Essential]]></Param>
+                            <Param><![CDATA[EssentialType_Negative]]></Param>
+                            <Param><![CDATA[""]]></Param>
+                            <Param><![CDATA[Destination_External]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                  </Partition>
+                </Condition>
+                <Condition>
+                  <Expression />
+                  <Partition DefId="C3">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A5">
+                          <Expression>
+                            <Param><![CDATA["3"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A1">
+                          <Expression />
+                        </Action>
+                        <Action DefId="A2">
+                          <Expression>
+                            <Param><![CDATA["תום הגבלה חמורה"]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A5">
+                          <Expression>
+                            <Param><![CDATA["4"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A1">
+                          <Expression />
+                        </Action>
+                        <Action DefId="A2">
+                          <Expression>
+                            <Param><![CDATA["ביטול הגבלה חמורה"]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet>
+            <Action DefId="A5">
+              <Expression>
+                <Param><![CDATA["5"]]></Param>
+              </Expression>
+            </Action>
+          </ActionSet>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[Company Limitation Status]]></Data>
+      <Data Name="Definitions(A1)#Width">147</Data>
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[Strict Limitation Status]]></Data>
+      <Data Name="Definitions(A3)#HeaderText"><![CDATA[Create News Item]]></Data>
+      <Data Name="Definitions(A3)#Width">530</Data>
+      <Data Name="Definitions(A3)[0]#HeaderText"><![CDATA[Template Name]]></Data>
+      <Data Name="Definitions(A3)[1]#HeaderText"><![CDATA[Title]]></Data>
+      <Data Name="Definitions(A3)[2]#HeaderText"><![CDATA[Status]]></Data>
+      <Data Name="Definitions(A3)[3]#HeaderText"><![CDATA[Item Origin]]></Data>
+      <Data Name="Definitions(A3)[4]#HeaderText"><![CDATA[Summary]]></Data>
+      <Data Name="Definitions(A3)[5]#HeaderText"><![CDATA[Essential]]></Data>
+      <Data Name="Definitions(A3)[6]#HeaderText"><![CDATA[Essential Type]]></Data>
+      <Data Name="Definitions(A3)[7]#HeaderText"><![CDATA[Article Summary]]></Data>
+      <Data Name="Definitions(A3)[8]#HeaderText"><![CDATA[Destination]]></Data>
+      <Data Name="Definitions(A5)#HeaderText"><![CDATA[Teststr]]></Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[Before Entity Exists]]></Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[limitation status Not Deleted]]></Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[End Limitation]]></Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

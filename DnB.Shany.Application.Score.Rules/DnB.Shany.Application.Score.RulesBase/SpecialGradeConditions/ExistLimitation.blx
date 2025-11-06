@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">d971dae4-11f8-4c77-b53e-c000edc6aaa0</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.SpecialGradeConditions</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">ExistLimitation</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-07-17T15:26:41.9209461Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-03-22T08:43:52.5296505Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- (the company legal status of the company score statistics is not one of { the PickList Key for entityType 
+			"CompanyScoreStatistics" and field "CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the 
+			PickList Key for entityType "CompanyScoreStatistics" and field "CompanyLegalStatus" when the Value of the field is 
+			"סיווג לא רלוונטי" })
+			- the company score statistics is acountlimitation exists is true
+		- (the acountlimitation valid count of the company score statistics is  more than 0)
+
+		- the after of  the company score before after entity pair is final grade defined is true 
+		- the final grade of the after of the company score before after entity pair is more than 15
+		
+
+
+
+then 
+set Teststr to "BankAccountExists";
+AddExtraCalculationToScoreStatistics ( sectionKey = "DnB.Shany.BusinessRules.Score.RulesBase.SpecialGradeConditions.BankAccountExists" , GradeBeforeExtraCalculation = the final grade of the after of the company score before after entity pair ,GradeAfterExtraCalculation = 15, Company = the company , CompanyScore = the after of the company score before after entity pair, CompanyScoreStatistics = the company  score statistics, ShanyScoreExtraCalculationsResult =   ShanyScoreExtraCalculationsResult); 
+set the final grade of the after of the company score before after entity pair to 15;]]></Body>
+  </Rule>
+</Rules>

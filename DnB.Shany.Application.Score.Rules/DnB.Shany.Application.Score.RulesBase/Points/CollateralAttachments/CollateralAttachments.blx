@@ -1,0 +1,177 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">6e9b7025-cac5-431f-9016-d5c018a2da27</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.Points.CollateralAttachments</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CollateralAttachments</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-05-08T12:37:34.1592705Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-30T10:04:47.0641996Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" and field 				"CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType "CompanyScoreStatistics" and field 			"CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" }
+		- (the after of the company score before after entity pair is auto rank defined is false or (the after of the company score before after entity pair is auto rank defined is true
+and the auto rank of the after of the company score before after entity pair is not one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NQ", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NA", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "MD"}) is true)
+		- ( ( the company score statistics is collateral attachments not limitaed count defined is true and  
+            the collateral attachments not limitaed count of the company score statistics is 0 ) 
+          or 
+			( the company score statistics is collateral attachments not limitaed count defined is false ) ) ,
+then 
+AddPointsToCompany(SectionKey= "CollateralAttachments" , Company= the company , CompanyScore= the after of the company score before after entity pair , Points= 102 , ShanyScorePointsResult=  ShanyScorePointsResult  ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">63a9c10e-d94e-4060-a5ee-62ed27bf7986</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.Points.CollateralAttachments</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CollateralAttachments2</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-05-08T12:37:34.1592705Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-30T10:05:05.7480678Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" and field 				"CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType "CompanyScoreStatistics" and field 			"CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" }
+		- (the after of the company score before after entity pair is auto rank defined is false or (the after of the company score before after entity pair is auto rank defined is true
+and the auto rank of the after of the company score before after entity pair is not one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NQ", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NA", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "MD"}) is true)
+		- the company score statistics is collateral attachments not limitaed count defined is true 
+        - the collateral attachments not limitaed count of the company score statistics is 1 ,
+then 
+AddPointsToCompany(SectionKey= "CollateralAttachments" , Company= the company , CompanyScore= the after of the company score before after entity pair , Points= 81 , ShanyScorePointsResult=  ShanyScorePointsResult  ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">8a9e224f-2272-450e-b0f8-c035444928ab</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.Points.CollateralAttachments</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CollateralAttachments3</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-05-08T12:37:34.1592705Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-30T10:05:17.1162045Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" and field 				"CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType "CompanyScoreStatistics" and field 			"CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" }
+		- (the after of the company score before after entity pair is auto rank defined is false or (the after of the company score before after entity pair is auto rank defined is true
+and the auto rank of the after of the company score before after entity pair is not one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NQ", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NA", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "MD"}) is true)
+		- the company score statistics is collateral attachments not limitaed count defined is true 
+        - the collateral attachments not limitaed count of the company score statistics is 2 ,
+then 
+AddPointsToCompany(SectionKey= "CollateralAttachments" , Company= the company , CompanyScore= the after of the company score before after entity pair , Points= 69 , ShanyScorePointsResult=  ShanyScorePointsResult  ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">3af1560d-8539-457a-8c27-222599113f12</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.Points.CollateralAttachments</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CollateralAttachments4</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-05-08T12:37:34.1592705Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-30T10:05:26.3811309Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" and field 				"CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType "CompanyScoreStatistics" and field 			"CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" }
+		- (the after of the company score before after entity pair is auto rank defined is false or (the after of the company score before after entity pair is auto rank defined is true
+and the auto rank of the after of the company score before after entity pair is not one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NQ", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NA", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "MD"}) is true)
+		- the company score statistics is collateral attachments not limitaed count defined is true 
+        - the collateral attachments not limitaed count of the company score statistics is more than 2 
+		- the collateral attachments not limitaed count of the company score statistics is  less than 7,
+then 
+AddPointsToCompany(SectionKey= "CollateralAttachments" , Company= the company , CompanyScore= the after of the company score before after entity pair , Points= 62 , ShanyScorePointsResult=  ShanyScorePointsResult  ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">cb685aab-6e23-4573-a3a0-39cb60af5063</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.Points.CollateralAttachments</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CollateralAttachments5</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-05-08T12:37:34.1592705Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-30T10:06:22.2227145Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" and field 				"CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType "CompanyScoreStatistics" and field 			"CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" }
+		- (the after of the company score before after entity pair is auto rank defined is false or (the after of the company score before after entity pair is auto rank defined is true
+and the auto rank of the after of the company score before after entity pair is not one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NQ", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NA", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "MD"}) is true)
+		- the company score statistics is collateral attachments not limitaed count defined is true 
+        - the collateral attachments not limitaed count of the company score statistics is more than 6 
+		- the collateral attachments not limitaed count of the company score statistics is  less than 12 ,
+then 
+AddPointsToCompany(SectionKey= "CollateralAttachments" , Company= the company , CompanyScore= the after of the company score before after entity pair , Points= 43 , ShanyScorePointsResult=  ShanyScorePointsResult  ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">d78f8975-af50-4547-9e28-98c3dc298c16</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.Points.CollateralAttachments</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CollateralAttachments6</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-05-08T12:37:34.1592705Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-30T10:06:55.2000119Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" and field 				"CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType "CompanyScoreStatistics" and field 			"CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" }
+		- (the after of the company score before after entity pair is auto rank defined is false or (the after of the company score before after entity pair is auto rank defined is true
+and the auto rank of the after of the company score before after entity pair is not one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NQ", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NA", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "MD"}) is true)
+		- the company score statistics is collateral attachments not limitaed count defined is true 
+        - the collateral attachments not limitaed count of the company score statistics is more than 11 
+		- the collateral attachments not limitaed count of the company score statistics is  less than 16 ,
+then 
+AddPointsToCompany(SectionKey= "CollateralAttachments" , Company= the company , CompanyScore= the company score , Points= 11 , ShanyScorePointsResult=  ShanyScorePointsResult  ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">5db1a458-5bca-403b-bf84-e0bfce866345</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.Points.CollateralAttachments</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CollateralAttachments7</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-05-08T12:37:34.1592705Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-30T10:07:04.9769895Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" and field 				"CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType "CompanyScoreStatistics" and field 			"CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" }
+		- (the after of the company score before after entity pair is auto rank defined is false or (the after of the company score before after entity pair is auto rank defined is true
+and the auto rank of the after of the company score before after entity pair is not one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NQ", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NA",the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "MD"}) is true)
+		-( the company score statistics is collateral attachments1 years count defined is false
+		or (the company score statistics is collateral attachments1 years count defined is true
+		and the collateral attachments1 years count of the company score statistics is more than -1
+and the collateral attachments1 years count of the company score statistics is less than 3))
+,
+then 
+AddPointsToCompany(SectionKey= "CollateralAttachments" , Company= the company , CompanyScore= the after of the company score before after entity pair , Points= 11 , ShanyScorePointsResult=  ShanyScorePointsResult  ) ;]]></Body>
+  </Rule>
+</Rules>

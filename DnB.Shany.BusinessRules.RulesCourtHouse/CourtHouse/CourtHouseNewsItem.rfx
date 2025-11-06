@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Ruleflow xmlns="http://schemas.ilog.com/Rules/7.0/Ruleflow">
+  <Properties>
+    <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2afb5e78-9d73-48cc-915b-cab044eb9421</Uuid>
+    <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.RulesCourtHouse.CourtHouse</Package>
+    <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CourtHouseNewsItem</Name>
+    <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">administrator</LastModificationAuthor>
+    <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2013-07-10T12:51:54.2920188Z</LastModificationDate>
+    <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2013-07-10T12:50:33.9057341Z</CreationDate>
+    <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">administrator</Author>
+  </Properties>
+  <Body>
+    <TaskList>
+      <StartTask Identifier="StartTask" />
+      <StopTask Identifier="StopTask" />
+      <RuleTask Identifier="CaseSide NewsItem Task1">
+        <RuleList>
+          <Rule Uuid="8e3908d2-2139-4622-b3d1-b82893a84643" />
+        </RuleList>
+      </RuleTask>
+    </TaskList>
+    <NodeList>
+      <TaskNode Task="StartTask" Identifier="startTaskNode1" />
+      <TaskNode Task="StopTask" Identifier="stopTaskNode1" />
+      <TaskNode Task="CaseSide NewsItem Task1" Identifier="ruleTaskNode1" />
+    </NodeList>
+    <TransitionList>
+      <Transition Identifier="transition1" Source="startTaskNode1" Target="ruleTaskNode1" />
+      <Transition Identifier="transition2" Source="ruleTaskNode1" Target="stopTaskNode1" />
+    </TransitionList>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="ruleTaskNode1#Rectangle">-248,216,120,68.20702</Data>
+      <Data Name="ruleTaskNode1#TaskAnchors">{{boundsAnchor2;-9.593025E-05,0.001551659;Top};{boundsAnchor3;-9.593026E-05,0.001449495;Bottom}}</Data>
+      <Data Name="ruleTaskNode1#TaskName"><![CDATA[CaseSide NewsItem Task1]]></Data>
+      <Data Name="ruleTaskNode1#ZOrder">2</Data>
+      <Data Name="startTaskNode1#Rectangle">-221,119,32,32</Data>
+      <Data Name="startTaskNode1#TaskAnchors">{{boundsAnchor1;-0.0001640335,0.0005942849;Bottom}}</Data>
+      <Data Name="startTaskNode1#ZOrder">0</Data>
+      <Data Name="stopTaskNode1#Rectangle">-224,304,32,32</Data>
+      <Data Name="stopTaskNode1#TaskAnchors">{{boundsAnchor4;0,0;Top}}</Data>
+      <Data Name="stopTaskNode1#ZOrder">1</Data>
+      <Data Name="transition1#EndAnchorName"><![CDATA[boundsAnchor2]]></Data>
+      <Data Name="transition1#LinkPoints">{-205,152.0231;-205,183.5116;-188,183.5116;-188,215.1172}</Data>
+      <Data Name="transition1#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition1#StartAnchorName"><![CDATA[boundsAnchor1]]></Data>
+      <Data Name="transition1#ZOrder">3</Data>
+      <Data Name="transition2#EndAnchorName"><![CDATA[boundsAnchor4]]></Data>
+      <Data Name="transition2#LinkPoints">{-188,285.3098;-188,294.6667;-208,294.6667;-208,304}</Data>
+      <Data Name="transition2#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition2#StartAnchorName"><![CDATA[boundsAnchor3]]></Data>
+      <Data Name="transition2#ZOrder">4</Data>
+    </ResourceSet>
+  </Resources>
+</Ruleflow>

@@ -1,0 +1,398 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.Rules.StandingOrder</brprop:Package>
+    <brprop:LastModificationAuthor>meirr</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2012-03-18T09:27:04.5255549Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2011-08-01T17:15:55.1921304Z</brprop:CreationDate>
+    <brprop:Author>rane</brprop:Author>
+    <brprop:Name>SetAmountToDisplay</brprop:Name>
+    <brprop:Uuid>73b3138f-b78f-4bba-b830-babaf55bb2b5</brprop:Uuid>
+  </Properties>
+  <Body>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C5">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the standing order is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the amount of the standing order is between <min> and <max>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the amount of the standing order is at least <a number>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set Teststr to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the amount to display of the standing order to the PickList Key for entityType "StandingOrder" and field "AmountToDisplay" when the Value of the field is <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A3">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the amount to news item of the standing order to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C5">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[1]]></Param>
+                <Param><![CDATA[999]]></Param>
+              </Expression>
+              <ActionSet>
+                <Action DefId="A1">
+                  <Expression>
+                    <Param><![CDATA["1"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A2">
+                  <Expression>
+                    <Param><![CDATA["1-999"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A3">
+                  <Expression>
+                    <Param><![CDATA["1-999"]]></Param>
+                  </Expression>
+                </Action>
+              </ActionSet>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[1000]]></Param>
+                <Param><![CDATA[4999]]></Param>
+              </Expression>
+              <ActionSet>
+                <Action DefId="A1">
+                  <Expression>
+                    <Param><![CDATA["2"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A2">
+                  <Expression>
+                    <Param><![CDATA["1,000-4,999"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A3">
+                  <Expression>
+                    <Param><![CDATA["1,000-4,999"]]></Param>
+                  </Expression>
+                </Action>
+              </ActionSet>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[5000]]></Param>
+                <Param><![CDATA[9999]]></Param>
+              </Expression>
+              <ActionSet>
+                <Action DefId="A1">
+                  <Expression>
+                    <Param><![CDATA["3"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A2">
+                  <Expression>
+                    <Param><![CDATA["5,000-9,999"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A3">
+                  <Expression>
+                    <Param><![CDATA["5,000-9,999"]]></Param>
+                  </Expression>
+                </Action>
+              </ActionSet>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[10000]]></Param>
+                <Param><![CDATA[14999]]></Param>
+              </Expression>
+              <ActionSet>
+                <Action DefId="A1">
+                  <Expression>
+                    <Param><![CDATA["4"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A2">
+                  <Expression>
+                    <Param><![CDATA["10,000-14,999"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A3">
+                  <Expression>
+                    <Param><![CDATA["10,000-14,999"]]></Param>
+                  </Expression>
+                </Action>
+              </ActionSet>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[15000]]></Param>
+                <Param><![CDATA[19999]]></Param>
+              </Expression>
+              <ActionSet>
+                <Action DefId="A1">
+                  <Expression>
+                    <Param><![CDATA["5"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A2">
+                  <Expression>
+                    <Param><![CDATA["15,000-19,999"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A3">
+                  <Expression>
+                    <Param><![CDATA["15,000-19,999"]]></Param>
+                  </Expression>
+                </Action>
+              </ActionSet>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[20000]]></Param>
+                <Param><![CDATA[24999]]></Param>
+              </Expression>
+              <ActionSet>
+                <Action DefId="A1">
+                  <Expression>
+                    <Param><![CDATA["6"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A2">
+                  <Expression>
+                    <Param><![CDATA["20,000-24,999"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A3">
+                  <Expression>
+                    <Param><![CDATA["20,000-24,999"]]></Param>
+                  </Expression>
+                </Action>
+              </ActionSet>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[25000]]></Param>
+                <Param><![CDATA[29999]]></Param>
+              </Expression>
+              <ActionSet>
+                <Action DefId="A1">
+                  <Expression>
+                    <Param><![CDATA["7"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A2">
+                  <Expression>
+                    <Param><![CDATA["25,000-29,999"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A3">
+                  <Expression>
+                    <Param><![CDATA["25,000-29,999"]]></Param>
+                  </Expression>
+                </Action>
+              </ActionSet>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[30000]]></Param>
+                <Param><![CDATA[34999]]></Param>
+              </Expression>
+              <ActionSet>
+                <Action DefId="A1">
+                  <Expression>
+                    <Param><![CDATA["8"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A2">
+                  <Expression>
+                    <Param><![CDATA["30,000-34,999"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A3">
+                  <Expression>
+                    <Param><![CDATA["30,000-34,999"]]></Param>
+                  </Expression>
+                </Action>
+              </ActionSet>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[35000]]></Param>
+                <Param><![CDATA[39999]]></Param>
+              </Expression>
+              <ActionSet>
+                <Action DefId="A1">
+                  <Expression>
+                    <Param><![CDATA["9"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A2">
+                  <Expression>
+                    <Param><![CDATA["35,000-39,999"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A3">
+                  <Expression>
+                    <Param><![CDATA["35,000-39,999"]]></Param>
+                  </Expression>
+                </Action>
+              </ActionSet>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[40000]]></Param>
+                <Param><![CDATA[44999]]></Param>
+              </Expression>
+              <ActionSet>
+                <Action DefId="A1">
+                  <Expression>
+                    <Param><![CDATA["10"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A2">
+                  <Expression>
+                    <Param><![CDATA["40,000-44,999"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A3">
+                  <Expression>
+                    <Param><![CDATA["40,000-44,999"]]></Param>
+                  </Expression>
+                </Action>
+              </ActionSet>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[45000]]></Param>
+                <Param><![CDATA[49999]]></Param>
+              </Expression>
+              <ActionSet>
+                <Action DefId="A1">
+                  <Expression>
+                    <Param><![CDATA["11"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A2">
+                  <Expression>
+                    <Param><![CDATA["45,000-49,999"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A3">
+                  <Expression>
+                    <Param><![CDATA["45,000-49,999"]]></Param>
+                  </Expression>
+                </Action>
+              </ActionSet>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[50000]]></Param>
+                <Param><![CDATA[55999]]></Param>
+              </Expression>
+              <ActionSet>
+                <Action DefId="A1">
+                  <Expression>
+                    <Param><![CDATA["12"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A2">
+                  <Expression>
+                    <Param><![CDATA["50,000-55,999"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A3">
+                  <Expression>
+                    <Param><![CDATA["50,000-55,999"]]></Param>
+                  </Expression>
+                </Action>
+              </ActionSet>
+            </Condition>
+            <Condition>
+              <Expression />
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[56000]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["13"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["אחר"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A3">
+                      <Expression>
+                        <Param><![CDATA[the amount to news item of the standing order]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[TestStr]]></Data>
+      <Data Name="Definitions(A1)#Width">50</Data>
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[קבע סכום לתצוגה]]></Data>
+      <Data Name="Definitions(A2)#TextAlign">Center</Data>
+      <Data Name="Definitions(A2)#Width">120</Data>
+      <Data Name="Definitions(A3)#HeaderText"><![CDATA[קבע סכום לידיעה]]></Data>
+      <Data Name="Definitions(A3)#TextAlign">Center</Data>
+      <Data Name="Definitions(A3)#Width">115</Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[סכום הוראת קבע בתחום]]></Data>
+      <Data Name="Definitions(C2)#TextAlign">Center</Data>
+      <Data Name="Definitions(C2)[0]#HeaderText"><![CDATA[min]]></Data>
+      <Data Name="Definitions(C2)[1]#HeaderText"><![CDATA[max]]></Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[סכום הוראת קבע לפחות]]></Data>
+      <Data Name="Definitions(C3)#TextAlign">Center</Data>
+      <Data Name="Definitions(C3)#Width">82</Data>
+      <Data Name="Definitions(C5)#HeaderText"><![CDATA[ישות הוראת קבע קיימת]]></Data>
+      <Data Name="Definitions(C5)#TextAlign">Center</Data>
+      <Data Name="Definitions(C5)#Width">98</Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

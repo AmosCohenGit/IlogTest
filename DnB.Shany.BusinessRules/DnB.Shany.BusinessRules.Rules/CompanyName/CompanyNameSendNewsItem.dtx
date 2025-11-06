@@ -1,0 +1,453 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.Rules.CompanyName</brprop:Package>
+    <brprop:LastModificationAuthor>Administrator</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2021-06-06T16:05:03.0702365Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2010-07-18T05:33:59.0179758Z</brprop:CreationDate>
+    <brprop:Author>omerm</brprop:Author>
+    <brprop:Name>CompanyNameSendNewsItem</brprop:Name>
+    <brprop:Uuid>a5a5d0ca-8f1f-4e76-b230-a2012959cd29</brprop:Uuid>
+    <Locale xmlns="http://schemas.ilog.com/Rules/1.1/Properties">en_US</Locale>
+  </Properties>
+  <Body>
+    <Properties>
+      <Property Name="Check.Gap">false</Property>
+      <Property Name="Check.Overlap">false</Property>
+    </Properties>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the before of the company before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <ExpressionDefinition>
+            <Text><![CDATA[the primary company name of the before of the company before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the primary company name of the after of the company before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C7">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[<an object> is <an object> is false]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C8">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the dn BSource of the primary company name of the after of the company before after entity pair is the PickList Key for entityType "CompanyName" and field "DnBSource" when the Value of the field is <a string> ]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[Send the news item received in NewsItemCreationParameters with the Template Name <a string> , Title <a string> + " " + the PickList Value for the after of the company before after entity pair and field "CompanyType" , Status <a status> , Item Origin <an item origin> , Destination <a destination> , Summary <a string> , Essential <an essential> , Essential Type <an essential type> , Article summary <a string> , Main chapter name <a string> , Main chapter section <a string> , Relate it to the company of NewsItemCreationParameters]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set Teststr to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C1">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C4">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C7">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[the name of the before of the company before after entity pair]]></Param>
+                            <Param><![CDATA[the name of the after of the company before after entity pair]]></Param>
+                          </Expression>
+                          <Partition DefId="C8">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA["רישום מקצועי"]]></Param>
+                              </Expression>
+                              <ActionSet>
+                                <Action DefId="A2">
+                                  <Expression>
+                                    <Param><![CDATA["NewsItemTemplate_NewComapnyNameNotEqualsCurrentComapnyName"]]></Param>
+                                    <Param><![CDATA["שינוי שם"]]></Param>
+                                    <Param><![CDATA[Status_Auto]]></Param>
+                                    <Param><![CDATA[ItemOrigin_AuthorizedSource]]></Param>
+                                    <Param><![CDATA[Destination_External]]></Param>
+                                    <Param><![CDATA[""]]></Param>
+                                    <Param><![CDATA[Essential_LessEssential]]></Param>
+                                    <Param><![CDATA[EssentialType_Positive]]></Param>
+                                    <Param><![CDATA["שינוי שם רישום מקצועי"]]></Param>
+                                    <Param><![CDATA["פעילות"]]></Param>
+                                    <Param><![CDATA["שינוי שם"]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A1">
+                                  <Expression>
+                                    <Param><![CDATA["1"]]></Param>
+                                  </Expression>
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA["רשם החברות"]]></Param>
+                              </Expression>
+                              <ActionSet>
+                                <Action DefId="A2">
+                                  <Expression>
+                                    <Param><![CDATA["CompanyNameChangedByRasam"]]></Param>
+                                    <Param><![CDATA["שינוי שם"]]></Param>
+                                    <Param><![CDATA[Status_Auto]]></Param>
+                                    <Param><![CDATA[ItemOrigin_RashmCompany]]></Param>
+                                    <Param><![CDATA[Destination_External]]></Param>
+                                    <Param><![CDATA[""]]></Param>
+                                    <Param><![CDATA[Essential_LessEssential]]></Param>
+                                    <Param><![CDATA[EssentialType_Positive]]></Param>
+                                    <Param><![CDATA["שינוי שם רשם חברות"]]></Param>
+                                    <Param><![CDATA["פעילות"]]></Param>
+                                    <Param><![CDATA["שינוי שם"]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A1">
+                                  <Expression>
+                                    <Param><![CDATA["2"]]></Param>
+                                  </Expression>
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA["רישום המיסים"]]></Param>
+                              </Expression>
+                              <ActionSet>
+                                <Action DefId="A2">
+                                  <Expression>
+                                    <Param><![CDATA["NewsItemTemplate_NewComapnyNameNotEqualsCurrentComapnyName"]]></Param>
+                                    <Param><![CDATA["שינוי שם"]]></Param>
+                                    <Param><![CDATA[Status_Auto]]></Param>
+                                    <Param><![CDATA[ItemOrigin_AuthorizedSource]]></Param>
+                                    <Param><![CDATA[Destination_External]]></Param>
+                                    <Param><![CDATA[""]]></Param>
+                                    <Param><![CDATA[Essential_LessEssential]]></Param>
+                                    <Param><![CDATA[EssentialType_Positive]]></Param>
+                                    <Param><![CDATA["שינוי שם רישום מיסוי"]]></Param>
+                                    <Param><![CDATA["פעילות"]]></Param>
+                                    <Param><![CDATA["שינוי שם"]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A1">
+                                  <Expression>
+                                    <Param><![CDATA["3"]]></Param>
+                                  </Expression>
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA["מסחרי"]]></Param>
+                              </Expression>
+                              <ActionSet>
+                                <Action DefId="A2">
+                                  <Expression>
+                                    <Param><![CDATA["NewsItemTemplate_NewComapnyNameNotEqualsCurrentComapnyName"]]></Param>
+                                    <Param><![CDATA["שינוי שם"]]></Param>
+                                    <Param><![CDATA[Status_Auto]]></Param>
+                                    <Param><![CDATA[ItemOrigin_StockMarket]]></Param>
+                                    <Param><![CDATA[Destination_External]]></Param>
+                                    <Param><![CDATA[""]]></Param>
+                                    <Param><![CDATA[Essential_LessEssential]]></Param>
+                                    <Param><![CDATA[EssentialType_Positive]]></Param>
+                                    <Param><![CDATA["שינוי שם מסחרי"]]></Param>
+                                    <Param><![CDATA["פעילות"]]></Param>
+                                    <Param><![CDATA["שינוי שם"]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A1">
+                                  <Expression>
+                                    <Param><![CDATA["4"]]></Param>
+                                  </Expression>
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA["בנק ישראל"]]></Param>
+                              </Expression>
+                              <ActionSet>
+                                <Action DefId="A2">
+                                  <Expression>
+                                    <Param><![CDATA["NewsItemTemplate_NewComapnyNameNotEqualsCurrentComapnyName"]]></Param>
+                                    <Param><![CDATA["שינוי שם"]]></Param>
+                                    <Param><![CDATA[Status_Auto]]></Param>
+                                    <Param><![CDATA[ItemOrigin_Banks]]></Param>
+                                    <Param><![CDATA[Destination_External]]></Param>
+                                    <Param><![CDATA[""]]></Param>
+                                    <Param><![CDATA[Essential_LessEssential]]></Param>
+                                    <Param><![CDATA[EssentialType_Positive]]></Param>
+                                    <Param><![CDATA["שינוי שם בנק ישראל"]]></Param>
+                                    <Param><![CDATA["פעילות"]]></Param>
+                                    <Param><![CDATA["שינוי שם"]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A1">
+                                  <Expression>
+                                    <Param><![CDATA["5"]]></Param>
+                                  </Expression>
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA["רשם הקבלנים"]]></Param>
+                              </Expression>
+                              <ActionSet>
+                                <Action DefId="A2">
+                                  <Expression>
+                                    <Param><![CDATA["NewsItemTemplate_NewComapnyNameNotEqualsCurrentComapnyName"]]></Param>
+                                    <Param><![CDATA["שינוי שם"]]></Param>
+                                    <Param><![CDATA[Status_Auto]]></Param>
+                                    <Param><![CDATA[ItemOrigin_RobotRashamKablanim]]></Param>
+                                    <Param><![CDATA[Destination_External]]></Param>
+                                    <Param><![CDATA[""]]></Param>
+                                    <Param><![CDATA[Essential_LessEssential]]></Param>
+                                    <Param><![CDATA[EssentialType_Positive]]></Param>
+                                    <Param><![CDATA["שינוי שם קבלנים"]]></Param>
+                                    <Param><![CDATA["פעילות"]]></Param>
+                                    <Param><![CDATA["שינוי שם"]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A1">
+                                  <Expression>
+                                    <Param><![CDATA["6"]]></Param>
+                                  </Expression>
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA["אפוטרופוס"]]></Param>
+                              </Expression>
+                              <ActionSet>
+                                <Action DefId="A2">
+                                  <Expression>
+                                    <Param><![CDATA["NewsItemTemplate_NewComapnyNameNotEqualsCurrentComapnyName"]]></Param>
+                                    <Param><![CDATA["שינוי שם"]]></Param>
+                                    <Param><![CDATA[Status_Auto]]></Param>
+                                    <Param><![CDATA[ItemOrigin_Apotropus]]></Param>
+                                    <Param><![CDATA[Destination_External]]></Param>
+                                    <Param><![CDATA[""]]></Param>
+                                    <Param><![CDATA[Essential_LessEssential]]></Param>
+                                    <Param><![CDATA[EssentialType_Positive]]></Param>
+                                    <Param><![CDATA["שינוי שם אפוטרופוס"]]></Param>
+                                    <Param><![CDATA["פעילות"]]></Param>
+                                    <Param><![CDATA["שינוי שם"]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A1">
+                                  <Expression>
+                                    <Param><![CDATA["7"]]></Param>
+                                  </Expression>
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA["מתפעל"]]></Param>
+                              </Expression>
+                              <ActionSet>
+                                <Action DefId="A2">
+                                  <Expression>
+                                    <Param><![CDATA["NewsItemTemplate_NewComapnyNameNotEqualsCurrentComapnyName"]]></Param>
+                                    <Param><![CDATA["שינוי שם"]]></Param>
+                                    <Param><![CDATA[Status_Auto]]></Param>
+                                    <Param><![CDATA[ItemOrigin_Operator]]></Param>
+                                    <Param><![CDATA[Destination_External]]></Param>
+                                    <Param><![CDATA[""]]></Param>
+                                    <Param><![CDATA[Essential_LessEssential]]></Param>
+                                    <Param><![CDATA[EssentialType_Positive]]></Param>
+                                    <Param><![CDATA["שינוי שם מתפעל"]]></Param>
+                                    <Param><![CDATA["פעילות"]]></Param>
+                                    <Param><![CDATA["שינוי שם"]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A1">
+                                  <Expression>
+                                    <Param><![CDATA["9"]]></Param>
+                                  </Expression>
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA["טרייד"]]></Param>
+                              </Expression>
+                              <ActionSet>
+                                <Action DefId="A2">
+                                  <Expression>
+                                    <Param><![CDATA["NewsItemTemplate_NewComapnyNameNotEqualsCurrentComapnyName"]]></Param>
+                                    <Param><![CDATA["שינוי שם"]]></Param>
+                                    <Param><![CDATA[Status_Auto]]></Param>
+                                    <Param><![CDATA[ItemOrigin_Traid]]></Param>
+                                    <Param><![CDATA[Destination_External]]></Param>
+                                    <Param><![CDATA[""]]></Param>
+                                    <Param><![CDATA[Essential_LessEssential]]></Param>
+                                    <Param><![CDATA[EssentialType_Positive]]></Param>
+                                    <Param><![CDATA["שינוי שם טרייד"]]></Param>
+                                    <Param><![CDATA["פעילות"]]></Param>
+                                    <Param><![CDATA["שינוי שם"]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A1">
+                                  <Expression>
+                                    <Param><![CDATA["10"]]></Param>
+                                  </Expression>
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA["רשם האגודות"]]></Param>
+                              </Expression>
+                              <ActionSet>
+                                <Action DefId="A2">
+                                  <Expression>
+                                    <Param><![CDATA["NewsItemTemplate_NewComapnyNameNotEqualsCurrentComapnyName"]]></Param>
+                                    <Param><![CDATA["שינוי שם"]]></Param>
+                                    <Param><![CDATA[Status_Auto]]></Param>
+                                    <Param><![CDATA[ItemOrigin_RashamAgudotShitufiot]]></Param>
+                                    <Param><![CDATA[Destination_External]]></Param>
+                                    <Param><![CDATA[""]]></Param>
+                                    <Param><![CDATA[Essential_LessEssential]]></Param>
+                                    <Param><![CDATA[EssentialType_Positive]]></Param>
+                                    <Param><![CDATA["שינוי שם רשם האגודות"]]></Param>
+                                    <Param><![CDATA["פעילות"]]></Param>
+                                    <Param><![CDATA["שינוי שם"]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A1">
+                                  <Expression>
+                                    <Param><![CDATA["11"]]></Param>
+                                  </Expression>
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA["רשם העמותות"]]></Param>
+                              </Expression>
+                              <ActionSet>
+                                <Action DefId="A2">
+                                  <Expression>
+                                    <Param><![CDATA["NewsItemTemplate_NewComapnyNameNotEqualsCurrentComapnyName"]]></Param>
+                                    <Param><![CDATA["שינוי שם"]]></Param>
+                                    <Param><![CDATA[Status_Auto]]></Param>
+                                    <Param><![CDATA[ItemOrigin_RashamAmutot]]></Param>
+                                    <Param><![CDATA[Destination_External]]></Param>
+                                    <Param><![CDATA[""]]></Param>
+                                    <Param><![CDATA[Essential_LessEssential]]></Param>
+                                    <Param><![CDATA[EssentialType_Positive]]></Param>
+                                    <Param><![CDATA["שינוי שם רשם העמותות"]]></Param>
+                                    <Param><![CDATA["פעילות"]]></Param>
+                                    <Param><![CDATA["שינוי שם"]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A1">
+                                  <Expression>
+                                    <Param><![CDATA["11"]]></Param>
+                                  </Expression>
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[tester]]></Data>
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[Send News Item]]></Data>
+      <Data Name="Definitions(A2)#Width">4213</Data>
+      <Data Name="Definitions(A2)[0]#HeaderText"><![CDATA[Template Name]]></Data>
+      <Data Name="Definitions(A2)[1]#HeaderText"><![CDATA[Title]]></Data>
+      <Data Name="Definitions(A2)[10]#HeaderText"><![CDATA[Main Chapter Section]]></Data>
+      <Data Name="Definitions(A2)[2]#HeaderText"><![CDATA[Status]]></Data>
+      <Data Name="Definitions(A2)[3]#HeaderText"><![CDATA[Item Origin]]></Data>
+      <Data Name="Definitions(A2)[4]#HeaderText"><![CDATA[Destination]]></Data>
+      <Data Name="Definitions(A2)[5]#HeaderText"><![CDATA[Summary]]></Data>
+      <Data Name="Definitions(A2)[6]#HeaderText"><![CDATA[Essential]]></Data>
+      <Data Name="Definitions(A2)[7]#HeaderText"><![CDATA[Essential Type]]></Data>
+      <Data Name="Definitions(A2)[8]#HeaderText"><![CDATA[Article Summart]]></Data>
+      <Data Name="Definitions(A2)[9]#HeaderText"><![CDATA[Main Chapter Name]]></Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[Is before not null]]></Data>
+      <Data Name="Definitions(C1)#Width">72</Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[Is after not null]]></Data>
+      <Data Name="Definitions(C2)#Width">68</Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[Is before name main not null]]></Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[Is after name main not null]]></Data>
+      <Data Name="Definitions(C4)#Width">206</Data>
+      <Data Name="Definitions(C7)#HeaderText"><![CDATA[is name changed]]></Data>
+      <Data Name="Definitions(C7)#Width">156</Data>
+      <Data Name="Definitions(C7)[0]#HeaderText"><![CDATA[an object]]></Data>
+      <Data Name="Definitions(C7)[1]#HeaderText"><![CDATA[an object]]></Data>
+      <Data Name="Definitions(C8)#HeaderText"><![CDATA[Switch DnB Source]]></Data>
+      <Data Name="Definitions(C8)#Width">111</Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

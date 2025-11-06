@@ -1,0 +1,157 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.Validation.Project</brprop:Package>
+    <brprop:LastModificationAuthor>adiy</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2011-05-29T12:05:36.4871941Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2010-11-28T12:51:22.6447571Z</brprop:CreationDate>
+    <brprop:Author>OmerM</brprop:Author>
+    <brprop:Name>ProjectDates</brprop:Name>
+    <brprop:Uuid>2efb3d42-9130-462e-bc94-81d8c53b1ca6</brprop:Uuid>
+  </Properties>
+  <Body>
+    <Properties>
+      <Property Name="Check.Gap">false</Property>
+      <Property Name="Check.Overlap">false</Property>
+    </Properties>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[(the after of the project before after entity pair is not null) is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[(the after of the project before after entity pair is start project date defined ) is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[(the after of the project before after entity pair is end project date defined) is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[(the end project date of the after of the project before after entity pair is before the start project date of the after of the project before after entity pair) is <a boolean> ]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[Add ValidationRequest to pShanyValidationResult with Key <a string> DebugMsg <a string> FriendlyMsg <a string> Priority <a number>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C4">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C1">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C2">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["3"]]></Param>
+                        <Param><![CDATA["יש להזין מועד סיום פרויקט"]]></Param>
+                        <Param><![CDATA["יש להזין מועד סיום פרויקט"]]></Param>
+                        <Param><![CDATA[3]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+              </Partition>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C2">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["4"]]></Param>
+                        <Param><![CDATA["יש להזין מועד התחלת הפרויקט"]]></Param>
+                        <Param><![CDATA["יש להזין מועד התחלת הפרויקט"]]></Param>
+                        <Param><![CDATA[4]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C3">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA["5"]]></Param>
+                            <Param><![CDATA["מועד סיום פרויקט קודם למועד תחילת פרויקט"]]></Param>
+                            <Param><![CDATA["מועד סיום פרויקט קודם למועד תחילת פרויקט"]]></Param>
+                            <Param><![CDATA[5]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[Validation message]]></Data>
+      <Data Name="Definitions(A1)#Width">320</Data>
+      <Data Name="Definitions(A1)[0]#HeaderText"><![CDATA[Key]]></Data>
+      <Data Name="Definitions(A1)[1]#HeaderText"><![CDATA[DebugMsg]]></Data>
+      <Data Name="Definitions(A1)[2]#HeaderText"><![CDATA[FriendlyMsg]]></Data>
+      <Data Name="Definitions(A1)[3]#HeaderText"><![CDATA[Priority]]></Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[Start Date not null]]></Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[End Date not null]]></Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[End Date < Start Date]]></Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[After Entity Exists]]></Data>
+      <Data Name="Definitions(C4)#Width">109</Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

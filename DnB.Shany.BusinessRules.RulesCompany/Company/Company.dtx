@@ -1,0 +1,1974 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.RulesCompany .Company</brprop:Package>
+    <brprop:LastModificationAuthor>omerm</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2016-06-16T09:21:09.4134722Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2010-04-18T13:47:59.8150816Z</brprop:CreationDate>
+    <brprop:Author>annas</brprop:Author>
+    <brprop:Name>Company</brprop:Name>
+    <brprop:Uuid>865e95ac-0822-42ab-9f91-d5f3e02bf44e</brprop:Uuid>
+    <Locale xmlns="http://schemas.ilog.com/Rules/1.1/Properties">en_US</Locale>
+  </Properties>
+  <Body>
+    <Properties>
+      <Property Name="Check.Gap">false</Property>
+      <Property Name="Check.Overlap">false</Property>
+    </Properties>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C3">
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company before after entity pair  is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the ILCompany id of the after of the company before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C4">
+          <ExpressionDefinition>
+            <Text><![CDATA[the ILCompany id of the after of the company before after entity pair is not empty is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C5">
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company before after entity pair is company type defined is true is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[ the ILCompany id of the after of the company before after entity pair starts with <a string> is true]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C6">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company before after entity pair is company sub type defined is true is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the company type of the after of the company before after entity pair to the PickList Key for entityType "Company" and field "CompanyType" when the Value of the field is <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A3">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the company  sub type of the after of the company before after entity pair to the PickList Key for entityType "Company" and field "CompanySubType" when the Value of the field is <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A5">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the is male of the after of the company before after entity pair to <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the is palestinian of the after of the company before after entity pair to <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A4">
+          <ExpressionDefinition>
+            <Text><![CDATA[set Teststr to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C3">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C1">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C4">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param />
+                      </Expression>
+                      <Partition DefId="C2">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["589"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["אגודה"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["אגודה עותומנית"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5792"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["אגודה"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["אגודה ברשות הפלשתינית"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5793"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["אגודה"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["אגודה ברשות הפלשתינית"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["57"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["אגודה"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["אגודה שיתופית"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["51"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["חברה"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["חברה פרטית"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["52"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["חברה"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["חברה פרטית"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5627"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["חברה"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["חברה ברשות הפלשתינית"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["2"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5626"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["חברה"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["חברה ברשות הפלשתינית"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["1"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5625"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["חברה"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["חברה פרטית"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5624"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["חברה"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["חברה ברשות הפלשתינית"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5636"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["חברה"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["חברה ברשות הפלשתינית"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["5"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5632"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["חברה"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["חברה ברשות הפלשתינית"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["4"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5631"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["חברה"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["חברה ברשות הפלשתינית"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["3"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5621"]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression />
+                              <ActionSet>
+                                <Action DefId="A1">
+                                  <Expression>
+                                    <Param><![CDATA["שותפות"]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A3">
+                                  <Expression>
+                                    <Param><![CDATA["שותפות ברשות הפלשתינית"]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A5">
+                                  <Expression>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A2">
+                                  <Expression>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A4">
+                                  <Expression>
+                                    <Param><![CDATA["43"]]></Param>
+                                  </Expression>
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5623"]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression />
+                              <ActionSet>
+                                <Action DefId="A1">
+                                  <Expression>
+                                    <Param><![CDATA["שותפות"]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A3">
+                                  <Expression>
+                                    <Param><![CDATA["שותפות ברשות הפלשתינית"]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A5">
+                                  <Expression>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A2">
+                                  <Expression>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A4">
+                                  <Expression>
+                                    <Param><![CDATA["44"]]></Param>
+                                  </Expression>
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5634"]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression />
+                              <ActionSet>
+                                <Action DefId="A1">
+                                  <Expression>
+                                    <Param><![CDATA["שותפות"]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A3">
+                                  <Expression>
+                                    <Param><![CDATA["שותפות ברשות הפלשתינית"]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A5">
+                                  <Expression>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A2">
+                                  <Expression>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A4">
+                                  <Expression>
+                                    <Param><![CDATA["45"]]></Param>
+                                  </Expression>
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["56"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["חברה"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["חברה פרטית"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5001"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["ישות"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["משרד ממשלתי"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["6"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5002"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["ישות"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["רשות מקומית"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["7"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5003"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["ישות"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["שירותי דת"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["8"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5004"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["ישות"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["חברת חוץ"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["9"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5006"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["ישות"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["קופת גמל"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["10"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5005"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["ישות"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["גוף עפ\"י דין"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["11"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5007"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["ישות"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["שרות חינוך"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["12"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5008"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["ישות"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["שרותי בריאות"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["13"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5009"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["ישות"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["איגוד מקצועי"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["14"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5010"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["ישות"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["ועד בית"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["15"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5011"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["ישות"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["נציגות זרה"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["16"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5012"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["ישות"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["אגודת ספורט"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["17"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5013"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["ישות"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["רשימה לרשות מקומית"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["18"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5014"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["ישות"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["איגוד ערים"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["19"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5015"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["ישות"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["ועדה מקומית לתכנון ובניה"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["20"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5016"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["ישות"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["ועד מקומי"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["21"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5017"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["ישות"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["הקדש בית דין דתי"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["22"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5018"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["ישות"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["רשות ניקוז"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["23"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5019"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["ישות"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["רובע עירוני"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["24"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5020"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["ישות"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["נאמנות"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["25"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["590"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["ישות"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["הקדש"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["26"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["598"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["ישות"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["קרן נאמנות"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["27"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["599"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["ישות"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["מפלגה"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["28"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5893"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["עמותה"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["עמותה ברשות הפלשתינית"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["31"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["5892"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["עמותה"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["עמותה ברשות הפלשתינית"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["30"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["58"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["עמותה"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["עמותה"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["29"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["0"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["עסק"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["עסק בבעלות יחיד"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["32"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["1"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["עסק"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["עסק בבעלות יחיד"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["33"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["2"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["עסק"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["עסק בבעלות יחיד"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["34"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["3"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["עסק"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["עסק בבעלות יחיד"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["35"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["4"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["עסק"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["עסק בבעלות יחיד"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["36"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["6"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["עסק"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["עסק בבעלות יחיד"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["37"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["8"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["עסק"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["עסק בבעלות יחיד"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["38"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["9"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["עסק"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["עסק בבעלות יחיד"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["39"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["53"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["שותפות"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["שותפות כללית"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["40"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["54"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["שותפות"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["שותפות כללית"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["41"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["55"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["שותפות"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["שותפות כללית"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["42"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Otherwise />
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <ActionSet>
+                                <Action DefId="A1">
+                                  <Expression>
+                                    <Param><![CDATA["ישות"]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A3">
+                                  <Expression>
+                                    <Param><![CDATA["ישות"]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A5">
+                                  <Expression>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A2">
+                                  <Expression></Expression>
+                                </Action>
+                                <Action DefId="A4">
+                                  <Expression>
+                                    <Param><![CDATA["46"]]></Param>
+                                  </Expression>
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <ActionSet>
+                                <Action DefId="A1">
+                                  <Expression>
+                                    <Param><![CDATA["ישות"]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A5">
+                                  <Expression>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA["ישות"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A3">
+                          <Expression>
+                            <Param><![CDATA["ישות"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A5">
+                          <Expression>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A2">
+                          <Expression>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A4">
+                          <Expression>
+                            <Param><![CDATA["47"]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C5">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["ישות"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A3">
+                      <Expression>
+                        <Param><![CDATA["ישות"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A5">
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A4">
+                      <Expression>
+                        <Param><![CDATA["48"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression />
+                  <ActionSet />
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[Set CompanyType]]></Data>
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[Set IsPalestinian]]></Data>
+      <Data Name="Definitions(A3)#HeaderText"><![CDATA[Set CompanySubType]]></Data>
+      <Data Name="Definitions(A3)#Width">156</Data>
+      <Data Name="Definitions(A4)#HeaderText"><![CDATA[Set Teststr]]></Data>
+      <Data Name="Definitions(A5)#HeaderText"><![CDATA[Set IsMale]]></Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[ILCompanyID Exists]]></Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[ILCompany]]></Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[After Company Exists]]></Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[Is IlCompany not Empty]]></Data>
+      <Data Name="Definitions(C5)#HeaderText"><![CDATA[company type not null]]></Data>
+      <Data Name="Definitions(C6)#HeaderText"><![CDATA[is company sub type null]]></Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

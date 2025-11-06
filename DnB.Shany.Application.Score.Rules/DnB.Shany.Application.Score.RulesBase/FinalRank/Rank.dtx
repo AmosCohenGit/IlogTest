@@ -1,0 +1,2065 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.Score.RulesBase.FinalRank</brprop:Package>
+    <brprop:LastModificationAuthor>user</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2023-06-13T13:34:49.6433257Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2011-11-01T15:40:19.7597345Z</brprop:CreationDate>
+    <brprop:Author>adiy</brprop:Author>
+    <brprop:Name>Rank</brprop:Name>
+    <brprop:Uuid>02e4ee62-a28a-426b-9f8e-1b1a383036e8</brprop:Uuid>
+    <Locale xmlns="http://schemas.ilog.com/Rules/1.1/Properties">en_US</Locale>
+  </Properties>
+  <Body>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company score statistics is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C7">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company is is score relevant defined is true 
+and the company is is score relevant is true is true is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C8">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company score before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C11">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the before of the company score before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C15">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the before of the company score before after entity pair is final rank defined is  <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the final rank of the before of the company score before after entity pair is  <an object>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C6">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company score before after entity pair is auto rank defined is true is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the auto rank of the after of the company score before after entity pair is the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is <a string>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C12">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the before of the company score before after entity pair is economist rank defined is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C13">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company score before after entity pair is new grade date defined is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C14">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the before of the company score before after entity pair  is new grade date defined is true and 
+AddYears (  Today , -1 ) is after or the same as the new grade date of the before of the company score before after entity pair  is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C17">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the economist rank of the before of the company score before after entity pair is one of {the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "NB",the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "NA",the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "NQ",the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "MD"} is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C5">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company score before after entity pair is final grade defined is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C9">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the final grade of the after of the company score before after entity pair is more than <a number> 
+]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C10">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the final grade of the after of the company score before after entity pair is less than <a number>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the final rank of the after of the company score before after entity pair to  <a number>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[set Teststr to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C1">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C3">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C7">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C8">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C11">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <Partition DefId="C15">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C2">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "4"]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C6">
+                                    <Condition>
+                                      <Expression />
+                                      <Partition DefId="C4">
+                                        <Condition>
+                                          <Expression />
+                                          <Partition DefId="C12">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <Partition DefId="C13">
+                                                <Condition>
+                                                  <Expression />
+                                                  <Partition DefId="C14">
+                                                    <Condition>
+                                                      <Expression>
+                                                        <Param><![CDATA[false]]></Param>
+                                                      </Expression>
+                                                      <Partition DefId="C17">
+                                                        <Condition>
+                                                          <Expression>
+                                                            <Param><![CDATA[false]]></Param>
+                                                          </Expression>
+                                                          <Partition DefId="C5">
+                                                            <Condition>
+                                                              <Expression />
+                                                              <Partition DefId="C9">
+                                                                <Condition>
+                                                                  <Expression />
+                                                                  <Partition DefId="C10">
+                                                                    <Condition>
+                                                                      <Expression />
+                                                                      <ActionSet>
+                                                                        <Action DefId="A1">
+                                                                          <Expression>
+                                                                            <Param><![CDATA[9]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                        <Action DefId="A2">
+                                                                          <Expression>
+                                                                            <Param><![CDATA["f1"]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                      </ActionSet>
+                                                                    </Condition>
+                                                                  </Partition>
+                                                                </Condition>
+                                                              </Partition>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                      </Partition>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Text><![CDATA[<an object> is not <an object>]]></Text>
+                                    <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "4"]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C6">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C4">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA["NQ"]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C12">
+                                            <Condition>
+                                              <Expression />
+                                              <Partition DefId="C13">
+                                                <Condition>
+                                                  <Expression />
+                                                  <Partition DefId="C14">
+                                                    <Condition>
+                                                      <Expression />
+                                                      <Partition DefId="C17">
+                                                        <Condition>
+                                                          <Expression />
+                                                          <Partition DefId="C5">
+                                                            <Condition>
+                                                              <Expression />
+                                                              <Partition DefId="C9">
+                                                                <Condition>
+                                                                  <Expression />
+                                                                  <Partition DefId="C10">
+                                                                    <Condition>
+                                                                      <Expression />
+                                                                      <ActionSet>
+                                                                        <Action DefId="A1">
+                                                                          <Expression>
+                                                                            <Param><![CDATA[1]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                        <Action DefId="A2">
+                                                                          <Expression>
+                                                                            <Param><![CDATA["f19"]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                      </ActionSet>
+                                                                    </Condition>
+                                                                  </Partition>
+                                                                </Condition>
+                                                              </Partition>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                      </Partition>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA["NA"]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C12">
+                                            <Condition>
+                                              <Expression />
+                                              <Partition DefId="C13">
+                                                <Condition>
+                                                  <Expression />
+                                                  <Partition DefId="C14">
+                                                    <Condition>
+                                                      <Expression />
+                                                      <Partition DefId="C17">
+                                                        <Condition>
+                                                          <Expression />
+                                                          <Partition DefId="C5">
+                                                            <Condition>
+                                                              <Expression />
+                                                              <Partition DefId="C9">
+                                                                <Condition>
+                                                                  <Expression />
+                                                                  <Partition DefId="C10">
+                                                                    <Condition>
+                                                                      <Expression />
+                                                                      <ActionSet>
+                                                                        <Action DefId="A1">
+                                                                          <Expression>
+                                                                            <Param><![CDATA[2]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                        <Action DefId="A2">
+                                                                          <Expression>
+                                                                            <Param><![CDATA["f22"]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                      </ActionSet>
+                                                                    </Condition>
+                                                                  </Partition>
+                                                                </Condition>
+                                                              </Partition>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                      </Partition>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA["MD"]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C12">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <Partition DefId="C13">
+                                                <Condition>
+                                                  <Expression />
+                                                  <Partition DefId="C14">
+                                                    <Condition>
+                                                      <Expression>
+                                                        <Param><![CDATA[false]]></Param>
+                                                      </Expression>
+                                                      <Partition DefId="C17">
+                                                        <Condition>
+                                                          <Expression>
+                                                            <Param><![CDATA[true]]></Param>
+                                                          </Expression>
+                                                          <Partition DefId="C5">
+                                                            <Condition>
+                                                              <Expression />
+                                                              <Partition DefId="C9">
+                                                                <Condition>
+                                                                  <Expression />
+                                                                  <Partition DefId="C10">
+                                                                    <Condition>
+                                                                      <Expression />
+                                                                      <ActionSet>
+                                                                        <Action DefId="A1">
+                                                                          <Expression>
+                                                                            <Param><![CDATA[the economist rank of the before of the company score before after entity pair]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                        <Action DefId="A2">
+                                                                          <Expression>
+                                                                            <Param><![CDATA["f23"]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                      </ActionSet>
+                                                                    </Condition>
+                                                                  </Partition>
+                                                                </Condition>
+                                                              </Partition>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                        <Condition>
+                                                          <Expression>
+                                                            <Param><![CDATA[false]]></Param>
+                                                          </Expression>
+                                                          <Partition DefId="C5">
+                                                            <Condition>
+                                                              <Expression>
+                                                                <Param><![CDATA[true]]></Param>
+                                                              </Expression>
+                                                              <Partition DefId="C9">
+                                                                <Condition>
+                                                                  <Expression>
+                                                                    <Param><![CDATA[-1]]></Param>
+                                                                  </Expression>
+                                                                  <Partition DefId="C10">
+                                                                    <Condition>
+                                                                      <Expression>
+                                                                        <Param><![CDATA[16]]></Param>
+                                                                      </Expression>
+                                                                      <ActionSet>
+                                                                        <Action DefId="A1">
+                                                                          <Expression>
+                                                                            <Param><![CDATA[9]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                        <Action DefId="A2">
+                                                                          <Expression>
+                                                                            <Param><![CDATA["f57"]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                      </ActionSet>
+                                                                    </Condition>
+                                                                  </Partition>
+                                                                </Condition>
+                                                                <Condition>
+                                                                  <Expression>
+                                                                    <Param><![CDATA[15]]></Param>
+                                                                  </Expression>
+                                                                  <Partition DefId="C10">
+                                                                    <Condition>
+                                                                      <Expression>
+                                                                        <Param><![CDATA[53]]></Param>
+                                                                      </Expression>
+                                                                      <ActionSet>
+                                                                        <Action DefId="A1">
+                                                                          <Expression>
+                                                                            <Param><![CDATA[6]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                        <Action DefId="A2">
+                                                                          <Expression>
+                                                                            <Param><![CDATA["f58"]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                      </ActionSet>
+                                                                    </Condition>
+                                                                  </Partition>
+                                                                </Condition>
+                                                                <Condition>
+                                                                  <Expression>
+                                                                    <Param><![CDATA[52]]></Param>
+                                                                  </Expression>
+                                                                  <Partition DefId="C10">
+                                                                    <Condition>
+                                                                      <Expression>
+                                                                        <Param><![CDATA[86]]></Param>
+                                                                      </Expression>
+                                                                      <ActionSet>
+                                                                        <Action DefId="A1">
+                                                                          <Expression>
+                                                                            <Param><![CDATA[5]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                        <Action DefId="A2">
+                                                                          <Expression>
+                                                                            <Param><![CDATA["f59"]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                      </ActionSet>
+                                                                    </Condition>
+                                                                  </Partition>
+                                                                </Condition>
+                                                                <Condition>
+                                                                  <Expression>
+                                                                    <Param><![CDATA[85]]></Param>
+                                                                  </Expression>
+                                                                  <Partition DefId="C10">
+                                                                    <Condition>
+                                                                      <Expression>
+                                                                        <Param><![CDATA[101]]></Param>
+                                                                      </Expression>
+                                                                      <ActionSet>
+                                                                        <Action DefId="A1">
+                                                                          <Expression>
+                                                                            <Param><![CDATA[4]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                        <Action DefId="A2">
+                                                                          <Expression>
+                                                                            <Param><![CDATA["f60"]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                      </ActionSet>
+                                                                    </Condition>
+                                                                  </Partition>
+                                                                </Condition>
+                                                              </Partition>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                      </Partition>
+                                                    </Condition>
+                                                    <Condition>
+                                                      <Expression>
+                                                        <Param><![CDATA[true]]></Param>
+                                                      </Expression>
+                                                      <Partition DefId="C17">
+                                                        <Condition>
+                                                          <Expression />
+                                                          <Partition DefId="C5">
+                                                            <Condition>
+                                                              <Expression />
+                                                              <Partition DefId="C9">
+                                                                <Condition>
+                                                                  <Expression />
+                                                                  <Partition DefId="C10">
+                                                                    <Condition>
+                                                                      <Expression />
+                                                                      <ActionSet>
+                                                                        <Action DefId="A1">
+                                                                          <Expression>
+                                                                            <Param><![CDATA[8]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                        <Action DefId="A2">
+                                                                          <Expression>
+                                                                            <Param><![CDATA["f24"]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                      </ActionSet>
+                                                                    </Condition>
+                                                                  </Partition>
+                                                                </Condition>
+                                                              </Partition>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                      </Partition>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[false]]></Param>
+                                              </Expression>
+                                              <Partition DefId="C13">
+                                                <Condition>
+                                                  <Expression />
+                                                  <Partition DefId="C14">
+                                                    <Condition>
+                                                      <Expression />
+                                                      <Partition DefId="C17">
+                                                        <Condition>
+                                                          <Expression />
+                                                          <Partition DefId="C5">
+                                                            <Condition>
+                                                              <Expression />
+                                                              <Partition DefId="C9">
+                                                                <Condition>
+                                                                  <Expression />
+                                                                  <Partition DefId="C10">
+                                                                    <Condition>
+                                                                      <Expression />
+                                                                      <ActionSet>
+                                                                        <Action DefId="A1">
+                                                                          <Expression>
+                                                                            <Param><![CDATA[8]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                        <Action DefId="A2">
+                                                                          <Expression>
+                                                                            <Param><![CDATA["f25"]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                      </ActionSet>
+                                                                    </Condition>
+                                                                  </Partition>
+                                                                </Condition>
+                                                              </Partition>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                      </Partition>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA["NB"]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C12">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <Partition DefId="C13">
+                                                <Condition>
+                                                  <Expression />
+                                                  <Partition DefId="C14">
+                                                    <Condition>
+                                                      <Expression>
+                                                        <Param><![CDATA[false]]></Param>
+                                                      </Expression>
+                                                      <Partition DefId="C17">
+                                                        <Condition>
+                                                          <Expression />
+                                                          <Partition DefId="C5">
+                                                            <Condition>
+                                                              <Expression />
+                                                              <Partition DefId="C9">
+                                                                <Condition>
+                                                                  <Expression />
+                                                                  <Partition DefId="C10">
+                                                                    <Condition>
+                                                                      <Expression />
+                                                                      <ActionSet>
+                                                                        <Action DefId="A1">
+                                                                          <Expression>
+                                                                            <Param><![CDATA[3]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                        <Action DefId="A2">
+                                                                          <Expression>
+                                                                            <Param><![CDATA["f26"]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                      </ActionSet>
+                                                                    </Condition>
+                                                                  </Partition>
+                                                                </Condition>
+                                                              </Partition>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                      </Partition>
+                                                    </Condition>
+                                                    <Condition>
+                                                      <Expression>
+                                                        <Param><![CDATA[true]]></Param>
+                                                      </Expression>
+                                                      <Partition DefId="C17">
+                                                        <Condition>
+                                                          <Expression>
+                                                            <Param><![CDATA[true]]></Param>
+                                                          </Expression>
+                                                          <Partition DefId="C5">
+                                                            <Condition>
+                                                              <Expression />
+                                                              <Partition DefId="C9">
+                                                                <Condition>
+                                                                  <Expression />
+                                                                  <Partition DefId="C10">
+                                                                    <Condition>
+                                                                      <Expression />
+                                                                      <ActionSet>
+                                                                        <Action DefId="A1">
+                                                                          <Expression>
+                                                                            <Param><![CDATA[the economist rank of the before of the company score before after entity pair]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                        <Action DefId="A2">
+                                                                          <Expression>
+                                                                            <Param><![CDATA["f27"]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                      </ActionSet>
+                                                                    </Condition>
+                                                                  </Partition>
+                                                                </Condition>
+                                                              </Partition>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                        <Condition>
+                                                          <Expression>
+                                                            <Param><![CDATA[false]]></Param>
+                                                          </Expression>
+                                                          <Partition DefId="C5">
+                                                            <Condition>
+                                                              <Expression>
+                                                                <Param><![CDATA[true]]></Param>
+                                                              </Expression>
+                                                              <Partition DefId="C9">
+                                                                <Condition>
+                                                                  <Expression>
+                                                                    <Param><![CDATA[-1]]></Param>
+                                                                  </Expression>
+                                                                  <Partition DefId="C10">
+                                                                    <Condition>
+                                                                      <Expression>
+                                                                        <Param><![CDATA[16]]></Param>
+                                                                      </Expression>
+                                                                      <ActionSet>
+                                                                        <Action DefId="A1">
+                                                                          <Expression>
+                                                                            <Param><![CDATA[9]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                        <Action DefId="A2">
+                                                                          <Expression>
+                                                                            <Param><![CDATA["f61"]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                      </ActionSet>
+                                                                    </Condition>
+                                                                  </Partition>
+                                                                </Condition>
+                                                                <Condition>
+                                                                  <Expression>
+                                                                    <Param><![CDATA[15]]></Param>
+                                                                  </Expression>
+                                                                  <Partition DefId="C10">
+                                                                    <Condition>
+                                                                      <Expression>
+                                                                        <Param><![CDATA[53]]></Param>
+                                                                      </Expression>
+                                                                      <ActionSet>
+                                                                        <Action DefId="A1">
+                                                                          <Expression>
+                                                                            <Param><![CDATA[6]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                        <Action DefId="A2">
+                                                                          <Expression>
+                                                                            <Param><![CDATA["f62"]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                      </ActionSet>
+                                                                    </Condition>
+                                                                  </Partition>
+                                                                </Condition>
+                                                                <Condition>
+                                                                  <Expression>
+                                                                    <Param><![CDATA[52]]></Param>
+                                                                  </Expression>
+                                                                  <Partition DefId="C10">
+                                                                    <Condition>
+                                                                      <Expression>
+                                                                        <Param><![CDATA[86]]></Param>
+                                                                      </Expression>
+                                                                      <ActionSet>
+                                                                        <Action DefId="A1">
+                                                                          <Expression>
+                                                                            <Param><![CDATA[5]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                        <Action DefId="A2">
+                                                                          <Expression>
+                                                                            <Param><![CDATA["f63"]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                      </ActionSet>
+                                                                    </Condition>
+                                                                  </Partition>
+                                                                </Condition>
+                                                                <Condition>
+                                                                  <Expression>
+                                                                    <Param><![CDATA[85]]></Param>
+                                                                  </Expression>
+                                                                  <Partition DefId="C10">
+                                                                    <Condition>
+                                                                      <Expression>
+                                                                        <Param><![CDATA[101]]></Param>
+                                                                      </Expression>
+                                                                      <ActionSet>
+                                                                        <Action DefId="A1">
+                                                                          <Expression>
+                                                                            <Param><![CDATA[4]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                        <Action DefId="A2">
+                                                                          <Expression>
+                                                                            <Param><![CDATA["f64"]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                      </ActionSet>
+                                                                    </Condition>
+                                                                  </Partition>
+                                                                </Condition>
+                                                              </Partition>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                      </Partition>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[false]]></Param>
+                                              </Expression>
+                                              <Partition DefId="C13">
+                                                <Condition>
+                                                  <Expression />
+                                                  <Partition DefId="C14">
+                                                    <Condition>
+                                                      <Expression />
+                                                      <Partition DefId="C17">
+                                                        <Condition>
+                                                          <Expression />
+                                                          <Partition DefId="C5">
+                                                            <Condition>
+                                                              <Expression />
+                                                              <Partition DefId="C9">
+                                                                <Condition>
+                                                                  <Expression />
+                                                                  <Partition DefId="C10">
+                                                                    <Condition>
+                                                                      <Expression />
+                                                                      <ActionSet>
+                                                                        <Action DefId="A1">
+                                                                          <Expression>
+                                                                            <Param><![CDATA[3]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                        <Action DefId="A2">
+                                                                          <Expression>
+                                                                            <Param><![CDATA["f28"]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                      </ActionSet>
+                                                                    </Condition>
+                                                                  </Partition>
+                                                                </Condition>
+                                                              </Partition>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                      </Partition>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA["4"]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C12">
+                                            <Condition>
+                                              <Expression />
+                                              <Partition DefId="C13">
+                                                <Condition>
+                                                  <Expression />
+                                                  <Partition DefId="C14">
+                                                    <Condition>
+                                                      <Expression />
+                                                      <Partition DefId="C17">
+                                                        <Condition>
+                                                          <Expression />
+                                                          <Partition DefId="C5">
+                                                            <Condition>
+                                                              <Expression />
+                                                              <Partition DefId="C9">
+                                                                <Condition>
+                                                                  <Expression />
+                                                                  <Partition DefId="C10">
+                                                                    <Condition>
+                                                                      <Expression />
+                                                                      <ActionSet>
+                                                                        <Action DefId="A1">
+                                                                          <Expression>
+                                                                            <Param><![CDATA[9]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                        <Action DefId="A2">
+                                                                          <Expression>
+                                                                            <Param><![CDATA["f29"]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                      </ActionSet>
+                                                                    </Condition>
+                                                                  </Partition>
+                                                                </Condition>
+                                                              </Partition>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                      </Partition>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C4">
+                                        <Condition>
+                                          <Expression />
+                                          <Partition DefId="C12">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[false]]></Param>
+                                              </Expression>
+                                              <Partition DefId="C14">
+                                                <Condition>
+                                                  <Expression />
+                                                  <Partition DefId="C5">
+                                                    <Condition>
+                                                      <Expression>
+                                                        <Param><![CDATA[true]]></Param>
+                                                      </Expression>
+                                                      <Partition DefId="C9">
+                                                        <Condition>
+                                                          <Expression>
+                                                            <Param><![CDATA[-1]]></Param>
+                                                          </Expression>
+                                                          <Partition DefId="C10">
+                                                            <Condition>
+                                                              <Expression>
+                                                                <Param><![CDATA[16]]></Param>
+                                                              </Expression>
+                                                              <ActionSet>
+                                                                <Action DefId="A1">
+                                                                  <Expression>
+                                                                    <Param><![CDATA[9]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                                <Action DefId="A2">
+                                                                  <Expression>
+                                                                    <Param><![CDATA["f2"]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                              </ActionSet>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                        <Condition>
+                                                          <Expression>
+                                                            <Param><![CDATA[15]]></Param>
+                                                          </Expression>
+                                                          <Partition DefId="C10">
+                                                            <Condition>
+                                                              <Expression>
+                                                                <Param><![CDATA[53]]></Param>
+                                                              </Expression>
+                                                              <ActionSet>
+                                                                <Action DefId="A1">
+                                                                  <Expression>
+                                                                    <Param><![CDATA[6]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                                <Action DefId="A2">
+                                                                  <Expression>
+                                                                    <Param><![CDATA["f3"]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                              </ActionSet>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                        <Condition>
+                                                          <Expression>
+                                                            <Param><![CDATA[52]]></Param>
+                                                          </Expression>
+                                                          <Partition DefId="C10">
+                                                            <Condition>
+                                                              <Expression>
+                                                                <Param><![CDATA[86]]></Param>
+                                                              </Expression>
+                                                              <ActionSet>
+                                                                <Action DefId="A1">
+                                                                  <Expression>
+                                                                    <Param><![CDATA[5]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                                <Action DefId="A2">
+                                                                  <Expression>
+                                                                    <Param><![CDATA["f4"]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                              </ActionSet>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                        <Condition>
+                                                          <Expression>
+                                                            <Param><![CDATA[85]]></Param>
+                                                          </Expression>
+                                                          <Partition DefId="C10">
+                                                            <Condition>
+                                                              <Expression>
+                                                                <Param><![CDATA[101]]></Param>
+                                                              </Expression>
+                                                              <ActionSet>
+                                                                <Action DefId="A1">
+                                                                  <Expression>
+                                                                    <Param><![CDATA[4]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                                <Action DefId="A2">
+                                                                  <Expression>
+                                                                    <Param><![CDATA["f5"]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                              </ActionSet>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                      </Partition>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <Partition DefId="C13">
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[true]]></Param>
+                                                  </Expression>
+                                                  <Partition DefId="C14">
+                                                    <Condition>
+                                                      <Expression>
+                                                        <Param><![CDATA[false]]></Param>
+                                                      </Expression>
+                                                      <Partition DefId="C17">
+                                                        <Condition>
+                                                          <Expression>
+                                                            <Param><![CDATA[true]]></Param>
+                                                          </Expression>
+                                                          <Partition DefId="C5">
+                                                            <Condition>
+                                                              <Expression />
+                                                              <Partition DefId="C9">
+                                                                <Condition>
+                                                                  <Expression />
+                                                                  <Partition DefId="C10">
+                                                                    <Condition>
+                                                                      <Expression />
+                                                                      <ActionSet>
+                                                                        <Action DefId="A1">
+                                                                          <Expression>
+                                                                            <Param><![CDATA[the economist rank of the before of the company score before after entity pair]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                        <Action DefId="A2">
+                                                                          <Expression>
+                                                                            <Param><![CDATA["f6"]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                      </ActionSet>
+                                                                    </Condition>
+                                                                  </Partition>
+                                                                </Condition>
+                                                              </Partition>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                        <Condition>
+                                                          <Expression>
+                                                            <Param><![CDATA[false]]></Param>
+                                                          </Expression>
+                                                          <Partition DefId="C5">
+                                                            <Condition>
+                                                              <Expression>
+                                                                <Param><![CDATA[true]]></Param>
+                                                              </Expression>
+                                                              <Partition DefId="C9">
+                                                                <Condition>
+                                                                  <Expression>
+                                                                    <Param><![CDATA[-1]]></Param>
+                                                                  </Expression>
+                                                                  <Partition DefId="C10">
+                                                                    <Condition>
+                                                                      <Expression>
+                                                                        <Param><![CDATA[16]]></Param>
+                                                                      </Expression>
+                                                                      <ActionSet>
+                                                                        <Action DefId="A1">
+                                                                          <Expression>
+                                                                            <Param><![CDATA[9]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                        <Action DefId="A2">
+                                                                          <Expression>
+                                                                            <Param><![CDATA["f45"]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                      </ActionSet>
+                                                                    </Condition>
+                                                                  </Partition>
+                                                                </Condition>
+                                                                <Condition>
+                                                                  <Expression>
+                                                                    <Param><![CDATA[15]]></Param>
+                                                                  </Expression>
+                                                                  <Partition DefId="C10">
+                                                                    <Condition>
+                                                                      <Expression>
+                                                                        <Param><![CDATA[53]]></Param>
+                                                                      </Expression>
+                                                                      <ActionSet>
+                                                                        <Action DefId="A1">
+                                                                          <Expression>
+                                                                            <Param><![CDATA[6]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                        <Action DefId="A2">
+                                                                          <Expression>
+                                                                            <Param><![CDATA["f46"]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                      </ActionSet>
+                                                                    </Condition>
+                                                                  </Partition>
+                                                                </Condition>
+                                                                <Condition>
+                                                                  <Expression>
+                                                                    <Param><![CDATA[52]]></Param>
+                                                                  </Expression>
+                                                                  <Partition DefId="C10">
+                                                                    <Condition>
+                                                                      <Expression>
+                                                                        <Param><![CDATA[86]]></Param>
+                                                                      </Expression>
+                                                                      <ActionSet>
+                                                                        <Action DefId="A1">
+                                                                          <Expression>
+                                                                            <Param><![CDATA[5]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                        <Action DefId="A2">
+                                                                          <Expression>
+                                                                            <Param><![CDATA["f47"]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                      </ActionSet>
+                                                                    </Condition>
+                                                                  </Partition>
+                                                                </Condition>
+                                                                <Condition>
+                                                                  <Expression>
+                                                                    <Param><![CDATA[85]]></Param>
+                                                                  </Expression>
+                                                                  <Partition DefId="C10">
+                                                                    <Condition>
+                                                                      <Expression>
+                                                                        <Param><![CDATA[101]]></Param>
+                                                                      </Expression>
+                                                                      <ActionSet>
+                                                                        <Action DefId="A1">
+                                                                          <Expression>
+                                                                            <Param><![CDATA[4]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                        <Action DefId="A2">
+                                                                          <Expression>
+                                                                            <Param><![CDATA["f48"]]></Param>
+                                                                          </Expression>
+                                                                        </Action>
+                                                                      </ActionSet>
+                                                                    </Condition>
+                                                                  </Partition>
+                                                                </Condition>
+                                                              </Partition>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                      </Partition>
+                                                    </Condition>
+                                                    <Condition>
+                                                      <Expression>
+                                                        <Param><![CDATA[true]]></Param>
+                                                      </Expression>
+                                                      <Partition DefId="C5">
+                                                        <Condition>
+                                                          <Expression>
+                                                            <Param><![CDATA[true]]></Param>
+                                                          </Expression>
+                                                          <Partition DefId="C9">
+                                                            <Condition>
+                                                              <Expression>
+                                                                <Param><![CDATA[-1]]></Param>
+                                                              </Expression>
+                                                              <Partition DefId="C10">
+                                                                <Condition>
+                                                                  <Expression>
+                                                                    <Param><![CDATA[16]]></Param>
+                                                                  </Expression>
+                                                                  <ActionSet>
+                                                                    <Action DefId="A1">
+                                                                      <Expression>
+                                                                        <Param><![CDATA[9]]></Param>
+                                                                      </Expression>
+                                                                    </Action>
+                                                                    <Action DefId="A2">
+                                                                      <Expression>
+                                                                        <Param><![CDATA["f7"]]></Param>
+                                                                      </Expression>
+                                                                    </Action>
+                                                                  </ActionSet>
+                                                                </Condition>
+                                                              </Partition>
+                                                            </Condition>
+                                                            <Condition>
+                                                              <Expression>
+                                                                <Param><![CDATA[15]]></Param>
+                                                              </Expression>
+                                                              <Partition DefId="C10">
+                                                                <Condition>
+                                                                  <Expression>
+                                                                    <Param><![CDATA[53]]></Param>
+                                                                  </Expression>
+                                                                  <ActionSet>
+                                                                    <Action DefId="A1">
+                                                                      <Expression>
+                                                                        <Param><![CDATA[6]]></Param>
+                                                                      </Expression>
+                                                                    </Action>
+                                                                    <Action DefId="A2">
+                                                                      <Expression>
+                                                                        <Param><![CDATA["f8"]]></Param>
+                                                                      </Expression>
+                                                                    </Action>
+                                                                  </ActionSet>
+                                                                </Condition>
+                                                              </Partition>
+                                                            </Condition>
+                                                            <Condition>
+                                                              <Expression>
+                                                                <Param><![CDATA[52]]></Param>
+                                                              </Expression>
+                                                              <Partition DefId="C10">
+                                                                <Condition>
+                                                                  <Expression>
+                                                                    <Param><![CDATA[86]]></Param>
+                                                                  </Expression>
+                                                                  <ActionSet>
+                                                                    <Action DefId="A1">
+                                                                      <Expression>
+                                                                        <Param><![CDATA[5]]></Param>
+                                                                      </Expression>
+                                                                    </Action>
+                                                                    <Action DefId="A2">
+                                                                      <Expression>
+                                                                        <Param><![CDATA["f9"]]></Param>
+                                                                      </Expression>
+                                                                    </Action>
+                                                                  </ActionSet>
+                                                                </Condition>
+                                                              </Partition>
+                                                            </Condition>
+                                                            <Condition>
+                                                              <Expression>
+                                                                <Param><![CDATA[85]]></Param>
+                                                              </Expression>
+                                                              <Partition DefId="C10">
+                                                                <Condition>
+                                                                  <Expression>
+                                                                    <Param><![CDATA[101]]></Param>
+                                                                  </Expression>
+                                                                  <ActionSet>
+                                                                    <Action DefId="A1">
+                                                                      <Expression>
+                                                                        <Param><![CDATA[4]]></Param>
+                                                                      </Expression>
+                                                                    </Action>
+                                                                    <Action DefId="A2">
+                                                                      <Expression>
+                                                                        <Param><![CDATA["f10"]]></Param>
+                                                                      </Expression>
+                                                                    </Action>
+                                                                  </ActionSet>
+                                                                </Condition>
+                                                              </Partition>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                        <Condition>
+                                                          <Expression>
+                                                            <Otherwise />
+                                                          </Expression>
+                                                          <Partition DefId="C9">
+                                                            <Condition>
+                                                              <Expression />
+                                                              <Partition DefId="C10">
+                                                                <Condition>
+                                                                  <Expression />
+                                                                  <ActionSet>
+                                                                    <Action DefId="A1">
+                                                                      <Expression />
+                                                                    </Action>
+                                                                    <Action DefId="A2">
+                                                                      <Expression>
+                                                                        <Param><![CDATA["f11"]]></Param>
+                                                                      </Expression>
+                                                                    </Action>
+                                                                  </ActionSet>
+                                                                </Condition>
+                                                              </Partition>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                      </Partition>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[false]]></Param>
+                                                  </Expression>
+                                                  <Partition DefId="C5">
+                                                    <Condition>
+                                                      <Expression>
+                                                        <Param><![CDATA[true]]></Param>
+                                                      </Expression>
+                                                      <Partition DefId="C9">
+                                                        <Condition>
+                                                          <Expression>
+                                                            <Param><![CDATA[-1]]></Param>
+                                                          </Expression>
+                                                          <Partition DefId="C10">
+                                                            <Condition>
+                                                              <Expression>
+                                                                <Param><![CDATA[16]]></Param>
+                                                              </Expression>
+                                                              <ActionSet>
+                                                                <Action DefId="A1">
+                                                                  <Expression>
+                                                                    <Param><![CDATA[9]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                                <Action DefId="A2">
+                                                                  <Expression>
+                                                                    <Param><![CDATA["f12"]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                              </ActionSet>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                        <Condition>
+                                                          <Expression>
+                                                            <Param><![CDATA[15]]></Param>
+                                                          </Expression>
+                                                          <Partition DefId="C10">
+                                                            <Condition>
+                                                              <Expression>
+                                                                <Param><![CDATA[53]]></Param>
+                                                              </Expression>
+                                                              <ActionSet>
+                                                                <Action DefId="A1">
+                                                                  <Expression>
+                                                                    <Param><![CDATA[6]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                                <Action DefId="A2">
+                                                                  <Expression>
+                                                                    <Param><![CDATA["f13"]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                              </ActionSet>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                        <Condition>
+                                                          <Expression>
+                                                            <Param><![CDATA[52]]></Param>
+                                                          </Expression>
+                                                          <Partition DefId="C10">
+                                                            <Condition>
+                                                              <Expression>
+                                                                <Param><![CDATA[86]]></Param>
+                                                              </Expression>
+                                                              <ActionSet>
+                                                                <Action DefId="A1">
+                                                                  <Expression>
+                                                                    <Param><![CDATA[5]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                                <Action DefId="A2">
+                                                                  <Expression>
+                                                                    <Param><![CDATA["f14"]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                              </ActionSet>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                        <Condition>
+                                                          <Expression>
+                                                            <Param><![CDATA[85]]></Param>
+                                                          </Expression>
+                                                          <Partition DefId="C10">
+                                                            <Condition>
+                                                              <Expression>
+                                                                <Param><![CDATA[101]]></Param>
+                                                              </Expression>
+                                                              <ActionSet>
+                                                                <Action DefId="A1">
+                                                                  <Expression>
+                                                                    <Param><![CDATA[4]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                                <Action DefId="A2">
+                                                                  <Expression>
+                                                                    <Param><![CDATA["f15"]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                              </ActionSet>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                      </Partition>
+                                                    </Condition>
+                                                    <Condition>
+                                                      <Expression>
+                                                        <Otherwise />
+                                                      </Expression>
+                                                      <Partition DefId="C9">
+                                                        <Condition>
+                                                          <Expression />
+                                                          <Partition DefId="C10">
+                                                            <Condition>
+                                                              <Expression />
+                                                              <ActionSet>
+                                                                <Action DefId="A1">
+                                                                  <Expression />
+                                                                </Action>
+                                                                <Action DefId="A2">
+                                                                  <Expression>
+                                                                    <Param><![CDATA["f16"]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                              </ActionSet>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                      </Partition>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Otherwise />
+                                  </Expression>
+                                  <Partition DefId="C5">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C9">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[-1]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C10">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[16]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA[9]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["f12"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[15]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C10">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[53]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA[6]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["f13"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[52]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C10">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[86]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA[5]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["f14"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[85]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C10">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[101]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA[4]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["f15"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Otherwise />
+                                      </Expression>
+                                      <Partition DefId="C9">
+                                        <Condition>
+                                          <Expression />
+                                          <Partition DefId="C10">
+                                            <Condition>
+                                              <Expression />
+                                              <ActionSet>
+                                                <Action DefId="A1">
+                                                  <Expression />
+                                                </Action>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["f16"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Otherwise />
+                              </Expression>
+                              <Partition DefId="C6">
+                                <Condition>
+                                  <Expression />
+                                  <Partition DefId="C4">
+                                    <Condition>
+                                      <Expression />
+                                      <Partition DefId="C12">
+                                        <Condition>
+                                          <Expression />
+                                          <Partition DefId="C14">
+                                            <Condition>
+                                              <Expression />
+                                              <Partition DefId="C5">
+                                                <Condition>
+                                                  <Expression />
+                                                  <Partition DefId="C9">
+                                                    <Condition>
+                                                      <Expression />
+                                                      <Partition DefId="C10">
+                                                        <Condition>
+                                                          <Expression />
+                                                          <ActionSet>
+                                                            <Action DefId="A1">
+                                                              <Expression />
+                                                            </Action>
+                                                            <Action DefId="A2">
+                                                              <Expression>
+                                                                <Param><![CDATA["f30"]]></Param>
+                                                              </Expression>
+                                                            </Action>
+                                                          </ActionSet>
+                                                        </Condition>
+                                                      </Partition>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C15">
+                            <Condition>
+                              <Expression />
+                              <Partition DefId="C6">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C12">
+                                    <Condition>
+                                      <Expression />
+                                      <Partition DefId="C14">
+                                        <Condition>
+                                          <Expression />
+                                          <Partition DefId="C5">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <Partition DefId="C9">
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[-1]]></Param>
+                                                  </Expression>
+                                                  <Partition DefId="C10">
+                                                    <Condition>
+                                                      <Expression>
+                                                        <Param><![CDATA[16]]></Param>
+                                                      </Expression>
+                                                      <ActionSet>
+                                                        <Action DefId="A1">
+                                                          <Expression>
+                                                            <Param><![CDATA[9]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A2">
+                                                          <Expression>
+                                                            <Param><![CDATA["f31"]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                      </ActionSet>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[15]]></Param>
+                                                  </Expression>
+                                                  <Partition DefId="C10">
+                                                    <Condition>
+                                                      <Expression>
+                                                        <Param><![CDATA[53]]></Param>
+                                                      </Expression>
+                                                      <ActionSet>
+                                                        <Action DefId="A1">
+                                                          <Expression>
+                                                            <Param><![CDATA[6]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A2">
+                                                          <Expression>
+                                                            <Param><![CDATA["f32"]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                      </ActionSet>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[52]]></Param>
+                                                  </Expression>
+                                                  <Partition DefId="C10">
+                                                    <Condition>
+                                                      <Expression>
+                                                        <Param><![CDATA[86]]></Param>
+                                                      </Expression>
+                                                      <ActionSet>
+                                                        <Action DefId="A1">
+                                                          <Expression>
+                                                            <Param><![CDATA[5]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A2">
+                                                          <Expression>
+                                                            <Param><![CDATA["f33"]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                      </ActionSet>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[85]]></Param>
+                                                  </Expression>
+                                                  <Partition DefId="C10">
+                                                    <Condition>
+                                                      <Expression>
+                                                        <Param><![CDATA[101]]></Param>
+                                                      </Expression>
+                                                      <ActionSet>
+                                                        <Action DefId="A1">
+                                                          <Expression>
+                                                            <Param><![CDATA[4]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A2">
+                                                          <Expression>
+                                                            <Param><![CDATA["f34"]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                      </ActionSet>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C4">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA["NQ"]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C12">
+                                        <Condition>
+                                          <Expression />
+                                          <Partition DefId="C14">
+                                            <Condition>
+                                              <Expression />
+                                              <ActionSet>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA[1]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["f35"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA["NA"]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C14">
+                                        <Condition>
+                                          <Expression />
+                                          <ActionSet>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA[2]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["f36"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA["MD"]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C14">
+                                        <Condition>
+                                          <Expression />
+                                          <ActionSet>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA[8]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["f37"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA["NB"]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C14">
+                                        <Condition>
+                                          <Expression />
+                                          <ActionSet>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA[3]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["f38"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA["4"]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C14">
+                                        <Condition>
+                                          <Expression />
+                                          <ActionSet>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA[9]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["f39"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Otherwise />
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA["f40"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                    <Condition>
+                      <Expression>
+                        <Otherwise />
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A2">
+                          <Expression>
+                            <Param><![CDATA["f41"]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                  </Partition>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Otherwise />
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["f42"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+              </Partition>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Otherwise />
+              </Expression>
+              <ActionSet>
+                <Action DefId="A2">
+                  <Expression>
+                    <Param><![CDATA["f43"]]></Param>
+                  </Expression>
+                </Action>
+              </ActionSet>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Otherwise />
+          </Expression>
+          <ActionSet>
+            <Action DefId="A2">
+              <Expression>
+                <Param><![CDATA["f44"]]></Param>
+              </Expression>
+            </Action>
+          </ActionSet>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[FinalRank]]></Data>
+      <Data Name="Definitions(A1)#Width">115</Data>
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[Str]]></Data>
+      <Data Name="Definitions(A2)#Width">66</Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[company exists]]></Data>
+      <Data Name="Definitions(C1)#Width">59</Data>
+      <Data Name="Definitions(C10)#HeaderText"><![CDATA[final grade <=]]></Data>
+      <Data Name="Definitions(C10)#Width">96</Data>
+      <Data Name="Definitions(C11)#HeaderText"><![CDATA[company score - before  exists]]></Data>
+      <Data Name="Definitions(C11)#Width">97</Data>
+      <Data Name="Definitions(C12)#HeaderText"><![CDATA[before economist rank defined ]]></Data>
+      <Data Name="Definitions(C12)#Width">118</Data>
+      <Data Name="Definitions(C13)#HeaderText"><![CDATA[new grade date defined ]]></Data>
+      <Data Name="Definitions(C13)#Width">57</Data>
+      <Data Name="Definitions(C14)#HeaderText"><![CDATA[economist rank expiered]]></Data>
+      <Data Name="Definitions(C15)#BackColor">#ffe6e6fa</Data>
+      <Data Name="Definitions(C15)#HeaderText"><![CDATA[Before Rank exists]]></Data>
+      <Data Name="Definitions(C15)#Width">108</Data>
+      <Data Name="Definitions(C17)#Width">75</Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[Before 4]]></Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[score statistics exists]]></Data>
+      <Data Name="Definitions(C3)#Width">79</Data>
+      <Data Name="Definitions(C4)#BackColor">#fff5f5f5</Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[AutoRank]]></Data>
+      <Data Name="Definitions(C4)#Width">75</Data>
+      <Data Name="Definitions(C5)#HeaderText"><![CDATA[Final Grade Defined ]]></Data>
+      <Data Name="Definitions(C5)#Width">85</Data>
+      <Data Name="Definitions(C6)#HeaderText"><![CDATA[AutoRank exists]]></Data>
+      <Data Name="Definitions(C6)#Width">91</Data>
+      <Data Name="Definitions(C7)#HeaderText"><![CDATA[is score relevant ]]></Data>
+      <Data Name="Definitions(C7)#Width">95</Data>
+      <Data Name="Definitions(C8)#HeaderText"><![CDATA[company score exists]]></Data>
+      <Data Name="Definitions(C8)#Width">97</Data>
+      <Data Name="Definitions(C9)#HeaderText"><![CDATA[final grade >=]]></Data>
+      <Data Name="Definitions(C9)#Width">96</Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

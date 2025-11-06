@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<Project Guid="16ac41dd-3280-4beb-8a8d-453323323308" SccAuxPath="SAK" SccLocalPath="SAK" SccProjectName="SAK" SccProvider="SAK" xmlns="http://www.ilog.com/rules/visual_studio/7.0">
+  <Properties AssemblyName="DnB.Shany.BusinessRules.RulesMaxCredit" RulesetNamespace="" DefaultPackage="DnB.Shany.BusinessRules.RulesMaxCredit" RulesetName="ShanyRules" OutputType="ClassLibrary" PreBuildEvent="" PostBuildEvent="" RunPostBuildEvent="OnBuildSuccessful" AssemblyInfoTitle="" AssemblyInfoDescription="" AssemblyInfoConfiguration="" AssemblyInfoCompany="" AssemblyInfoProduct="" AssemblyInfoCopyright="" AssemblyInfoTrademark="" AssemblyInfoCulture="" AssemblyInfoVersion="1.0.0.*" AssemblyInfoDelaySign="False" AssemblyInfoKeyFile="..\..\DnB.Shany.Forms\DnB.Shany.Forms.Infrastructure\ShanyKey.snk" AssemblyInfoKeyName="">
+    <Build>
+      <Config Name="Debug" ExtractorPath="" DebugSymbols="True" TreatWarningsAsErrors="False" EmbedRuleProperties="True" />
+      <Config Name="Release" ExtractorPath="" DebugSymbols="False" TreatWarningsAsErrors="False" EmbedRuleProperties="True" />
+    </Build>
+    <RulesetParameters>
+      <RulesetParameter Name="Teststr" Type="System.Object" Mode="Out" />
+      <RulesetParameter Name="NewsItemCreationParameters" Type="DnB.Shany.BusinessRules.Entities.NewsItemCreationParameters" Mode="InOut" />
+      <RulesetParameter Name="QueueRecord" Type="DnB.Shany.QueueManager.BusinessEntities.QueueRecord" Mode="InOut" />
+    </RulesetParameters>
+    <SynchronizationParameters>
+      <Section name="Project.General.Category">
+        <Parameter name="NewRuleFile" value="" />
+        <Parameter name="FactoryName" value="" />
+        <Parameter name="PublishingLanguage" value="en-US" />
+      </Section>
+      <Section name="JavaRuleTeamServer">
+        <Parameter name="TeamServerURL" value="" />
+        <Parameter name="DataSource" value="" />
+        <Parameter name="ProjectName" value="" />
+      </Section>
+      <Section name="FileSystemTeamServer">
+        <Parameter name="Directory" value="" />
+      </Section>
+      <Section name="WindowsSharePointTeamServer">
+        <Parameter name="SiteURL" value="" />
+        <Parameter name="DocumentLibrary" value="" />
+      </Section>
+    </SynchronizationParameters>
+  </Properties>
+  <References>
+    <Reference Name="DnB.Shany.BusinessRules.IlogExtentions" AssemblyName="DnB.Shany.BusinessRules.IlogExtentions" Project="618e4938-5177-4e16-8308-2dd001d791e9" Private="True" />
+    <Reference Name="DnB.Shany.BusinessRules.Bom.MaxCredit" AssemblyName="DnB.Shany.BusinessRules.Bom.MaxCredit" Project="2bd7267c-938d-4dc9-90a4-8f87ec26b808" Private="True" />
+  </References>
+  <Files>
+    <File Path="MaxCredit\MaxCreditPhase1.dtx" BuildAction="Compile" />
+    <File Path="MaxCredit\MaxCreditPhase2.dtx" BuildAction="Compile" />
+    <File Path="MaxCredit\MaxCreditPhase3.dtx" BuildAction="Compile" />
+    <File Path="MaxCredit\SpecialMaxCreditText.dtx" BuildAction="Compile" />
+    <File Path="MaxCredit\SpecialMaxCreditText.rfx" BuildAction="Compile" />
+  </Files>
+</Project>

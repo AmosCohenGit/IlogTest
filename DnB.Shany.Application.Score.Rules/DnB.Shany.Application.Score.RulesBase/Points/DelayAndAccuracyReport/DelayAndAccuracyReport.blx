@@ -1,0 +1,211 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">b564817f-b9f4-4e2a-b09e-e5887757b794</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.Points.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DelayAndAccuracyReport</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-05-08T09:37:12.6440705Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-30T10:11:59.9854874Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" and field 				"CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType "CompanyScoreStatistics" and field 			"CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" }
+		- (the after of the company score before after entity pair is auto rank defined is false or (the after of the company score before after entity pair is auto rank defined is true
+and the auto rank of the after of the company score before after entity pair is not one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NQ", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NA", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "MD"}) is true)
+		- ( ( the company score statistics is supplier reports count defined is true and  
+            the supplier reports count of the company score statistics is less than 1 ) 
+          or 
+			( the company score statistics is supplier reports count defined is false ) ) ,
+then 
+AddPointsToCompany(SectionKey= "DelayAndAccuracyReport" , Company= the company , CompanyScore= the after of the company score before after entity pair , Points= 110 , ShanyScorePointsResult=  ShanyScorePointsResult  ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">ee3237b3-fe7c-4b76-bed1-bf9436e6325d</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.Points.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DelayAndAccuracyReport2</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-05-08T09:37:12.6440705Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-30T10:12:12.4137301Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" and field 				"CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType "CompanyScoreStatistics" and field 			"CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" }
+		- (the after of the company score before after entity pair is auto rank defined is false or (the after of the company score before after entity pair is auto rank defined is true
+and the auto rank of the after of the company score before after entity pair is not one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NQ", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NA", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "MD"}) is true)
+		- the supplier reports bads count of the company score statistics is 0
+		-  ( the company score statistics is supplier reports count defined is true and  
+            the supplier reports count of the company score statistics is more than 0 )is true  ,
+then 
+AddPointsToCompany(SectionKey= "DelayAndAccuracyReport" , Company= the company , CompanyScore= the after of the company score before after entity pair , Points= 52 , ShanyScorePointsResult=  ShanyScorePointsResult  ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">b15200ef-59ce-4289-970c-783c9d846dfe</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.Points.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DelayAndAccuracyReport3</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-05-08T09:37:12.6440705Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-30T10:12:27.5822468Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" and field 				"CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType "CompanyScoreStatistics" and field  "CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" }
+		- (the after of the company score before after entity pair is auto rank defined is false or (the after of the company score before after entity pair is auto rank defined is true
+and the auto rank of the after of the company score before after entity pair is not one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NQ", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NA", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "MD"}) is true)
+		- the supplier reports good trade relation count of the company score statistics is more than 0 
+-  ( the company score statistics is supplier reports count defined is true and  
+            the supplier reports count of the company score statistics is more than 0 )is true ,
+then 
+AddPointsToCompany(SectionKey= "DelayAndAccuracyReport" , Company= the company , CompanyScore= the after of the company score before after entity pair , Points= 12 , ShanyScorePointsResult=  ShanyScorePointsResult  ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">be87bf7c-0e0a-42ad-8c78-b3e7138bef4b</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.Points.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DelayAndAccuracyReport4</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-05-08T09:37:12.6440705Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-30T10:12:38.6063491Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" and field 				"CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType "CompanyScoreStatistics" and field 			"CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" }
+		- (the after of the company score before after entity pair is auto rank defined is false or (the after of the company score before after entity pair is auto rank defined is true
+and the auto rank of the after of the company score before after entity pair is not one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NQ", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NA", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "MD"}) is true)
+		- the company score statistics is supplier reports count defined is true   
+		- the supplier reports count of the company score statistics is more than 0
+		- the supplier reports accuracy count of the company score statistics is more than 0
+		- ( the supplier reports accuracy count of the company score statistics /  the supplier reports count of the company score statistics ) * 100 is more than 59 ,
+then 
+AddPointsToCompany(SectionKey= "DelayAndAccuracyReport" , Company= the company , CompanyScore= the after of the company score before after entity pair , Points= 6 , ShanyScorePointsResult=  ShanyScorePointsResult  ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">520a96ef-cadc-4bc1-8729-5d427e2013f6</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.Points.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DelayAndAccuracyReport5</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-05-08T09:37:12.6440705Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-30T10:13:17.2482129Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" and field 				"CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType "CompanyScoreStatistics" and field 			"CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" }
+		- (the after of the company score before after entity pair is auto rank defined is false or (the after of the company score before after entity pair is auto rank defined is true
+and the auto rank of the after of the company score before after entity pair is not one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NQ", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NA", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "MD"}) is true)
+		- the company score statistics is supplier reports count defined is true   
+		- the supplier reports count of the company score statistics is more than 0
+		- the supplier reports delay count of the company score statistics is more than 0
+		- ( the supplier reports delay count of the company score statistics /  the supplier reports count of the company score statistics ) * 100 is less than 15 ,
+then 
+AddPointsToCompany(SectionKey= "DelayAndAccuracyReport" , Company= the company , CompanyScore= the after of the company score before after entity pair , Points= 75 , ShanyScorePointsResult=  ShanyScorePointsResult  ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">63831b55-0922-4554-b16c-ee164f70ce63</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.Points.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DelayAndAccuracyReport 20</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-06-27T07:37:33.7137452Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-06-27T07:36:15.8541452Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" and field 				"CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType "CompanyScoreStatistics" and field 			"CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" }
+		- (the after of the company score before after entity pair is auto rank defined is false or (the after of the company score before after entity pair is auto rank defined is true
+and the auto rank of the after of the company score before after entity pair is not one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NQ", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NA", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "MD"}) is true)
+		- the company score statistics is supplier reports count defined is true   
+		- the supplier reports count of the company score statistics is more than 0
+		- the supplier reports delay count of the company score statistics is 0
+
+then 
+AddPointsToCompany(SectionKey= "DelayAndAccuracyReport" , Company= the company , CompanyScore= the after of the company score before after entity pair , Points= 75 , ShanyScorePointsResult=  ShanyScorePointsResult  ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">6ccfe0c9-9205-42c4-99b0-7aef40a68bc7</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.Points.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DelayAndAccuracyReport6</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-05-20T17:26:00.3225007Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-30T10:13:38.6743553Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" and field 				"CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType "CompanyScoreStatistics" and field 			"CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" }
+		- (the after of the company score before after entity pair is auto rank defined is false or (the after of the company score before after entity pair is auto rank defined is true
+and the auto rank of the after of the company score before after entity pair is not one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NQ", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NA",the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "MD"}) is true)
+		- the company score statistics is supplier reports count defined is true   
+		- the supplier reports count of the company score statistics is more than 0
+		- the supplier reports delay count of the company score statistics is more than 0
+		- ( the supplier reports delay count of the company score statistics /  the supplier reports count of the company score statistics ) * 100 is more than 15 
+- ( the supplier reports delay count of the company score statistics /  the supplier reports count of the company score statistics ) * 100 is less than 26,
+then 
+AddPointsToCompany(SectionKey= "DelayAndAccuracyReport" , Company= the company , CompanyScore= the after of the company score before after entity pair , Points= 46 , ShanyScorePointsResult=  ShanyScorePointsResult  ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">de4a5a21-e65a-4bc4-864b-2977cdf35a59</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.Points.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DelayAndAccuracyReport7</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-05-20T17:26:00.3225007Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-30T10:13:53.5218399Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" and field 				"CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType "CompanyScoreStatistics" and field 			"CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" }
+		- (the after of the company score before after entity pair is auto rank defined is false or (the after of the company score before after entity pair is auto rank defined is true
+and the auto rank of the after of the company score before after entity pair is not one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NQ", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NA", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "MD"}) is true)
+		- the company score statistics is supplier reports count defined is true   
+		- the supplier reports count of the company score statistics is more than 0
+		- the supplier reports delay count of the company score statistics is more than 0
+		- ( the supplier reports delay count of the company score statistics /  the supplier reports count of the company score statistics ) * 100 is more than 25 
+-  ( the supplier reports delay count of the company score statistics /  the supplier reports count of the company score statistics ) * 100 is less than 76,
+then 
+AddPointsToCompany(SectionKey= "DelayAndAccuracyReport" , Company= the company , CompanyScore= the after of the company score before after entity pair , Points= 38 , ShanyScorePointsResult=  ShanyScorePointsResult  ) ;]]></Body>
+  </Rule>
+</Rules>

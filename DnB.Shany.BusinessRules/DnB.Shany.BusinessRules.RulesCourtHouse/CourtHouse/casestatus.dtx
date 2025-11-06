@@ -1,0 +1,141 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.RulesCourtHouse.CourtHouse</brprop:Package>
+    <brprop:LastModificationAuthor>Administrator</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2021-06-06T16:06:25.9342493Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2009-12-31T14:32:39.5711492Z</brprop:CreationDate>
+    <brprop:Author>rane</brprop:Author>
+    <brprop:Name>CaseStatus</brprop:Name>
+    <brprop:Uuid>032f8933-3d88-4c3e-aa14-5bdd7b13db7c</brprop:Uuid>
+    <Locale xmlns="http://schemas.ilog.com/Rules/1.1/Properties">en_US</Locale>
+  </Properties>
+  <Body>
+    <Properties>
+      <Property Name="Check.Gap">false</Property>
+      <Property Name="Check.Overlap">false</Property>
+    </Properties>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the status of the before of the court case before after entity pair equals the status of the after of the court case before after entity pair is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the record status of  the before of the court case before after entity pair is the PickList Key for entityType "CourtCase" and field "RecordStatus" when the Value of the field is <a string>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[set Teststr to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the status of the before of the court case before after entity pair to <a number>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A3">
+          <ExpressionDefinition>
+            <Text><![CDATA[Send the news item received in 'NewsItemCreationParameters' with the Template Name <a string> , Title  the case number of the after of the court case before after entity pair + " " +  <a string> , Status <a status> , Item Origin <an item origin> , Destination <a destination> , Summary <a string> , Essential <an essential> , Essential Type <an essential type> , Article summary "", Main chapter name "", Main chapter section "", NewsItemType <a news item type> , NewsItemSubType <a news item sub type> , Relate it to the company of 'NewsItemCreationParameters']]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C2">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[false]]></Param>
+          </Expression>
+          <Partition DefId="C3">
+            <Condition>
+              <Expression>
+                <Param><![CDATA["נקלט"]]></Param>
+              </Expression>
+              <ActionSet>
+                <Action DefId="A2">
+                  <Expression>
+                    <Param><![CDATA["1"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A1">
+                  <Expression>
+                    <Param><![CDATA[the status of the after of the court case before after entity pair]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A3">
+                  <Expression>
+                    <Param><![CDATA["UpdateCaseStatusToAllCaseSides"]]></Param>
+                    <Param><![CDATA["עדכון סטטוס לתיק"]]></Param>
+                    <Param><![CDATA[Status_Auto]]></Param>
+                    <Param><![CDATA[ItemOrigin_Judicial]]></Param>
+                    <Param><![CDATA[Destination_External]]></Param>
+                    <Param><![CDATA[""]]></Param>
+                    <Param><![CDATA[Essential_LessEssential]]></Param>
+                    <Param><![CDATA[EssentialType_Negative]]></Param>
+                    <Param><![CDATA[NewsItemType_Courts]]></Param>
+                    <Param><![CDATA[NewsItemSubType_CaseStatusUpdate]]></Param>
+                  </Expression>
+                </Action>
+              </ActionSet>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[Set Status]]></Data>
+      <Data Name="Definitions(A1)#TextAlign">Center</Data>
+      <Data Name="Definitions(A1)#Width">401</Data>
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[Set TestStr]]></Data>
+      <Data Name="Definitions(A2)#Width">76</Data>
+      <Data Name="Definitions(A3)#HeaderText"><![CDATA[Send News Item]]></Data>
+      <Data Name="Definitions(A3)#Width">830</Data>
+      <Data Name="Definitions(A3)[0]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A3)[1]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A3)[2]#HeaderText"><![CDATA[a status]]></Data>
+      <Data Name="Definitions(A3)[3]#HeaderText"><![CDATA[an item origin]]></Data>
+      <Data Name="Definitions(A3)[4]#HeaderText"><![CDATA[a destination]]></Data>
+      <Data Name="Definitions(A3)[5]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A3)[6]#HeaderText"><![CDATA[an essential]]></Data>
+      <Data Name="Definitions(A3)[7]#HeaderText"><![CDATA[an essential type]]></Data>
+      <Data Name="Definitions(A3)[8]#HeaderText"><![CDATA[a news item type]]></Data>
+      <Data Name="Definitions(A3)[9]#HeaderText"><![CDATA[a news item sub type]]></Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[Check status]]></Data>
+      <Data Name="Definitions(C2)#TextAlign">Center</Data>
+      <Data Name="Definitions(C2)#Width">82</Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[Record Status]]></Data>
+      <Data Name="Definitions(C3)#TextAlign">Center</Data>
+      <Data Name="Definitions(C3)#Width">92</Data>
+    </ResourceSet>
+    <ResourceSet Locale="en_AU">
+      <Data Name="Definitions(A1)#Width">314</Data>
+      <Data Name="Definitions(A2)#Width">882</Data>
+      <Data Name="Definitions(A2)[0]#HeaderText"><![CDATA[Template name]]></Data>
+      <Data Name="Definitions(A2)[1]#HeaderText"><![CDATA[Title]]></Data>
+      <Data Name="Definitions(A2)[2]#HeaderText"><![CDATA[a status]]></Data>
+      <Data Name="Definitions(A2)[3]#HeaderText"><![CDATA[an item origin]]></Data>
+      <Data Name="Definitions(A2)[4]#HeaderText"><![CDATA[Summary (Content)]]></Data>
+      <Data Name="Definitions(A2)[5]#HeaderText"><![CDATA[an essential]]></Data>
+      <Data Name="Definitions(A2)[6]#HeaderText"><![CDATA[an essential type]]></Data>
+      <Data Name="Definitions(A2)[7]#HeaderText"><![CDATA[a destination]]></Data>
+      <Data Name="Definitions(C2)#Width">124</Data>
+      <Data Name="Definitions(C3)#Width">92</Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

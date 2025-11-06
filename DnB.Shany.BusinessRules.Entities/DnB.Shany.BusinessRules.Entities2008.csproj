@@ -1,0 +1,184 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="3.5" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{7ADB4B26-A22B-4F5E-BB41-9A4691582253}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>DnB.Shany.BusinessRules.Entities</RootNamespace>
+    <AssemblyName>DnB.Shany.BusinessRules.Entities</AssemblyName>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>ShanyKey.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ILOG.Rules, Version=7.0.3018.1, Culture=neutral, PublicKeyToken=249b1f6759e7ef16, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\Program Files\IBM\WebSphere\ILOG Rules for .NET\Rule Studio for .NET\Bin\Public Assemblies\ILOG.Rules.dll</HintPath>
+    </Reference>
+    <Reference Include="ILOG.Rules.RuleEngine, Version=7.0.3018.1, Culture=neutral, PublicKeyToken=249b1f6759e7ef16, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\Program Files\IBM\WebSphere\ILOG Rules for .NET\Rule Studio for .NET\Bin\Public Assemblies\ILOG.Rules.RuleEngine.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.Entity">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Telerik.WinControls, Version=2009.3.9.1203, Culture=neutral, PublicKeyToken=5bb2a467cbec794e" />
+    <Reference Include="Telerik.WinControls.UI, Version=2009.3.9.1203, Culture=neutral, PublicKeyToken=5bb2a467cbec794e" />
+    <Reference Include="TelerikCommon, Version=2009.3.9.1203, Culture=neutral, PublicKeyToken=5bb2a467cbec794e" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AddressBeforeAfterEntityPair.cs" />
+    <Compile Include="AddressTranslationBeforeAfterEntityPair.cs" />
+    <Compile Include="BankAccountBeforeAfterEntityPair.cs" />
+    <Compile Include="BankAccountLimitationHistoryBeforeAfterEntityPair.cs" />
+    <Compile Include="BankAccountValidationHistoryBeforeAfterEntityPair.cs" />
+    <Compile Include="BankBeforeAfterEntityPair.cs" />
+    <Compile Include="BankBranchBankBranchTypeBeforeAfterEntityPair.cs" />
+    <Compile Include="BankBranchBeforeAfterEntityPair.cs" />
+    <Compile Include="CompanyActivityBeforeAfterEntityPair.cs" />
+    <Compile Include="CompanyManagementBeforeAfterEntityPair.cs" />
+    <Compile Include="CompanyScoreBeforeAfterEntityPair.cs" />
+    <Compile Include="CompanyScoreStatisticsBeforeAfterEntityPair.cs" />
+    <Compile Include="CompanySicBeforeAfterEntityPair.cs" />
+    <Compile Include="FinancialRelationsNewsItemBeforeAfterEntityPair.cs" />
+    <Compile Include="FinancialRelationsBeforeAfterEntityPair.cs" />
+    <Compile Include="DelayAndAccuracyReportBeforeAfterEntityPair.cs" />
+    <Compile Include="GuardianBankruptcyBeforeAfterEntityPair.cs" />
+    <Compile Include="MaxCreditBeforeAfterEntityPair.cs" />
+    <Compile Include="RepresentedCompanyBeforeAfterEntityPair.cs" />
+    <Compile Include="MatcherResult\BankBranchMatcherResult.cs" />
+    <Compile Include="BankBranchTranslationBeforeAfterEntityPair.cs" />
+    <Compile Include="BankBranchTypeBeforeAfterEntityPair.cs" />
+    <Compile Include="MatcherResult\BankMatcherResult.cs" />
+    <Compile Include="BankOfIsraelLimitedAccounts.cs" />
+    <Compile Include="BankTranslationBeforeAfterEntityPair.cs" />
+    <Compile Include="BaseBeforeAfterPair.cs" />
+    <Compile Include="MatcherResult\CityMatcherResult.cs" />
+    <Compile Include="MatcherResult\CompanyMatcherResult.cs" />
+    <Compile Include="MatcherResult\ContactMatcherResult.cs" />
+    <Compile Include="ContractorClassificationExtender.cs" />
+    <Compile Include="CourtCaseBeforeAfterEntityPair.cs" />
+    <Compile Include="CaseDocumentsBeforeAfterEntityPair.cs" />
+    <Compile Include="CaseSideBeforeAfterEntityPair.cs" />
+    <Compile Include="CaseStatusHistoryBeforeAfterEntityPair.cs" />
+    <Compile Include="CheckBeforeAfterEntityPair.cs" />
+    <Compile Include="CityBeforeAfterEntityPair.cs" />
+    <Compile Include="CityTranslationBeforeAfterEntityPair.cs" />
+    <Compile Include="CompanyBankAccountBeforeAfterEntityPair.cs" />
+    <Compile Include="CompanyBeforeAfterEntityPair.cs" />
+    <Compile Include="CompanyExtendedFieldBeforeAfterEntityPair.cs" />
+    <Compile Include="CompanyNameBeforeAfterEntityPair.cs" />
+    <Compile Include="CompanyNameTranslationBeforeAfterEntityPair.cs" />
+    <Compile Include="CompanyNewsItemBeforeAfterEntityPair.cs" />
+    <Compile Include="CompanyProjectRelationshipBeforeAfterEntityPair.cs" />
+    <Compile Include="CompanyTradeRelationsBeforeAfterEntityPair.cs" />
+    <Compile Include="CompanyTranslationBeforeAfterEntityPair.cs" />
+    <Compile Include="ContactBeforeAfterEntityPair.cs" />
+    <Compile Include="ContactEducationBeforeAfterEntityPair.cs" />
+    <Compile Include="ContactEducationTranslationBeforeAfterEntityPair.cs" />
+    <Compile Include="ContactTranslationBeforeAfterEntityPair.cs" />
+    <Compile Include="ContractorClassificationAmountLimitBeforeAfterEntityPair.cs" />
+    <Compile Include="ContractorClassificationBeforeAfterEntityPair.cs" />
+    <Compile Include="CountryTranslationBeforeAfterEntityPair.cs" />
+    <Compile Include="CourtBeforeAfterEntityPair.cs" />
+    <Compile Include="DistrictTranslationBeforeAfterEntityPair.cs" />
+    <Compile Include="DunsNumeratorBeforeAfterEntityPair.cs" />
+    <Compile Include="EmailBeforeAfterEntityPair.cs" />
+    <Compile Include="EmployeesStatisticsBeforeAfterEntityPair.cs" />
+    <Compile Include="EntityDocsBeforeAfterEntityPair.cs" />
+    <Compile Include="MetadataReportTypeBeforeAfterEntityPair.cs" />
+    <Compile Include="NewsItemAnalystChapterBeforeAfterEntityPair.cs" />
+    <Compile Include="NewsItemAnalystChapterTranslationBeforeAfterEntityPair.cs" />
+    <Compile Include="NewsItemAnalystSectionDescriptionBeforeAfterEntityPair.cs" />
+    <Compile Include="NewsItemAnalystSectionDescriptionTranslationBeforeAfterEntityPair.cs" />
+    <Compile Include="NewsItemBeforeAfterEntityPair.cs" />
+    <Compile Include="NewsItemClassificationCategoryBeforeAfterEntityPair.cs" />
+    <Compile Include="NewsItemClassificationCategoryTranslationBeforeAfterEntityPair.cs" />
+    <Compile Include="NewsItemClassificationSubCategoryBeforeAfterEntityPair.cs" />
+    <Compile Include="NewsItemClassificationSubCategoryTranslationBeforeAfterEntityPair.cs" />
+    <Compile Include="NewsItemCreationParameters.cs" />
+    <Compile Include="NewsItemTranslationBeforeAfterEntityPair.cs" />
+    <Compile Include="PhoneBeforeAfterEntityPair.cs" />
+    <Compile Include="ProjectBeforeAfterEntityPair.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RelatedCasesBeforeAfterEntityPair.cs" />
+    <Compile Include="ReportBeforeAfterEntityPair.cs" />
+    <Compile Include="SevereLimitationHistoryBeforeAfterEntityPair.cs" />
+    <Compile Include="ShanyDocumentBeforeAfterEntityPair.cs" />
+    <Compile Include="StreetBeforeAfterEntityPair.cs" />
+    <Compile Include="StreetTranslationBeforeAfterEntityPair.cs" />
+    <Compile Include="TranslationDictionaryBeforeAfterEntityPair.cs" />
+    <Compile Include="TurnoversBeforeAfterEntityPair.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Dnb.Shany.Core\Dnb.Shany.Application.BusinessEntities\DnB.Shany.Application.BusinessEntities.csproj">
+      <Project>{F8707C6D-0FEE-42E4-8E93-20BC6EC9409F}</Project>
+      <Name>DnB.Shany.Application.BusinessEntities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Dnb.Shany.Core\DnB.Shany.Core.BusinessEntities\DnB.Shany.Core.BusinessEntities.csproj">
+      <Project>{25FE1B45-42A4-475C-AD05-EE62A70F9D7A}</Project>
+      <Name>DnB.Shany.Core.BusinessEntities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\DnB.Shany.QueueManager\DnB.Shany.QueueManager.BusinessEntities\DnB.Shany.QueueManager.BusinessEntities.csproj">
+      <Project>{D70DC67A-0212-45ED-9E29-20B5E816807B}</Project>
+      <Name>DnB.Shany.QueueManager.BusinessEntities</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ShanyKey.snk" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <ProjectExtensions>
+    <VisualStudio>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>

@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Ruleflow xmlns="http://schemas.ilog.com/Rules/7.0/Ruleflow">
+  <Properties>
+    <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">66dc923b-0b95-44e6-9aa1-73980c598feb</Uuid>
+    <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.RulesCompany.DelayAndAccuracyReport</Package>
+    <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DelayAndAccuracyReportValidation</Name>
+    <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">omerm</LastModificationAuthor>
+    <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-13T09:07:02.6020894Z</LastModificationDate>
+    <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-12T13:22:41.9608051Z</CreationDate>
+    <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">omerm</Author>
+  </Properties>
+  <Body>
+    <TaskList>
+      <StartTask Identifier="StartTask" />
+      <StopTask Identifier="StopTask" />
+      <RuleTask Identifier="Rule Task1">
+        <RuleList>
+          <Rule Uuid="4059ed8c-0026-4ff9-b9d6-dc6926a2f33b" />
+          <Rule Uuid="1adcb9a8-719f-4f05-80da-4dd75956d951" />
+          <Rule Uuid="c5ea7a16-adc7-4b70-9bce-068d22acf5a9" />
+          <Rule Uuid="8ef017cf-5774-4a4e-85e8-2a6e6f8a522e" />
+          <Rule Uuid="419d801e-bf77-45b1-9eba-8f61f830cea9" />
+        </RuleList>
+      </RuleTask>
+    </TaskList>
+    <NodeList>
+      <TaskNode Task="StartTask" Identifier="startTaskNode1" />
+      <TaskNode Task="StopTask" Identifier="stopTaskNode1" />
+      <TaskNode Task="Rule Task1" Identifier="ruleTaskNode1" />
+    </NodeList>
+    <TransitionList>
+      <Transition Identifier="transition1" Source="startTaskNode1" Target="ruleTaskNode1" />
+      <Transition Identifier="transition2" Source="ruleTaskNode1" Target="stopTaskNode1" />
+    </TransitionList>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="ruleTaskNode1#Rectangle">-80,136,110,51.13671</Data>
+      <Data Name="ruleTaskNode1#TaskAnchors">{{boundsAnchor2;0,0;Top};{boundsAnchor3;0,0;Bottom}}</Data>
+      <Data Name="ruleTaskNode1#TaskName"><![CDATA[Rule Task1]]></Data>
+      <Data Name="ruleTaskNode1#ZOrder">4</Data>
+      <Data Name="startTaskNode1#Rectangle">-40,48,32,32</Data>
+      <Data Name="startTaskNode1#TaskAnchors">{{boundsAnchor1;0,0;Bottom}}</Data>
+      <Data Name="startTaskNode1#ZOrder">0</Data>
+      <Data Name="stopTaskNode1#Rectangle">-40,256,32,32</Data>
+      <Data Name="stopTaskNode1#TaskAnchors">{{boundsAnchor4;0,0;Top}}</Data>
+      <Data Name="stopTaskNode1#ZOrder">1</Data>
+      <Data Name="transition1#EndAnchorName"><![CDATA[boundsAnchor2]]></Data>
+      <Data Name="transition1#LinkPoints">{-23.99445,81.00284;-24.99115,135.0013}</Data>
+      <Data Name="transition1#LinkShapeType">Free</Data>
+      <Data Name="transition1#StartAnchorName"><![CDATA[boundsAnchor1]]></Data>
+      <Data Name="transition1#ZOrder">2</Data>
+      <Data Name="transition2#EndAnchorName"><![CDATA[boundsAnchor4]]></Data>
+      <Data Name="transition2#LinkPoints">{-24.99115,188.1476;-24,256}</Data>
+      <Data Name="transition2#LinkShapeType">Free</Data>
+      <Data Name="transition2#StartAnchorName"><![CDATA[boundsAnchor3]]></Data>
+      <Data Name="transition2#ZOrder">3</Data>
+    </ResourceSet>
+  </Resources>
+</Ruleflow>

@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">4dbdc5aa-dbc5-4582-9ef9-62c334691c49</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.Points.Company</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CompanyType</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-11-21T16:41:19.5179267Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-30T10:09:19.9234828Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" and field 				"CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType "CompanyScoreStatistics" and field 			"CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" }
+		- (the after of the company score before after entity pair is auto rank defined is false or (the after of the company score before after entity pair is auto rank defined is true
+and the auto rank of the after of the company score before after entity pair is not one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NQ", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NA", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "MD"}) is true)
+		- the company is company sub type defined is true
+		/*- the company is trade in stock market defined is true*/
+		- ( the company sub type of the company is one of { the PickList Key for entityType "Company" and field  
+			 			"CompanySubType" when the Value of the field is "חברה ציבורית" , the PickList Key for entityType "Company" and field  
+						 "CompanySubType" when the Value of the field is "חברה פרטית" } )
+		/*- ( the trade in stock market of the company is the PickList Key for entityType "Company" and field "TradeInStockMarket" when the Value of the field is "כן" ) */,
+then 
+AddPointsToCompany(SectionKey= "CompanySubype" , Company= the company , CompanyScore= the after of the company score before after entity pair , Points= 38 , ShanyScorePointsResult=  ShanyScorePointsResult  ) ;]]></Body>
+  </Rule>
+</Rules>

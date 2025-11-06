@@ -1,0 +1,229 @@
+﻿<Project ToolsVersion="3.5" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{B2FD25EA-40B5-495B-A59A-5D67DE98EC2F}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>TestProjectRules</RootNamespace>
+    <AssemblyName>TestProjectRules</AssemblyName>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{3AC096D0-A1C2-E12C-1390-A8335801FDAB};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DnB.Shany.BusinessRules.Bom.Gardian, Version=0.41.601.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\Shany\DnB.Shany.BusinessRules.Bom.Gardian.dll</HintPath>
+    </Reference>
+    <Reference Include="DnB.Shany.BusinessRules.RulesGuardian, Version=1.0.0.16435, Culture=neutral, PublicKeyToken=008a1771fe689807, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\DnB.Shany.BusinessRules.RulesGuardian\Debug\DnB.Shany.BusinessRules.RulesGuardian.dll</HintPath>
+    </Reference>
+    <Reference Include="DnB.Shany.BusinessRules.Validation, Version=1.0.0.26920, Culture=neutral, PublicKeyToken=008a1771fe689807, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\Shany\DnB.Shany.BusinessRules.Validation.dll</HintPath>
+    </Reference>
+    <Reference Include="DnB.Shany.BusinessRules.ValidationLogic, Version=0.32.311.0, Culture=neutral, PublicKeyToken=008a1771fe689807, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\Shany\DnB.Shany.BusinessRules.ValidationLogic.dll</HintPath>
+    </Reference>
+    <Reference Include="DnB.Shany.Common, Version=0.41.1228.0, Culture=neutral, PublicKeyToken=008a1771fe689807, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\Shany\DnB.Shany.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Dnb.Shany.Core.Archive, Version=0.24.1123.0, Culture=neutral, PublicKeyToken=008a1771fe689807, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\Shany\Dnb.Shany.Core.Archive.dll</HintPath>
+    </Reference>
+    <Reference Include="DnB.Shany.Core.BusinessLogic, Version=0.32.311.0, Culture=neutral, PublicKeyToken=008a1771fe689807, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\Shany\DnB.Shany.Core.BusinessLogic.dll</HintPath>
+    </Reference>
+    <Reference Include="DnB.Shany.Core.Metadata, Version=0.31.101.0, Culture=neutral, PublicKeyToken=008a1771fe689807, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\Shany\DnB.Shany.Core.Metadata.dll</HintPath>
+    </Reference>
+    <Reference Include="DnB.Shany.Core.Security, Version=0.24.1123.0, Culture=neutral, PublicKeyToken=008a1771fe689807, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\Shany\DnB.Shany.Core.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="DnB.Shany.Core.Validations, Version=0.32.303.0, Culture=neutral, PublicKeyToken=008a1771fe689807, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\Shany\DnB.Shany.Core.Validations.dll</HintPath>
+    </Reference>
+    <Reference Include="DnB.Shany.Data.Extentions, Version=0.31.101.0, Culture=neutral, PublicKeyToken=008a1771fe689807, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\Shany\DnB.Shany.Data.Extentions.dll</HintPath>
+    </Reference>
+    <Reference Include="DnB.Shany.Import.BusinessEntities, Version=0.32.426.0, Culture=neutral, PublicKeyToken=008a1771fe689807, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\Shany\DnB.Shany.Import.BusinessEntities.dll</HintPath>
+    </Reference>
+    <Reference Include="DnB.Shany.NewsItems.BusinessEntities, Version=0.44.627.0, Culture=neutral, PublicKeyToken=008a1771fe689807, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\Shany\DnB.Shany.NewsItems.BusinessEntities.dll</HintPath>
+    </Reference>
+    <Reference Include="DnB.Shany.NewsItems.BusinessLogic, Version=0.44.627.0, Culture=neutral, PublicKeyToken=008a1771fe689807, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\Shany\DnB.Shany.NewsItems.BusinessLogic.dll</HintPath>
+    </Reference>
+    <Reference Include="DnB.Shany.NewsItems.DataAccess, Version=0.44.627.0, Culture=neutral, PublicKeyToken=008a1771fe689807, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\Shany\DnB.Shany.NewsItems.DataAccess.dll</HintPath>
+    </Reference>
+    <Reference Include="ILOG.Rules, Version=7.0.3017.4, Culture=neutral, PublicKeyToken=249b1f6759e7ef16, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\ILOG\ILOG.Rules.dll</HintPath>
+    </Reference>
+    <Reference Include="ILOG.Rules.RuleEngine, Version=7.0.3017.4, Culture=neutral, PublicKeyToken=249b1f6759e7ef16, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\ILOG\ILOG.Rules.RuleEngine.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Security, Version=4.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\EntLib\Microsoft.Practices.EnterpriseLibrary.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Security.AzMan, Version=4.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\EntLib\Microsoft.Practices.EnterpriseLibrary.Security.AzMan.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Security.AzMan.Configuration.Design, Version=4.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\EntLib\Microsoft.Practices.EnterpriseLibrary.Security.AzMan.Configuration.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Security.Cache.CachingStore, Version=4.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\EntLib\Microsoft.Practices.EnterpriseLibrary.Security.Cache.CachingStore.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Security.Cache.Configuration.Design, Version=4.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\EntLib\Microsoft.Practices.EnterpriseLibrary.Security.Cache.Configuration.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Validation, Version=4.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\EntLib\Microsoft.Practices.EnterpriseLibrary.Validation.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Validation.Integration.WCF, Version=4.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\EntLib\Microsoft.Practices.EnterpriseLibrary.Validation.Integration.WCF.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Validation.Integration.WinForms, Version=4.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\EntLib\Microsoft.Practices.EnterpriseLibrary.Validation.Integration.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework, Version=9.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+    <Reference Include="NetXtremeDynamicTemplate, Version=1.5.0.0, Culture=neutral, PublicKeyToken=77e3262cfc74bd90, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\Shany\NetXtremeDynamicTemplate.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.Entity">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BankAccountTests.cs" />
+    <Compile Include="Score\AvarageScoreForSicTests.cs" />
+    <Compile Include="Score\CompanyLegalStatusTest.cs" />
+    <Compile Include="CustomersRulsTest.cs" />
+    <Compile Include="NewsItemPendding.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Score\RatingCommentary\AssetsTest.cs" />
+    <Compile Include="Score\RatingCommentary\AutoRule04Test.cs" />
+    <Compile Include="Score\RatingCommentary\BankAccountLimitationTest.cs" />
+    <Compile Include="Score\RatingCommentary\CollateralAttachmentsTest.cs" />
+    <Compile Include="Score\RatingCommentary\ConnectedRelatedCompaniesTest.cs" />
+    <Compile Include="Score\RatingCommentary\DelayAndAccuracyReportTest.cs" />
+    <Compile Include="Score\RatingCommentary\EmployeesStatisticsTest.cs" />
+    <Compile Include="Score\RatingCommentary\FinanceTest.cs" />
+    <Compile Include="Score\RatingCommentary\NewsItemTest.cs" />
+    <Compile Include="Score\RatingCommentary\ParentCompanyTest.cs" />
+    <Compile Include="Score\RatingCommentary\SeniorityTest.cs" />
+    <Compile Include="Score\ScoreCalculating\ExtraCalculationTest.cs" />
+    <Compile Include="Score\RatingCommentary\CompanySicTest.cs" />
+    <Compile Include="Score\RatingCommentary\RateTest.cs" />
+    <Compile Include="Score\ScoreCalculating\ScoreRatingTest.cs" />
+    <Compile Include="Score\ScoreCalculating\SpecialConditionsTests.cs" />
+    <Compile Include="Score\ScoreCalculating\SpecialGradeConditionsTests.cs" />
+    <Compile Include="Score\ScoreCalculating\UpdateEntitiesTest.cs" />
+    <Compile Include="UnitTestCompany.cs" />
+    <Compile Include="UnitTestAmutotAgudotRules.cs" />
+    <Compile Include="UnitTestBankOfIsraeRules.cs" />
+    <Compile Include="UnitTestEshkol.cs" />
+    <Compile Include="UnitTestMaxCredit.cs" />
+    <Compile Include="UnitTestRules.cs" />
+    <Compile Include="UnitTestTurnovers.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="AuthoringTests.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Dnb.Shany.Core\Dnb.Shany.Application.BusinessEntities\DnB.Shany.Application.BusinessEntities.csproj">
+      <Project>{F8707C6D-0FEE-42E4-8E93-20BC6EC9409F}</Project>
+      <Name>DnB.Shany.Application.BusinessEntities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Dnb.Shany.Core\DnB.Shany.Core.BusinessEntities\DnB.Shany.Core.BusinessEntities.csproj">
+      <Project>{25FE1B45-42A4-475C-AD05-EE62A70F9D7A}</Project>
+      <Name>DnB.Shany.Core.BusinessEntities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\DnB.Shany.QueueManager\DnB.Shany.QueueManager.BusinessEntities\DnB.Shany.QueueManager.BusinessEntities.csproj">
+      <Project>{D70DC67A-0212-45ED-9E29-20B5E816807B}</Project>
+      <Name>DnB.Shany.QueueManager.BusinessEntities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DnB.Shany.BusinessRules.Entities\DnB.Shany.BusinessRules.Entities.csproj">
+      <Project>{7ADB4B26-A22B-4F5E-BB41-9A4691582253}</Project>
+      <Name>DnB.Shany.BusinessRules.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DnB.Shany.BusinessRules.IlogExtentions\DnB.Shany.BusinessRules.IlogExtentions.csproj">
+      <Project>{618E4938-5177-4E16-8308-2DD001D791E9}</Project>
+      <Name>DnB.Shany.BusinessRules.IlogExtentions</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DnB.Shany.BusinessRules.Logic\DnB.Shany.BusinessRules.Logic.csproj">
+      <Project>{606AE649-BC89-4185-8064-B5FEDC3A02FA}</Project>
+      <Name>DnB.Shany.BusinessRules.Logic</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

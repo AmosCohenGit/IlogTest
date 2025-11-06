@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">d5071987-6a1f-42f6-9128-8f7f81f88c41</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.SpecialGradeConditions</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">NegNewsItem</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-05-20T17:06:07.8508567Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-08-09T18:19:53.9001433Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- (the company legal status of the company score statistics is not one of { the PickList Key for entityType 
+			"CompanyScoreStatistics" and field "CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the 
+			PickList Key for entityType "CompanyScoreStatistics" and field "CompanyLegalStatus" when the Value of the field is 
+			"סיווג לא רלוונטי" })
+
+		- ((the company score statistics is news item essential type pos2 years count defined is false) or 
+			(the company score statistics is news item essential type pos2 years count defined is true and  
+           the news item essential type pos2 years count of the company score statistics is 0))
+
+		- ((the company score statistics is negative old news items defined is true and the negative old news items count of the company score statistics is  more than 0))
+
+
+		- the after of  the company score before after entity pair is final grade defined is true 
+		
+		- (the final grade of the after of the company score before after entity pair is more than 52)
+then
+set Teststr to "NegNewsItem";
+AddExtraCalculationToScoreStatistics ( sectionKey = "DnB.Shany.BusinessRules.Score.RulesBase.SpecialGradeConditions.NegNewsItem" , GradeBeforeExtraCalculation = the final grade of the after of the company score before after entity pair ,GradeAfterExtraCalculation = 52  , Company = the company , CompanyScore = the after of the company score before after entity pair, CompanyScoreStatistics = the company  score statistics, ShanyScoreExtraCalculationsResult =   ShanyScoreExtraCalculationsResult);   
+set the final grade of the after of the company score before after entity pair to 52;]]></Body>
+  </Rule>
+</Rules>

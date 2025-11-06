@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">52ef2928-2d0d-4a93-b4f6-4ea88123c037</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.Rate</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">MD</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-06-28T17:50:12.8886671Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-06-28T17:50:09.7842671Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- (the company legal status of the company score statistics is not one of { the PickList Key for entityType 
+			"CompanyScoreStatistics" and field "CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the 
+			PickList Key for entityType "CompanyScoreStatistics" and field "CompanyLegalStatus" when the Value of the field is 
+			"סיווג לא רלוונטי" })
+		- the after of the company score before after entity pair is final rank defined is true
+		- (the final rank of the after of the company score before after entity pair is the PickList Key for entityType 
+			"CompanyScore" and field "FinalRank" 	when the Value of the field is "MD")
+		- (the after of the company score before after entity pair is final grade defined is false or the after of the company score before after entity pair is final score defined is false) is true
+then 
+set the final grade of the after of the company score before after entity pair to the grade of the after of the company score before after entity pair ;
+set the final score of the after of the company score before after entity pair to the score of the after of the company score before after entity pair ;]]></Body>
+  </Rule>
+</Rules>

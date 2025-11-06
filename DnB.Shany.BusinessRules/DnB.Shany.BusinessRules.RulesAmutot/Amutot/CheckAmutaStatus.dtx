@@ -1,0 +1,293 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.RulesAmutot.Amutot</brprop:Package>
+    <brprop:LastModificationAuthor>Administrator</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2021-06-06T16:05:27.8420837Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2010-03-24T19:34:32.7043224Z</brprop:CreationDate>
+    <brprop:Author>rane</brprop:Author>
+    <brprop:Name>CheckAmutaStatus</brprop:Name>
+    <brprop:Uuid>5b3df3f4-8783-4241-9d22-d67b7b49b7d7</brprop:Uuid>
+    <Locale xmlns="http://schemas.ilog.com/Rules/1.1/Properties">en_US</Locale>
+  </Properties>
+  <Body>
+    <Properties>
+      <Property Name="Check.Gap">false</Property>
+      <Property Name="Check.Overlap">false</Property>
+    </Properties>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C4">
+          <ExpressionDefinition>
+            <Text><![CDATA[the before of the company before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the amuta status of the before of the company before after entity pair is not the amuta status of the after of the company before after entity pair is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Overlap">false</Property>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the main status of the before of the company before after entity pair is not the main status of the after of the company before after entity pair is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the primary status of the after of the company before after entity pair is the PickList Key for entityType "Company" and field "PrimaryStatus" when the Value of the field is "לא פעיל" is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the amuta status of the before of the company before after entity pair to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the main status of the before of the company before after entity pair to <a number>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A6">
+          <ExpressionDefinition>
+            <Text><![CDATA[Send the news item received in 'NewsItemCreationParameters' with the Template Name <a string> , Title "שינוי סטאטוס" , Status Status_Auto , Item Origin ItemOrigin_RashamAmutot , Destination Destination_External , Summary "שינוי סטאטוס" , Essential <an essential> , Essential Type <an essential type> , Article summary "" , Main chapter name "פעילות" , Main chapter section "" , Relate it to the company of 'NewsItemCreationParameters']]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A4">
+          <ExpressionDefinition>
+            <Text><![CDATA[Send the after of the company before after entity pair to queue <a string> with userName : <a string> , priority : <a number> , status Name <a string> with 'QueueRecord' received]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A5">
+          <ExpressionDefinition>
+            <Text><![CDATA[set Teststr to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C4">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C1">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C2">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA[the amuta status of the after of the company before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A2">
+                          <Expression>
+                            <Param><![CDATA[the main status of the after of the company before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A6">
+                          <Expression>
+                            <Param><![CDATA["NewsItemTemplate_AmutaMainStatusStayedActive"]]></Param>
+                            <Param><![CDATA[Essential_LessEssential]]></Param>
+                            <Param><![CDATA[EssentialType_Positive]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A5">
+                          <Expression>
+                            <Param><![CDATA["1"]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                  </Partition>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C2">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA[the amuta status of the after of the company before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A2">
+                          <Expression>
+                            <Param><![CDATA[the main status of the after of the company before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A6">
+                          <Expression>
+                            <Param><![CDATA["NewsItemTemplate_AmutaMainStatusStayedNotActive"]]></Param>
+                            <Param><![CDATA[Essential_Essential]]></Param>
+                            <Param><![CDATA[EssentialType_Negative]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A5">
+                          <Expression>
+                            <Param><![CDATA["2"]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                  </Partition>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C2">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA[the amuta status of the after of the company before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A2">
+                          <Expression>
+                            <Param><![CDATA[the main status of the after of the company before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A6">
+                          <Expression>
+                            <Param><![CDATA["NewsItemTemplate_AmutaMainStatusChangedToActive"]]></Param>
+                            <Param><![CDATA[Essential_LessEssential]]></Param>
+                            <Param><![CDATA[EssentialType_Positive]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A4">
+                          <Expression>
+                            <Param><![CDATA["BusinessInformation"]]></Param>
+                            <Param><![CDATA[""]]></Param>
+                            <Param><![CDATA[0]]></Param>
+                            <Param><![CDATA["לטיפול"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A5">
+                          <Expression>
+                            <Param><![CDATA["3"]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA[the amuta status of the after of the company before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A2">
+                          <Expression>
+                            <Param><![CDATA[the main status of the after of the company before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A6">
+                          <Expression>
+                            <Param><![CDATA["NewsItemTemplate_AmutaMainStatusActiveToNotActive"]]></Param>
+                            <Param><![CDATA[Essential_VeryEssential]]></Param>
+                            <Param><![CDATA[EssentialType_Negative]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A5">
+                          <Expression>
+                            <Param><![CDATA["4"]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C2">
+                <Condition>
+                  <Expression>
+                    <Param />
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A5">
+                      <Expression>
+                        <Param><![CDATA["5"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[עדכן מלל סטטוס]]></Data>
+      <Data Name="Definitions(A1)#Width">162</Data>
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[עדכן סטטוס עמותה ראשי]]></Data>
+      <Data Name="Definitions(A4)#HeaderText"><![CDATA[העלה לתור עבודה]]></Data>
+      <Data Name="Definitions(A4)#TextAlign">Center</Data>
+      <Data Name="Definitions(A4)#Width">344</Data>
+      <Data Name="Definitions(A4)[0]#HeaderText"><![CDATA[Queue name]]></Data>
+      <Data Name="Definitions(A4)[1]#HeaderText"><![CDATA[User name]]></Data>
+      <Data Name="Definitions(A4)[2]#HeaderText"><![CDATA[Priority]]></Data>
+      <Data Name="Definitions(A4)[3]#HeaderText"><![CDATA[Status]]></Data>
+      <Data Name="Definitions(A5)#HeaderText"><![CDATA[Tester]]></Data>
+      <Data Name="Definitions(A5)#TextAlign">Center</Data>
+      <Data Name="Definitions(A5)#Width">77</Data>
+      <Data Name="Definitions(A6)#HeaderText"><![CDATA[שלח ידיעה]]></Data>
+      <Data Name="Definitions(A6)[0]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A6)[1]#HeaderText"><![CDATA[an essential]]></Data>
+      <Data Name="Definitions(A6)[2]#HeaderText"><![CDATA[an essential type]]></Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[מלל סטטוס עמותה השתנה]]></Data>
+      <Data Name="Definitions(C1)#TextAlign">Center</Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[סטטוס ראשי חדש לא פעיל]]></Data>
+      <Data Name="Definitions(C2)#TextAlign">Center</Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[האם השתנה סטטוס ראשי]]></Data>
+      <Data Name="Definitions(C3)#TextAlign">Center</Data>
+      <Data Name="Definitions(C3)#Width">129</Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[חברה קיימת - לא חדשה]]></Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

@@ -1,0 +1,462 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.Score.RulesBase.SendNewsItems</brprop:Package>
+    <brprop:LastModificationAuthor>Administrator</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2021-06-06T16:11:37.4386679Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2011-04-07T12:12:01.0785505Z</brprop:CreationDate>
+    <brprop:Author>adiy</brprop:Author>
+    <brprop:Name>SendNewsItems</brprop:Name>
+    <brprop:Uuid>dedb87a7-a261-4d90-a80e-25c80e0dc865</brprop:Uuid>
+    <Locale xmlns="http://schemas.ilog.com/Rules/1.1/Properties">en_US</Locale>
+  </Properties>
+  <Body>
+    <Properties>
+      <Property Name="Check.Gap">false</Property>
+      <Property Name="Check.Overlap">false</Property>
+    </Properties>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company score before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the before of the company score before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C8">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company score before after entity pair is final rank defined is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C13">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the before of the company score before after entity pair is final rank defined is true is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C11">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company score before after entity pair is economist rank defined  is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company score before after entity pair is auto rank defined is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C6">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the final rank of the before of the company score before after entity pair is not one of <objects>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C10">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the final rank of the before of the company score before after entity pair is not one of <objects>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C9">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the auto rank  of the after of the company score before after entity pair is one of <objects>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C5">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the final rank  of the after of the company score before after entity pair is one of <objects>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the economist rank of the after of the company score before after entity pair is <an object>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[Send the news item received in 'NewsItemCreationParameters' with the Template Name <a string> ,Title : <a string>, Status : <a status> , Item Origin : <an item origin> , Summary : <a string> , Essential : <an essential> ,Essential Type <an essential type> , Article summary : <a string> To Destination <a destination> , Relate it to the company of 'NewsItemCreationParameters']]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C2">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C4">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C8">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C13">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C11">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C3">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C6">
+                                <Condition>
+                                  <Expression>
+                                    <Text><![CDATA[<an object> is not <an object>]]></Text>
+                                    <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "4"]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C10">
+                                    <Condition>
+                                      <Expression />
+                                      <Partition DefId="C9">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[{ the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "4"}]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C5">
+                                            <Condition>
+                                              <Expression />
+                                              <Partition DefId="C1">
+                                                <Condition>
+                                                  <Expression />
+                                                  <ActionSet>
+                                                    <Action DefId="A1">
+                                                      <Expression>
+                                                        <Param><![CDATA["NewsItemTemplate_Rank4In"]]></Param>
+                                                        <Param><![CDATA["שינוי דרוג"]]></Param>
+                                                        <Param><![CDATA[Status_Auto]]></Param>
+                                                        <Param><![CDATA[ItemOrigin_Score]]></Param>
+                                                        <Param><![CDATA["ניתוח D&B"]]></Param>
+                                                        <Param><![CDATA[Essential_VeryEssential]]></Param>
+                                                        <Param><![CDATA[EssentialType_Negative]]></Param>
+                                                        <Param><![CDATA[""]]></Param>
+                                                        <Param><![CDATA[Destination_External]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                  </ActionSet>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <Partition DefId="C6">
+                                <Condition>
+                                  <Expression>
+                                    <Text><![CDATA[<an object> is not <an object>]]></Text>
+                                    <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "4"]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C10">
+                                    <Condition>
+                                      <Expression />
+                                      <Partition DefId="C5">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[{the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "4"}]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["NewsItemTemplate_Rank4Out"]]></Param>
+                                                <Param><![CDATA["שינוי דרוג"]]></Param>
+                                                <Param><![CDATA[Status_Auto]]></Param>
+                                                <Param><![CDATA[ItemOrigin_Score]]></Param>
+                                                <Param><![CDATA["ניתוח D&B"]]></Param>
+                                                <Param><![CDATA[Essential_Essential]]></Param>
+                                                <Param><![CDATA[EssentialType_Positive]]></Param>
+                                                <Param><![CDATA[""]]></Param>
+                                                <Param><![CDATA[Destination_External]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <Partition DefId="C3">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C6">
+                                <Condition>
+                                  <Expression>
+                                    <Text><![CDATA[<an object> is not <an object>]]></Text>
+                                    <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "4"]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C10">
+                                    <Condition>
+                                      <Expression />
+                                      <Partition DefId="C9">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[{ the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "4"}]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C5">
+                                            <Condition>
+                                              <Expression />
+                                              <Partition DefId="C1">
+                                                <Condition>
+                                                  <Expression />
+                                                  <ActionSet>
+                                                    <Action DefId="A1">
+                                                      <Expression>
+                                                        <Param><![CDATA["NewsItemTemplate_Rank4In"]]></Param>
+                                                        <Param><![CDATA["שינוי דרוג"]]></Param>
+                                                        <Param><![CDATA[Status_Auto]]></Param>
+                                                        <Param><![CDATA[ItemOrigin_Score]]></Param>
+                                                        <Param><![CDATA["ניתוח D&B"]]></Param>
+                                                        <Param><![CDATA[Essential_VeryEssential]]></Param>
+                                                        <Param><![CDATA[EssentialType_Negative]]></Param>
+                                                        <Param><![CDATA[""]]></Param>
+                                                        <Param><![CDATA[Destination_External]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                  </ActionSet>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                            <Condition>
+                              <Expression />
+                              <Partition DefId="C6">
+                                <Condition>
+                                  <Expression />
+                                  <Partition DefId="C10">
+                                    <Condition>
+                                      <Expression>
+                                        <Text><![CDATA[<an object> is <an object>]]></Text>
+                                        <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "4"]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C9">
+                                        <Condition>
+                                          <Expression />
+                                          <Partition DefId="C5">
+                                            <Condition>
+                                              <Expression />
+                                              <Partition DefId="C1">
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "MD"]]></Param>
+                                                  </Expression>
+                                                  <ActionSet>
+                                                    <Action DefId="A1">
+                                                      <Expression>
+                                                        <Param><![CDATA["NewsItemsTemplate_RatingCommentary999"]]></Param>
+                                                        <Param><![CDATA["שינוי דרוג"]]></Param>
+                                                        <Param><![CDATA[Status_Auto]]></Param>
+                                                        <Param><![CDATA[ItemOrigin_Score]]></Param>
+                                                        <Param><![CDATA["ניתוח D&B"]]></Param>
+                                                        <Param><![CDATA[Essential_VeryEssential]]></Param>
+                                                        <Param><![CDATA[EssentialType_Neutral]]></Param>
+                                                        <Param><![CDATA[""]]></Param>
+                                                        <Param><![CDATA[Destination_External]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                  </ActionSet>
+                                                </Condition>
+                                                <Condition>
+                                                  <Expression>
+                                                    <Text><![CDATA[<an object> is one of <objects>]]></Text>
+                                                    <Param><![CDATA[{ the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "1" , the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "2" , the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "3" }]]></Param>
+                                                  </Expression>
+                                                  <ActionSet>
+                                                    <Action DefId="A1">
+                                                      <Expression>
+                                                        <Param><![CDATA["NewsItemTemplate_Rank4Out"]]></Param>
+                                                        <Param><![CDATA["שינוי דרוג"]]></Param>
+                                                        <Param><![CDATA[Status_Auto]]></Param>
+                                                        <Param><![CDATA[ItemOrigin_Score]]></Param>
+                                                        <Param><![CDATA["ניתוח D&B"]]></Param>
+                                                        <Param><![CDATA[Essential_Essential]]></Param>
+                                                        <Param><![CDATA[EssentialType_Positive]]></Param>
+                                                        <Param><![CDATA[""]]></Param>
+                                                        <Param><![CDATA[Destination_External]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                  </ActionSet>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Text><![CDATA[<an object> is not <an object>]]></Text>
+                                    <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "4"]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C10">
+                                    <Condition>
+                                      <Expression />
+                                      <Partition DefId="C9">
+                                        <Condition>
+                                          <Expression />
+                                          <Partition DefId="C5">
+                                            <Condition>
+                                              <Expression />
+                                              <Partition DefId="C1">
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "4"]]></Param>
+                                                  </Expression>
+                                                  <ActionSet>
+                                                    <Action DefId="A1">
+                                                      <Expression>
+                                                        <Param><![CDATA["NewsItemTemplate_Rank4In"]]></Param>
+                                                        <Param><![CDATA["שינוי דרוג"]]></Param>
+                                                        <Param><![CDATA[Status_Auto]]></Param>
+                                                        <Param><![CDATA[ItemOrigin_Score]]></Param>
+                                                        <Param><![CDATA["ניתוח D&B"]]></Param>
+                                                        <Param><![CDATA[Essential_VeryEssential]]></Param>
+                                                        <Param><![CDATA[EssentialType_Negative]]></Param>
+                                                        <Param><![CDATA[""]]></Param>
+                                                        <Param><![CDATA[Destination_External]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                  </ActionSet>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[Create NewsItem]]></Data>
+      <Data Name="Definitions(A1)#Width">772</Data>
+      <Data Name="Definitions(A1)[0]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A1)[1]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A1)[2]#HeaderText"><![CDATA[a status]]></Data>
+      <Data Name="Definitions(A1)[3]#HeaderText"><![CDATA[an item origin]]></Data>
+      <Data Name="Definitions(A1)[4]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A1)[5]#HeaderText"><![CDATA[an essential]]></Data>
+      <Data Name="Definitions(A1)[6]#HeaderText"><![CDATA[an essential type]]></Data>
+      <Data Name="Definitions(A1)[7]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A1)[8]#HeaderText"><![CDATA[a destination]]></Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[After economist rank]]></Data>
+      <Data Name="Definitions(C10)#HeaderText"><![CDATA[Before FinalRank =4]]></Data>
+      <Data Name="Definitions(C10)#Width">86</Data>
+      <Data Name="Definitions(C11)#HeaderText"><![CDATA[After economist rank defined]]></Data>
+      <Data Name="Definitions(C13)#HeaderText"><![CDATA[Before FinalRank Exists]]></Data>
+      <Data Name="Definitions(C13)#Width">113</Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[After Entity Exists]]></Data>
+      <Data Name="Definitions(C2)#Width">71</Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[after auto rank defined]]></Data>
+      <Data Name="Definitions(C3)#Width">137</Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[Before Entity Exists]]></Data>
+      <Data Name="Definitions(C4)#Width">91</Data>
+      <Data Name="Definitions(C5)#HeaderText"><![CDATA[FinalRankAfter]]></Data>
+      <Data Name="Definitions(C5)#Width">98</Data>
+      <Data Name="Definitions(C6)#HeaderText"><![CDATA[Before FinalRank <>]]></Data>
+      <Data Name="Definitions(C6)#Width">106</Data>
+      <Data Name="Definitions(C8)#HeaderText"><![CDATA[After FinalRank Exists]]></Data>
+      <Data Name="Definitions(C8)#Width">88</Data>
+      <Data Name="Definitions(C9)#HeaderText"><![CDATA[AutoRankAfter]]></Data>
+      <Data Name="Definitions(C9)#Width">97</Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

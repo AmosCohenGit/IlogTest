@@ -1,0 +1,125 @@
+<?xml version="1.0"?>
+<Project Guid="d5d95a75-5dea-40f9-a38e-466cc2336420" SccAuxPath="SAK" SccLocalPath="SAK" SccProjectName="SAK" SccProvider="SAK" xmlns="http://www.ilog.com/rules/visual_studio/7.0">
+  <Properties AssemblyName="DnB.Shany.BusinessRules.RulesCompany" RulesetNamespace="" DefaultPackage="DnB.Shany.BusinessRules.RulesCompany" RulesetName="ShanyRulesCompany" OutputType="ClassLibrary" PreBuildEvent="" PostBuildEvent="" RunPostBuildEvent="OnBuildSuccessful" AssemblyInfoTitle="" AssemblyInfoDescription="" AssemblyInfoConfiguration="" AssemblyInfoCompany="" AssemblyInfoProduct="" AssemblyInfoCopyright="" AssemblyInfoTrademark="" AssemblyInfoCulture="" AssemblyInfoVersion="1.0.0.0" AssemblyInfoDelaySign="False" AssemblyInfoKeyFile="..\..\DnB.Shany.Forms\DnB.Shany.Forms.Infrastructure\ShanyKey.snk" AssemblyInfoKeyName="">
+    <Build>
+      <Config Name="Debug" ExtractorPath="" DebugSymbols="True" TreatWarningsAsErrors="False" EmbedRuleProperties="True" />
+      <Config Name="Release" ExtractorPath="" DebugSymbols="False" TreatWarningsAsErrors="False" EmbedRuleProperties="True" />
+    </Build>
+    <RulesetParameters>
+      <RulesetParameter Name="Teststr" Type="System.String" Mode="Out" />
+      <RulesetParameter Name="NewsItemCreationParameters" Type="DnB.Shany.BusinessRules.Entities.NewsItemCreationParameters" Mode="InOut" />
+      <RulesetParameter Name="QueueRecord" Type="DnB.Shany.QueueManager.BusinessEntities.QueueRecord" Mode="InOut" />
+      <RulesetParameter Name="ShanyValidationResult" Type="DnB.Shany.Core.BusinessEntities.ShanyValidationResult" Mode="InOut" />
+    </RulesetParameters>
+    <AutomaticVariables>
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+InquiryStatus" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+LimitationStatus" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyManagement" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyScore" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyScoreStatistics" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyTradeRelations" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyTradeRelations+CompanyTradeRelationStatus" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyTradeRelationsBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.DelayAndAccuracyReport" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.DelayAndAccuracyReportBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.SevereLimitationHistory" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.SevereLimitationHistoryBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.BusinessRules.Entities.NewsItemCreationParameters" />
+      <Type Name="DnB.Shany.BusinessRules.IlogExtentions.IlogShanyOperations" />
+      <Type Name="DnB.Shany.BusinessRules.IlogExtentions.IlogValidationsServices" />
+      <Type Name="DnB.Shany.Core.BusinessEntities.ShanyValidationResult" />
+      <Type Name="DnB.Shany.Core.BusinessEntities.ShanyValidators" />
+      <Type Name="DnB.Shany.QueueManager.BusinessEntities.QueueRecord" />
+      <Type Name="System.ICloneable" />
+      <Type Name="System.IComparable" />
+      <Type Name="System.IConvertible" />
+      <Type Name="System.IFormattable" />
+      <Type Name="System.Array" />
+      <Type Name="System.Boolean" />
+      <Type Name="System.BrlPlatform" />
+      <Type Name="System.Byte" />
+      <Type Name="System.Char" />
+      <Type Name="System.DateTime" />
+      <Type Name="System.Day" />
+      <Type Name="System.Double" />
+      <Type Name="System.Enum" />
+      <Type Name="System.Guid" />
+      <Type Name="System.Int16" />
+      <Type Name="System.Int32" />
+      <Type Name="System.Int64" />
+      <Type Name="System.Month" />
+      <Type Name="System.Object" />
+      <Type Name="System.SimpleDate" />
+      <Type Name="System.String" />
+      <Type Name="System.Time" />
+      <Type Name="System.UniversalDate" />
+      <Type Name="System.UniversalTime" />
+      <Type Name="System.ValueType" />
+      <Type Name="System.Void" />
+      <Type Name="System.Year" />
+      <Type Name="System.Data.Objects.DataClasses.IEntityWithChangeTracker" />
+      <Type Name="System.Data.Objects.DataClasses.IEntityWithKey" />
+      <Type Name="System.Data.Objects.DataClasses.IEntityWithRelationships" />
+      <Type Name="System.Data.Objects.DataClasses.EntityObject" />
+      <Type Name="System.Data.Objects.DataClasses.StructuralObject" />
+    </AutomaticVariables>
+    <SynchronizationParameters>
+      <Section name="Project.General.Category">
+        <Parameter name="NewRuleFile" value="" />
+        <Parameter name="FactoryName" value="" />
+        <Parameter name="PublishingLanguage" value="en-US" />
+      </Section>
+      <Section name="JavaRuleTeamServer">
+        <Parameter name="TeamServerURL" value="" />
+        <Parameter name="DataSource" value="" />
+        <Parameter name="ProjectName" value="" />
+      </Section>
+      <Section name="FileSystemTeamServer">
+        <Parameter name="Directory" value="" />
+      </Section>
+      <Section name="WindowsSharePointTeamServer">
+        <Parameter name="SiteURL" value="" />
+        <Parameter name="DocumentLibrary" value="" />
+      </Section>
+    </SynchronizationParameters>
+  </Properties>
+  <References>
+    <Reference Name="DnB.Shany.BusinessRules.Bom.Validation" AssemblyName="DnB.Shany.BusinessRules.Bom.Validation" Project="fcff81a6-10bc-4d23-af87-8189a482554f" Private="True" />
+    <Reference Name="DnB.Shany.BusinessRules.IlogExtentions" AssemblyName="DnB.Shany.BusinessRules.IlogExtentions" Project="618e4938-5177-4e16-8308-2dd001d791e9" Private="True" />
+    <Reference Name="DnB.Shany.BusinessRules.Bom.Company" AssemblyName="DnB.Shany.BusinessRules.Bom.Company" HintPath="..\..\Shared\Shany\DnB.Shany.BusinessRules.Bom.Company.dll" />
+  </References>
+  <Files>
+    <File Path="BankOfIsrael\CompanyEntityChanging.dtx" BuildAction="Compile" />
+    <File Path="BankOfIsrael\CompanyEntityChanging.rfx" BuildAction="Compile" />
+    <File Path="BankOfIsrael\CreateSevereLimitation.dtx" BuildAction="Compile" />
+    <File Path="BankOfIsrael\CreateSevereLimitation.rfx" BuildAction="Compile" />
+    <File Path="BankOfIsrael\DeleteSevereAccountLimitation.dtx" BuildAction="Compile" />
+    <File Path="BankOfIsrael\DeleteSevereAccountLimitation.rfx" BuildAction="Compile" />
+    <File Path="BankOfIsrael\SevereLimitation.rfx" BuildAction="Compile" />
+    <File Path="BankOfIsrael\UpdateSevereAccountLimitation.dtx" BuildAction="Compile" />
+    <File Path="BankOfIsrael\UpdateSevereAccountLimitation.rfx" BuildAction="Compile" />
+    <File Path="Company\Company.dtx" BuildAction="Compile" />
+    <File Path="Company\Company.rfx" BuildAction="Compile" />
+    <File Path="Company\CompanyMainStatusChanging.dtx" BuildAction="Compile" />
+    <File Path="Company\CompanyMainStatusChanging.rfx" BuildAction="Compile" />
+    <File Path="Company\CompanyScoreStatusChanging.dtx" BuildAction="Compile" />
+    <File Path="Company\MainStatusChangedNewsItem.dtx" BuildAction="Compile" />
+    <File Path="Company\MainStatusChangedNewsItem.rfx" BuildAction="Compile" />
+    <File Path="CompanyTradeRelations\ClientSendNewsItem.dtx" BuildAction="Compile" />
+    <File Path="CompanyTradeRelations\CompanyTradeRelationsClient.rfx" BuildAction="Compile" />
+    <File Path="CompanyTradeRelations\CompanyTradeRelationsProvider.rfx" BuildAction="Compile" />
+    <File Path="CompanyTradeRelations\ProviderSendNewsItem.dtx" BuildAction="Compile" />
+    <File Path="DelayAndAccuracyReport\DelayAndAccuracyReport.rfx" BuildAction="Compile" />
+    <File Path="DelayAndAccuracyReport\DelayAndAccuracyReportValidation.blx" BuildAction="Compile" />
+    <File Path="DelayAndAccuracyReport\DelayAndAccuracyReportValidation.rfx" BuildAction="Compile" />
+    <File Path="DelayAndAccuracyReport\SendNewsItem.dtx" BuildAction="Compile" />
+    <File Path="DelayAndAccuracyReport\SendNewsItem.rfx" BuildAction="Compile" />
+    <File Path="DelayAndAccuracyReport\SetDisplayAmount.dtx" BuildAction="Compile" />
+    <File Path="DelayAndAccuracyReport\SetDisplayMaximumDelayedMonths.dtx" BuildAction="Compile" />
+    <File Path="DelayAndAccuracyReport\SetPaymentExcution.dtx" BuildAction="Compile" />
+    <File Path="DelayAndAccuracyReport\SetPaymentExcution.rfx" BuildAction="Compile" />
+  </Files>
+</Project>

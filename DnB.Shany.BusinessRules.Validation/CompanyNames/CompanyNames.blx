@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">9605fd7f-fb5f-440a-80bc-9b3f95432197</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Validation.CompanyNames</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CompanyNames</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">annas</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-05-03T16:32:23.1526473Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-03-11T13:07:06.2529955Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">omerm</Author>
+    </Properties>
+    <Body><![CDATA[if
+	all of the following conditions are true :
+
+- the after of the company name before after entity pair is not null
+- the before of the company name before after entity pair is not null is true
+- the after of the company name before after entity pair is category defined is true
+- the before of the company name before after entity pair is category defined is true
+- the category of the after of the company name before after entity pair is the PickList Key for entityType "CompanyName" and field "Category" when the Value of the field is "שם מסחרי מוביל" is true
+- is company name the category of the after of the company name before after entity pair contains category the after of the company name before after entity pair is true ,
+
+then Add ValidationRequest to 'pShanyValidationResult' with Key "CompanyNameWithProductionMainCategoryExists" DebugMsg "שם מחסרי מוביל כבר קיים לחברה האם ברצונך להחליפו?" FriendlyMsg "שם מחסרי מוביל כבר קיים לחברה האם ברצונך להחליפו?" Priority 1 ;]]></Body>
+  </Rule>
+</Rules>

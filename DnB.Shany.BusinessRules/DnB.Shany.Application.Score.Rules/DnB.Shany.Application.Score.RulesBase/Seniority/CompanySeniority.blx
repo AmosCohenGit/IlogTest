@@ -1,0 +1,138 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">61295143-fb42-447c-87f7-f60f9cfb88f2</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.Seniority</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CompanySeniority</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-17T14:23:11.2081548Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-17T08:44:44.3421769Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- the company score statistics is  company seniority defined is true
+		- the company seniority of  the company score statistics is more than 33
+then 
+AddGradeToCompany ( SectionKey= "Seniority" , Company= the company , CompanyScore=  the company score , NewGrade= 91 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;
+]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">cff82b08-a51b-48ae-ad0c-1d27fd9198d2</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.Seniority</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CompanySeniority2</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-17T14:23:11.2081548Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-17T08:57:18.9421769Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- the company score statistics is  company seniority defined is true
+		- the company seniority of  the company score statistics is more than 11 and at most 33
+then 
+AddGradeToCompany ( SectionKey= "Seniority" , Company= the company , CompanyScore=  the company score , NewGrade= 77 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">9db82088-90e5-4f45-a2b9-60ddd84c18e7</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.Seniority</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CompanySeniority3</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-17T14:23:11.2091548Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-17T08:58:02.9571769Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- the company score statistics is  company seniority defined is true
+		- the company seniority of  the company score statistics is more than 7 and at most 11
+then 
+AddGradeToCompany ( SectionKey= "Seniority" , Company= the company , CompanyScore=  the company score , NewGrade= 64 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">be30e043-1c5d-4b89-8696-1e77309672bc</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.Seniority</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CompanySeniority4</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-29T10:14:02.7161005Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-17T08:58:46.3671769Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- the company score statistics is  company seniority defined is true
+		- the company seniority of  the company score statistics is more than 2 and at most 7
+then 
+AddGradeToCompany ( SectionKey= "Seniority" , Company= the company , CompanyScore=  the company score , NewGrade= 43 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">a136c5a3-5b61-4d77-bac3-d60b034f79e9</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.Seniority</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">ManagersSeniority</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-29T12:09:51.1571054Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-29T09:02:35.9853676Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- the company contact position avg seniority of the company score statistics is more than 3
+then 
+AddGradeToCompany ( SectionKey= "Seniority" , Company= the company , CompanyScore=  the company score , NewGrade= 45 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">4bdbcfc4-043b-4711-8717-c63227b4f50e</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.Seniority</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">ChildCompanySeniority</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-29T12:09:51.1571054Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-29T10:26:50.20645Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- the dnb rank of the company score is not one of {the PickList Key for entityType "CompanyScore" and field "DnBRank" when the Value of the 
+		   field is "NQ", the PickList Key for entityType "CompanyScore" and field "DnBRank" when the Value of the field is "NA"}
+		- the company contact position avg seniority of the company score statistics is more than 27
+then 
+AddGradeToCompany ( SectionKey= "Seniority" , Company= the company , CompanyScore=  the company score , NewGrade= 71 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">bf46c1b7-3869-4316-a8c0-646db25c9524</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.Seniority</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">ChildCompanySeniority2</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-29T12:09:51.1571054Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-29T11:33:10.0029901Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- the dnb rank of the company score is not one of {the PickList Key for entityType "CompanyScore" and field "DnBRank" when the Value of the 
+		   field is "NQ", the PickList Key for entityType "CompanyScore" and field "DnBRank" when the Value of the field is "NA"}
+		- the company contact position avg seniority of the company score statistics is more than 20 and at most 27
+then 
+AddGradeToCompany ( SectionKey= "Seniority" , Company= the company , CompanyScore=  the company score , NewGrade= 6 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;]]></Body>
+  </Rule>
+</Rules>

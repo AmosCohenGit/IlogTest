@@ -1,0 +1,147 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">47e7cb57-dd0a-42c6-b0ff-78f2e00832ef</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.RatingCommentary.Finance</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CashFlow</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-12-04T20:20:59.9901361Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-23T16:18:08.0358277Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if
+	all of the following conditions are true :
+			- the company is not null is true 
+			- the company score statistics is not null is true 
+			- the company is is score relevant defined is true 
+			and the company is is score relevant is true is true 
+			- the after of the company score before after entity pair is not null is true is true 
+			- the after of the company score before after entity pair is final rank defined is true 
+			- the final rank of the after of the company score before after entity pair is one of { the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "4" , the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field 
+				is "3" }
+			- the company score statistics is financial reports single count defined is true
+			- the financial reports  single count of the company score statistics is more than 0
+			- the company score statistics is cash flow ratio defined is true is true 
+			- the cash flow ratio of the company score statistics is less than 0,
+then
+	set the news item template name of 'NewsItemCreationParameters' to "NewsItemsTemplate_RatingCommentary59" ;
+	AddRatingCommentary( the company , the after of the company score before after entity pair , MergeText( 'NewsItemCreationParameters' , false ) , 8.18 , 'ShanyScoreRatingCommentary' , "NewsItemsTemplate_RatingCommentary59") ;
+]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">bfe1f3bd-7b40-4af6-a613-85e17789421c</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.RatingCommentary.Finance</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CashFlow2</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-08-10T13:29:06.8036679Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-23T16:28:03.1758277Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if
+	all of the following conditions are true :
+			- the company is not null is true 
+			- the company score statistics is not null is true 
+			- the company is is score relevant defined is true 
+			and the company is is score relevant is true is true 
+			- the after of the company score before after entity pair is not null is true is true 
+			- the after of the company score before after entity pair is final rank defined is true 
+			- the final rank of the after of the company score before after entity pair is one of { the PickList Key for entityType "CompanyScore" and field 					"FinalRank" when the Value of the field is "1" , the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field 
+				is "2" , the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field 
+				is "3" }
+			- the company score statistics is financial reports single count defined is true
+			- the financial reports  single count of the company score statistics is at least 1
+			- the company score statistics is cash flow ratio defined is true is true 
+			- the cash flow ratio of the company score statistics is more than 2,
+then
+	set the news item template name of 'NewsItemCreationParameters' to "NewsItemsTemplate_RatingCommentary47" ;
+	AddRatingCommentary( the company , the after of the company score before after entity pair , MergeText( 'NewsItemCreationParameters' , false ) , 8.06 , 'ShanyScoreRatingCommentary' , "NewsItemsTemplate_RatingCommentary47") ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">af05bda1-1c2e-4de1-a5a2-630c3fc933b8</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.RatingCommentary.Finance</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CurrentRatio</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-12-20T11:35:49.6762593Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-23T16:30:05.0898277Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if
+	all of the following conditions are true :
+			- the company is not null is true 
+			- the company score statistics is not null is true 
+			- the company is is score relevant defined is true 
+			and the company is is score relevant is true is true 
+			- the after of the company score before after entity pair is not null is true is true 
+			- the after of the company score before after entity pair is final rank defined is true 
+			- the final rank of the after of the company score before after entity pair is one of { the PickList Key for entityType "CompanyScore" and field 					"FinalRank" when the Value of the field is "1" , the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field 
+				is "2" , the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field 
+				is "3" }
+			- the company score statistics is financial reports single count defined is true
+			- the financial reports  single count of the company score statistics is at least 1
+			- the company score statistics is hon hozer defined is true is true 
+			- the hon hozer of the company score statistics is more than 0
+then
+	set the news item template name of 'NewsItemCreationParameters' to "NewsItemsTemplate_RatingCommentary48" ;
+	AddRatingCommentary( the company , the after of the company score before after entity pair , MergeText( 'NewsItemCreationParameters' , false ) , 8.07 , 'ShanyScoreRatingCommentary' , "NewsItemsTemplate_RatingCommentary48") ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">6f24ae36-e309-4f69-bd05-3becc077be8c</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.RatingCommentary.Finance</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CurrentRatio2</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-09-04T12:08:10.6366172Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-23T16:32:27.2526277Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if
+	all of the following conditions are true :
+			- the company is not null is true 
+			- the company score statistics is not null is true 
+			- the company is is score relevant defined is true 
+			and the company is is score relevant is true is true 
+			- the after of the company score before after entity pair is not null is true is true 
+			- the after of the company score before after entity pair is final rank defined is true 
+			- the final rank of the after of the company score before after entity pair is one of { the PickList Key for entityType "CompanyScore" and field 					"FinalRank" when the Value of the field is "1" , the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field 
+				is "2" }
+			- the company score statistics is financial reports single count defined is true
+			- the financial reports  single count of the company score statistics is at least 1
+			- the company score statistics is liquidity defined is true is true 
+			- the liquidity of the company score statistics is more than 25,
+then
+	set the news item template name of 'NewsItemCreationParameters' to "NewsItemsTemplate_RatingCommentary51" ;
+	AddRatingCommentary( the company , the after of the company score before after entity pair , MergeText( 'NewsItemCreationParameters' , false ) , 8.1 , 'ShanyScoreRatingCommentary', "NewsItemsTemplate_RatingCommentary51" ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">b3d920eb-e490-4006-9b02-9dcbfe0e2efa</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.RatingCommentary.Finance</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CurrentRatio3</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-09-06T16:53:01.1064015Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-23T16:35:52.4238277Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if
+	all of the following conditions are true :
+			- the company is not null is true 
+			- the company score statistics is not null is true 
+			- the company is is score relevant defined is true 
+			and the company is is score relevant is true is true 
+			- the after of the company score before after entity pair is not null is true is true 
+			- the after of the company score before after entity pair is final rank defined is true 
+			- the final rank of the after of the company score before after entity pair is one of { the PickList Key for entityType "CompanyScore" and field 					"FinalRank" when the Value of the field is "1" , the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field 
+				is "2" }
+			- the company score statistics is financial reports single count defined is true
+			- the financial reports  single count of the company score statistics is at least 1
+			- the company score statistics is current ratio defined is true is true 
+			- the current ratio of the company score statistics is more than 0
+			- (1 / the current ratio of the company score statistics) is more than 4 ,
+then
+	set the news item template name of 'NewsItemCreationParameters' to "NewsItemsTemplate_RatingCommentary52" ;
+	AddRatingCommentary( the company , the after of the company score before after entity pair , MergeText( 'NewsItemCreationParameters' , false ) , 8.11 , 'ShanyScoreRatingCommentary', "NewsItemsTemplate_RatingCommentary52" ) ;]]></Body>
+  </Rule>
+</Rules>

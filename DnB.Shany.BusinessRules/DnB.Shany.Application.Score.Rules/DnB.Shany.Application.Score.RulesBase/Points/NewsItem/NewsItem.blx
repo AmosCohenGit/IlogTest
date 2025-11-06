@@ -1,0 +1,174 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">3b2e23ed-6920-44f8-ba50-18c81e5d9e1a</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.Points.NewsItem</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">NewsItemSummaryB</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">administrator</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2013-05-22T12:54:18.976845Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-30T11:15:05.1229633Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" and field 				"CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType "CompanyScoreStatistics" and field 			"CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" }
+		- (the after of the company score before after entity pair is auto rank defined is false or (the after of the company score before after entity pair is auto rank defined is true
+and the auto rank of the after of the company score before after entity pair is not one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NQ", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NA"}) is true)
+		- the company score statistics is news item summary B1 year count defined is true
+		- the news item summary B1 year count of the company score statistics is more than 2,
+then 
+AddPointsToCompany(SectionKey= "NewsItem" , Company= the company , CompanyScore= the after of the company score before after entity pair , Points= 51 , ShanyScorePointsResult=  ShanyScorePointsResult  ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">4a667767-5051-4feb-ad4a-e220088f3c8a</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.Points.NewsItem</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">NewsItemSummaryB1 2</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">administrator</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2013-05-22T12:54:18.976845Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-30T11:15:05.1229633Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" and field 				"CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType "CompanyScoreStatistics" and field 			"CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" }
+		- (the after of the company score before after entity pair is auto rank defined is false or (the after of the company score before after entity pair is auto rank defined is true
+and the auto rank of the after of the company score before after entity pair is not one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NQ", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NA"}) is true)
+		- the company score statistics is news item summary B1 year count defined is true
+		- the news item summary B1 year count of the company score statistics is between 1 and 2,
+then 
+AddPointsToCompany(SectionKey= "NewsItem" , Company= the company , CompanyScore= the after of the company score before after entity pair , Points= 16 , ShanyScorePointsResult=  ShanyScorePointsResult  ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">6ae773a2-a25a-4b2d-b4c9-d4e32a14a204</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.Points.NewsItem</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">NewsItemRatio</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">administrator</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2013-08-11T13:39:20.2535626Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-30T11:15:05.1229633Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" and field 				"CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType "CompanyScoreStatistics" and field 			"CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" }
+		- (the after of the company score before after entity pair is auto rank defined is false or (the after of the company score before after entity pair is auto rank defined is true
+and the auto rank of the after of the company score before after entity pair is not one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NQ", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NA"}) is true)
+		- the news item essential type2 years ratio of the company score statistics is 0
+		- the news item essential type pos2 years count of the company score statistics is more than 0
+		- the news item essential type neg2 years count of  the company score statistics is 0,
+then 
+AddPointsToCompany(SectionKey= "NewsItem" , Company= the company , CompanyScore= the after of the company score before after entity pair , Points= 83 , ShanyScorePointsResult=  ShanyScorePointsResult  ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">10ec2d4c-47c7-4b47-bc68-e636c2658814</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.Points.NewsItem</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">NewsItemRatio83</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">omerm</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2020-09-07T12:08:52.781Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2013-05-22T12:46:54.6292934Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">administrator</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" and field 				"CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType "CompanyScoreStatistics" and field 			"CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" }
+		- (the after of the company score before after entity pair is auto rank defined is false or (the after of the company score before after entity pair is auto rank defined is true and the auto rank of the after of the company score before after entity pair is not one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NQ", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NA"}) is true)
+		- the news item essential type2 years ratio of the company score statistics is 0
+		- the news item essential type neg2 years count of the company score statistics is 0
+     	- the news item essential type pos2 years count of the company score statistics is 0
+,
+then 
+AddPointsToCompany(SectionKey= "NewsItem" , Company= the company , CompanyScore= the after of the company score before after entity pair , Points= 83 , ShanyScorePointsResult=  ShanyScorePointsResult  ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">5fada11b-a240-435f-a08b-8f2d782719b4</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.Points.NewsItem</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">NewsItemsRatio2</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">administrator</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2013-05-22T12:54:18.976845Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-30T15:18:20.8503901Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+- the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" and field 				"CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType "CompanyScoreStatistics" and field 			"CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" }
+		- (the after of the company score before after entity pair is auto rank defined is false or (the after of the company score before after entity pair is auto rank defined is true
+and the auto rank of the after of the company score before after entity pair is not one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NQ", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NA"}) is true)
+		- the news item essential type2 years ratio of the company score statistics is more than 0 
+		- the news item essential type2 years ratio of the company score statistics is less than 20 
+
+,
+then 
+AddPointsToCompany(SectionKey= "NewsItem" , Company= the company , CompanyScore= the after of the company score before after entity pair , Points= 23 , ShanyScorePointsResult=  ShanyScorePointsResult  ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">e3d7193e-a046-4d8f-a784-5c1b62814a8e</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.Points.NewsItem</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">NewsItemRatio3</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">administrator</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2013-05-22T12:54:18.976845Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-30T15:19:15.5078553Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" and field 				"CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType "CompanyScoreStatistics" and field 			"CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" }
+		- (the after of the company score before after entity pair is auto rank defined is false or (the after of the company score before after entity pair is auto rank defined is true
+and the auto rank of the after of the company score before after entity pair is not one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NQ", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NA"}) is true)
+       - the news item essential type2 years ratio of the company score statistics is more than 19.99
+		- the news item essential type2 years ratio of the company score statistics is less than 50 ,
+then 
+AddPointsToCompany(SectionKey= "NewsItem" , Company= the company , CompanyScore= the after of the company score before after entity pair , Points= 16 , ShanyScorePointsResult=  ShanyScorePointsResult  ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">f7cf9cab-4501-4d85-a979-7bd5dbf9a3b2</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.Points.NewsItem</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">NewsItemPos</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">administrator</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2013-05-22T12:54:18.976845Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-30T15:20:11.6784718Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" and field 				"CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType "CompanyScoreStatistics" and field 			"CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" }
+		- (the after of the company score before after entity pair is auto rank defined is false or (the after of the company score before after entity pair is auto rank defined is true
+and the auto rank of the after of the company score before after entity pair is not one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NQ", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NA"}) is true)
+		- the news item essential type pos2 years count of the company score statistics is more than 0,
+then 
+AddPointsToCompany(SectionKey= "NewsItem" , Company= the company , CompanyScore= the after of the company score before after entity pair , Points= 25 , ShanyScorePointsResult=  ShanyScorePointsResult  ) ;]]></Body>
+  </Rule>
+</Rules>

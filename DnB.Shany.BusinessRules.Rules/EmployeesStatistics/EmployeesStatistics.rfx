@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<Ruleflow xmlns="http://schemas.ilog.com/Rules/7.0/Ruleflow">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.Rules.EmployeesStatistics</brprop:Package>
+    <brprop:LastModificationAuthor>erezb</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2010-03-10T16:14:27.8076723Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2010-03-10T16:14:27.8076723Z</brprop:CreationDate>
+    <brprop:Author>erezb</brprop:Author>
+    <brprop:Uuid>713f7ab6-b2d2-4d4b-8e41-a4338e86a1fd</brprop:Uuid>
+    <brprop:Name>EmployeesStatistics</brprop:Name>
+  </Properties>
+  <Body>
+    <TaskList />
+    <NodeList />
+    <TransitionList />
+  </Body>
+</Ruleflow>

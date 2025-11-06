@@ -1,0 +1,230 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.Score.RulesBase.Rate</brprop:Package>
+    <brprop:LastModificationAuthor>user</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2023-06-13T13:34:49.655326Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2011-11-29T21:07:14.8035236Z</brprop:CreationDate>
+    <brprop:Author>adiy</brprop:Author>
+    <brprop:Name>Auto04</brprop:Name>
+    <brprop:Uuid>91fdf8f0-2581-4f00-a19a-c5698fb36d25</brprop:Uuid>
+    <Locale xmlns="http://schemas.ilog.com/Rules/1.1/Properties">en_US</Locale>
+  </Properties>
+  <Body>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C6">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the is not null is true is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company score before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company score before after entity pair is auto rank defined is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[(the auto rank of the after of the company score before after entity pair is the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "4") is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the before of the company score before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C5">
+          <ExpressionDefinition>
+            <Text><![CDATA[(the before of the company score before after entity pair is final grade defined is true and the before of the company score before after entity pair is final score defined is true ) is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the score of the after of the company score before after entity pair to <a number>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the grade of the after of the company score before after entity pair to <a number>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A4">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the final score of the after of the company score before after entity pair to <a number>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A3">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the final grade of the after of the company score before after entity pair to <a number>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A5">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the financial volume of the after of the company score before after entity pair to <a number>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C6">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C1">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C2">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C3">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <Partition DefId="C5">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <ActionSet>
+                                <Action DefId="A1">
+                                  <Expression>
+                                    <Param><![CDATA[the final score of the before of the company score before after entity pair]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A2">
+                                  <Expression>
+                                    <Param><![CDATA[the final grade of the before of the company score before after entity pair]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A4">
+                                  <Expression>
+                                    <Param><![CDATA[the final score of the before of the company score before after entity pair]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A3">
+                                  <Expression>
+                                    <Param><![CDATA[the final grade of the before of the company score before after entity pair]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A5">
+                                  <Expression>
+                                    <Param><![CDATA[the financial volume of the before of the company score before after entity pair]]></Param>
+                                  </Expression>
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <ActionSet>
+                                <Action DefId="A1">
+                                  <Expression />
+                                </Action>
+                                <Action DefId="A2">
+                                  <Expression />
+                                </Action>
+                                <Action DefId="A4">
+                                  <Expression />
+                                </Action>
+                                <Action DefId="A3">
+                                  <Expression />
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression />
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression />
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression />
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression />
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[score]]></Data>
+      <Data Name="Definitions(A1)#Width">75</Data>
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[grade]]></Data>
+      <Data Name="Definitions(A2)#Width">75</Data>
+      <Data Name="Definitions(A3)#HeaderText"><![CDATA[final grade]]></Data>
+      <Data Name="Definitions(A3)#Width">93</Data>
+      <Data Name="Definitions(A4)#HeaderText"><![CDATA[final score]]></Data>
+      <Data Name="Definitions(A4)#Width">88</Data>
+      <Data Name="Definitions(A5)#HeaderText"><![CDATA[financial volume ]]></Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[after entity exists]]></Data>
+      <Data Name="Definitions(C1)#Width">109</Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[auto rank exists]]></Data>
+      <Data Name="Definitions(C2)#Width">101</Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[auto04]]></Data>
+      <Data Name="Definitions(C3)#Width">75</Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[before entity exists]]></Data>
+      <Data Name="Definitions(C4)#Width">117</Data>
+      <Data Name="Definitions(C5)#HeaderText"><![CDATA[ before final grade exists]]></Data>
+      <Data Name="Definitions(C5)#Width">145</Data>
+      <Data Name="Definitions(C6)#HeaderText"><![CDATA[company exists]]></Data>
+      <Data Name="Definitions(C6)#Width">98</Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

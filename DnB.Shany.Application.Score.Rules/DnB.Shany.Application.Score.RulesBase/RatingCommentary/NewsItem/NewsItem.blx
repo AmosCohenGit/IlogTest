@@ -1,0 +1,112 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">851ac68f-4cd8-4cd4-b31d-d4191c571198</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.RatingCommentary.NewsItem</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">NewsItem</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-11-07T16:41:12.1737754Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-23T16:58:08.5014277Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if
+	all of the following conditions are true :
+			- the company is not null is true 
+			- the company score statistics is not null is true 
+			- the company is is score relevant defined is true 
+			and the company is is score relevant is true is true 
+			- the after of the company score before after entity pair is not null is true is true
+ 
+			- the after of the company score before after entity pair is final rank defined is true 
+			- the final rank of the after of the company score before after entity pair is one of {the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "1", the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "2" , the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "3"  }
+		
+		   - the news item essential type2 years ratio of the company score statistics is 0
+
+			- (
+				
+			((the after of the company score before after entity pair is auto rank defined is false or (the after of the company score 					before after entity pair is auto rank defined is true and the auto rank of the after of the company score before after 					entity pair is one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field 				is "4" }))
+
+		    or( the supplier reports delay count of the company score statistics is at least 2
+			 and the supplier reports bads count of the company score statistics is at least 1)
+
+			or (the standing order count of the company score statistics is less than 2)
+
+			or (the company score statistics  is return check count defined is true
+			and the return check count of the company score statistics  is less than 2)) is false
+			
+
+		   and the final rank of the after of the company score before after entity pair is not one of {the PickList Key for entityType 						"CompanyScore" and field "FinalRank" when the Value of the field is "3"  }
+
+			and the supplier reports  owe now ratio of the company score statistics is more than 10
+
+			and the company score statistics is employee statistics ratio defined is true
+			and the employee statistics ratio of the company score statistics is more than 80
+
+			and (the company score statistics is acountlimitation exists is false)
+			)
+
+
+		- the news item  essential type2 years ratio of the company score statistics is 0,
+then 
+	set the news item template name of 'NewsItemCreationParameters' to "NewsItemsTemplate_RatingCommentary60" ;
+	AddRatingCommentary( the company , the after of the company score before after entity pair , MergeText( 'NewsItemCreationParameters' , false ) , 10 , 'ShanyScoreRatingCommentary', "NewsItemsTemplate_RatingCommentary60" ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">52a36b3e-e4df-410d-8b54-791aeb897133</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.RatingCommentary.NewsItem</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">NewsItem 2</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">administrator</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2014-11-02T14:02:13.7325884Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-23T17:24:46.8306277Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if
+	all of the following conditions are true :
+			- the company is not null is true 
+			- the company score statistics is not null is true 
+			- the company is is score relevant defined is true 
+			and the company is is score relevant is true is true 
+			- the after of the company score before after entity pair is not null is true is true
+
+			- the after of the company score before after entity pair is final rank defined is true 
+
+			- the final rank of the after of the company score before after entity pair is one of { the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "4" , the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "3" }
+
+		- the negative news item for RC of the company score statistics is more than 0,
+then 
+	set the news item template name of 'NewsItemCreationParameters' to "NewsItemsTemplate_RatingCommentary65" ;
+	AddRatingCommentary( the company , the after of the company score before after entity pair , MergeText( 'NewsItemCreationParameters' , false ) , 20.1 , 'ShanyScoreRatingCommentary' , "NewsItemsTemplate_RatingCommentary65") ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">a8ca7254-d98a-45f1-b7e7-25611777b019</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.RatingCommentary.NewsItem</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">NewsItem 3</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-10-30T13:42:56.2870233Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-26T08:40:02.1846369Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if
+	all of the following conditions are true :
+			- the company is not null is true 
+			- the company score statistics is not null is true 
+			- the company is is score relevant defined is true 
+			and the company is is score relevant is true is true 
+			- the after of the company score before after entity pair is not null is true is true
+ 
+			- the after of the company score before after entity pair is final rank defined is true 
+			- the final rank of the after of the company score before after entity pair is one of { the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "1" , the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "2" , the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "3" }
+
+
+		- the company score statistics is news item essential type pos2 years count defined is true
+		- the news item essential type pos2 years count of the company score statistics is more than 0
+
+		- the news item essential type2 years ratio of the company score statistics is 0,
+then 
+	set the news item template name of 'NewsItemCreationParameters' to "NewsItemsTemplate_RatingCommentary66" ;
+	AddRatingCommentary( the company , the after of the company score before after entity pair , MergeText( 'NewsItemCreationParameters' , false ) , 21.1 , 'ShanyScoreRatingCommentary', "NewsItemsTemplate_RatingCommentary66" ) ;]]></Body>
+  </Rule>
+</Rules>

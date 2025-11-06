@@ -1,0 +1,174 @@
+<?xml version="1.0"?>
+<Project Guid="d5dadcef-b8e0-400f-8c5c-f1cb4a41f63e" SccAuxPath="" SccLocalPath="" SccProjectName="" SccProvider="" xmlns="http://www.ilog.com/rules/visual_studio/7.0">
+  <Properties AssemblyName="DnB.Shany.BusinessRules.Score.RulesBase" RulesetNamespace="" DefaultPackage="DnB.Shany.BusinessRules.Score.RulesBase" RulesetName="ShanyRulesScore" OutputType="ClassLibrary" PreBuildEvent="" PostBuildEvent="" RunPostBuildEvent="OnBuildSuccessful" AssemblyInfoTitle="" AssemblyInfoDescription="" AssemblyInfoConfiguration="" AssemblyInfoCompany="" AssemblyInfoProduct="" AssemblyInfoCopyright="" AssemblyInfoTrademark="" AssemblyInfoCulture="" AssemblyInfoVersion="1.0.0.0" AssemblyInfoDelaySign="False" AssemblyInfoKeyFile="..\..\..\DnB.Shany.Forms\DnB.Shany.Forms.Shell\ShanyKey.snk" AssemblyInfoKeyName="">
+    <Build>
+      <Config Name="Debug" ExtractorPath="" DebugSymbols="True" TreatWarningsAsErrors="False" EmbedRuleProperties="True" />
+      <Config Name="Release" ExtractorPath="" DebugSymbols="False" TreatWarningsAsErrors="False" EmbedRuleProperties="True" />
+    </Build>
+    <RulesetParameters>
+      <RulesetParameter Name="Teststr" Type="System.Object" Mode="Out" />
+      <RulesetParameter Name="ShanyScorePointsResult" Type="DnB.Shany.Application.BusinessEntities.ShanyScorePointsResult" Mode="In" />
+      <RulesetParameter Name="NewsItemCreationParameters" Type="DnB.Shany.BusinessRules.Entities.NewsItemCreationParameters" Mode="InOut" />
+      <RulesetParameter Name="QueueResults" Type="DnB.Shany.Application.BusinessEntities.QueueResults" Mode="InOut" />
+      <RulesetParameter Name="ShanyScoreRatingCommentary" Type="DnB.Shany.Application.BusinessEntities.ShanyScoreRatingCommentary" Mode="InOut" />
+      <RulesetParameter Name="ShanyScoreExtraCalculationsResult" Type="DnB.Shany.Application.BusinessEntities.ShanyScoreExtraCalculationsResult" Mode="InOut" />
+      <RulesetParameter Name="QueueRecord" Type="DnB.Shany.QueueManager.BusinessEntities.QueueRecord" Mode="InOut" />
+    </RulesetParameters>
+    <AutomaticVariables>
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+CompanyType" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+InquiryStatus" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+LimitationStatus" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyGeneralState" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyManagement" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyScore" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyScoreBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyScoreStatistics" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyScoreStatistics_PickListField" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyScoreStatistics_PickListField+CompanyLegalStatus" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyScoreStatisticsBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.EmployeesStatistics" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField+Destination" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField+Essential" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField+EssentialType" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField+ItemOrigin" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField+NewsItemSubType" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField+NewsItemType" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField+Status" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField+SubOrigin" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField+SummaryB" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.QueueResults" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.ScoreModelDefinition" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.ShanyScoreExtraCalculationsResult" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.ShanyScorePointsResult" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.ShanyScoreRatingCommentary" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Sic" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Sic4Digits" />
+    </AutomaticVariables>
+    <SynchronizationParameters>
+      <Section name="Project.General.Category">
+        <Parameter name="NewRuleFile" value="" />
+        <Parameter name="FactoryName" value="" />
+        <Parameter name="PublishingLanguage" value="en-US" />
+      </Section>
+      <Section name="JavaRuleTeamServer">
+        <Parameter name="TeamServerURL" value="" />
+        <Parameter name="DataSource" value="" />
+        <Parameter name="ProjectName" value="" />
+      </Section>
+      <Section name="FileSystemTeamServer">
+        <Parameter name="Directory" value="" />
+      </Section>
+      <Section name="WindowsSharePointTeamServer">
+        <Parameter name="SiteURL" value="" />
+        <Parameter name="DocumentLibrary" value="" />
+      </Section>
+    </SynchronizationParameters>
+  </Properties>
+  <References />
+  <Files>
+    <File Path="AvarageScoreForSic\AvarageScoreForSic.dtx" BuildAction="Compile" />
+    <File Path="AvarageScoreForSic\AvarageScoreForSic.rfx" BuildAction="Compile" />
+    <File Path="CompanyLegalStatus\CompanyLegalStatus.dtx" BuildAction="Compile" />
+    <File Path="CompanyLegalStatus\CompanyLegalStatus.rfx" BuildAction="Compile" />
+    <File Path="DnBRank\DnBRank.dtx" BuildAction="Compile" />
+    <File Path="ExtraCalculation\ExtraCalculation.rfx" BuildAction="Compile" />
+    <File Path="ExtraCalculation\ExtraCalculations.blx" BuildAction="Compile" />
+    <File Path="FinalRank\Rank.dtx" BuildAction="Compile" />
+    <File Path="FinancialVolume\FinancialVolume.dtx" BuildAction="Compile" />
+    <File Path="Points\BankAccountLimitation\BankAccountLimitation.blx" BuildAction="Compile" />
+    <File Path="Points\CollateralAttachments\CollateralAttachments.blx" BuildAction="Compile" />
+    <File Path="Points\Company\CompanyType.blx" BuildAction="Compile" />
+    <File Path="Points\CompanySic\CompanyPrimerySic.blx" BuildAction="Compile" />
+    <File Path="Points\DelayAndAccuracyReport\DelayAndAccuracyReport.blx" BuildAction="Compile" />
+    <File Path="Points\EmployeesStatistics\EmployeesStatistics.blx" BuildAction="Compile" />
+    <File Path="Points\Finance\FinanceReports.blx" BuildAction="Compile" />
+    <File Path="Points\NewsItem\NewsItem.blx" BuildAction="Compile" />
+    <File Path="Points\PurchaseBehavior\PurchaseBehavior.blx" BuildAction="Compile" />
+    <File Path="Points\Seniority\CompanySeniority.blx" BuildAction="Compile" />
+    <File Path="Points\TotalScorePoints\TotalScorePoints.blx" BuildAction="Compile" />
+    <File Path="Points\Turnover\Turnover.blx" BuildAction="Compile" />
+    <File Path="Points\ScorePointsSettings.rfx" BuildAction="Compile" />
+    <File Path="Rank\Rank.dtx" BuildAction="Compile" />
+    <File Path="Rate\Auto04.dtx" BuildAction="Compile" />
+    <File Path="Rate\Auto4SupersedesAll.dtx" BuildAction="Compile" />
+    <File Path="Rate\GuardianStatus.dtx" BuildAction="Compile" />
+    <File Path="Rate\MD.blx" BuildAction="Compile" />
+    <File Path="Rate\MDRating.dtx" BuildAction="Compile" />
+    <File Path="Rate\RateParentCompany.dtx" BuildAction="Compile" />
+    <File Path="Rate\ScoreRating.rfx" BuildAction="Compile" />
+    <File Path="Rate\ScoreRatingNew.dtx" BuildAction="Compile" />
+    <File Path="RatingCommentary\Assets\Assets.rfx" BuildAction="Compile" />
+    <File Path="RatingCommentary\Assets\CompanyAssets.blx" BuildAction="Compile" />
+    <File Path="RatingCommentary\AutoRule04\AutoRule04.blx" BuildAction="Compile" />
+    <File Path="RatingCommentary\AutoRule04\AutoRule04.rfx" BuildAction="Compile" />
+    <File Path="RatingCommentary\BankAccountLimitation\BankAccountLimitation.dtx" BuildAction="Compile" />
+    <File Path="RatingCommentary\BankAccountLimitation\BankAccountLimitation.rfx" BuildAction="Compile" />
+    <File Path="RatingCommentary\CollateralAttachments\CollateralAttachments.dtx" BuildAction="Compile" />
+    <File Path="RatingCommentary\CollateralAttachments\CollateralAttachments.rfx" BuildAction="Compile" />
+    <File Path="RatingCommentary\CompanySic\CompanySic.dtx" BuildAction="Compile" />
+    <File Path="RatingCommentary\CompanySic\CompanySic.rfx" BuildAction="Compile" />
+    <File Path="RatingCommentary\ConnectedRelatedCompanies\ConnectedRelatedCompanies.dtx" BuildAction="Compile" />
+    <File Path="RatingCommentary\ConnectedRelatedCompanies\ConnectedRelatedCompanies.rfx" BuildAction="Compile" />
+    <File Path="RatingCommentary\ConnectedRelatedCompanies\ConnectedRelatedCompanies2.dtx" BuildAction="Compile" />
+    <File Path="RatingCommentary\DelayAndAccuracyReport\DelayAndAccuracyReport.blx" BuildAction="Compile" />
+    <File Path="RatingCommentary\DelayAndAccuracyReport\DelayAndAccuracyReport.rfx" BuildAction="Compile" />
+    <File Path="RatingCommentary\EmployeesStatistics\EmployeesStatistics.dtx" BuildAction="Compile" />
+    <File Path="RatingCommentary\EmployeesStatistics\EmployeesStatistics.rfx" BuildAction="Compile" />
+    <File Path="RatingCommentary\Finance\Finance.blx" BuildAction="Compile" />
+    <File Path="RatingCommentary\Finance\Finance.rfx" BuildAction="Compile" />
+    <File Path="RatingCommentary\Finance\FinanceRelationsLeverage.dtx" BuildAction="Compile" />
+    <File Path="RatingCommentary\Finance\FinanceRelationsNetProfit.dtx" BuildAction="Compile" />
+    <File Path="RatingCommentary\NewsItem\NewsItem.blx" BuildAction="Compile" />
+    <File Path="RatingCommentary\NewsItem\NewsItem.rfx" BuildAction="Compile" />
+    <File Path="RatingCommentary\ParentCompany\ParentComapny.dtx" BuildAction="Compile" />
+    <File Path="RatingCommentary\ParentCompany\ParentCompany.rfx" BuildAction="Compile" />
+    <File Path="RatingCommentary\ParentCompany\ParentCompany2.dtx" BuildAction="Compile" />
+    <File Path="RatingCommentary\Rate\Rate.dtx" BuildAction="Compile" />
+    <File Path="RatingCommentary\Rate\Rating.rfx" BuildAction="Compile" />
+    <File Path="RatingCommentary\Seniority\CompanySeniority.dtx" BuildAction="Compile" />
+    <File Path="RatingCommentary\Seniority\Seniority.rfx" BuildAction="Compile" />
+    <File Path="RatingCommentary\RatingCommentary.rfx" BuildAction="Compile" />
+    <File Path="ScoreToGrade\ScoreToGrade.dtx" BuildAction="Compile" />
+    <File Path="SendNewsItems\SendNewsItems.dtx" BuildAction="Compile" />
+    <File Path="SendNewsItems\SendNewsItems.rfx" BuildAction="Compile" />
+    <File Path="SpecialConditions\PendingDR.rfx" BuildAction="Compile" />
+    <File Path="SpecialConditions\SpecialConditions.blx" BuildAction="Compile" />
+    <File Path="SpecialConditions\SpecialConditions.rfx" BuildAction="Compile" />
+    <File Path="SpecialGradeConditions\AutoRule04.blx" BuildAction="Compile" />
+    <File Path="SpecialGradeConditions\AutoRule04PrevGrade.blx" BuildAction="Compile" />
+    <File Path="SpecialGradeConditions\BankAccountExists.blx" BuildAction="Compile" />
+    <File Path="SpecialGradeConditions\EmployeeStatisticsExists.blx" BuildAction="Compile" />
+    <File Path="SpecialGradeConditions\ExistLimitation.blx" BuildAction="Compile" />
+    <File Path="SpecialGradeConditions\FinancialVolume.blx" BuildAction="Compile" />
+    <File Path="SpecialGradeConditions\InquiryStatusNoAnswer.blx" BuildAction="Compile" />
+    <File Path="SpecialGradeConditions\IquiryStatus.blx" BuildAction="Compile" />
+    <File Path="SpecialGradeConditions\Leverage.blx" BuildAction="Compile" />
+    <File Path="SpecialGradeConditions\MaxGrade.blx" BuildAction="Compile" />
+    <File Path="SpecialGradeConditions\MDAvgGrade.blx" BuildAction="Compile" />
+    <File Path="SpecialGradeConditions\MDAvgGrade_Low.blx" BuildAction="Compile" />
+    <File Path="SpecialGradeConditions\MDAvgGradeHigh.blx" BuildAction="Compile" />
+    <File Path="SpecialGradeConditions\NullableGrade.dtx" BuildAction="Compile" />
+    <File Path="SpecialGradeConditions\PosNewsItem.blx" BuildAction="Compile" />
+    <File Path="SpecialGradeConditions\Ruleflow1.rfx" BuildAction="Compile" />
+    <File Path="SpecialGradeConditions\SpecialGradeConditions.blx" BuildAction="Compile" />
+    <File Path="SpecialGradeConditions\SpecialGradeConditions.rfx" BuildAction="Compile" />
+    <File Path="SpecialGradeConditions\SpecialGradeConditions1.blx" BuildAction="Compile" />
+    <File Path="SpecialGradeConditions\SpecialGradeConditions2.blx" BuildAction="Compile" />
+    <File Path="SpecialGradeConditions\SpecialGradeConditions3.blx" BuildAction="Compile" />
+    <File Path="SpecialGradeConditions\SpecialGradeConditions4.blx" BuildAction="Compile" />
+    <File Path="SpecialGradeConditions\SpecialGradeConditions5.blx" BuildAction="Compile" />
+    <File Path="SpecialGradeConditions\SpecialGradeConditions6.blx" BuildAction="Compile" />
+    <File Path="SpecialGradeConditions\SpecialGradeConditions7.blx" BuildAction="Compile" />
+    <File Path="SpecialGradeConditions\SpecialGradeToPoints.dtx" BuildAction="Compile" />
+    <File Path="SpecialGradeConditions\SpecialGradeToScore.rfx" BuildAction="Compile" />
+    <File Path="UpdateEntities\UpdateEntities.dtx" BuildAction="Compile" />
+    <File Path="UpdateEntities\UpdateEntities.rfx" BuildAction="Compile" />
+    <File Path="CompanyMainStatus.dtx" BuildAction="Compile" />
+    <File Path="RunRelativeScore.rfx" BuildAction="Compile" />
+    <File Path="RunScore.rfx" BuildAction="Compile" />
+    <File Path="ScoreStatus.dtx" BuildAction="Compile" />
+  </Files>
+</Project>

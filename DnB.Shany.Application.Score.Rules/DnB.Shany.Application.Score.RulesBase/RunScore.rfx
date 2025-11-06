@@ -1,0 +1,982 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Ruleflow xmlns="http://schemas.ilog.com/Rules/7.0/Ruleflow">
+  <Properties>
+    <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">5a00c1ee-6bb1-4c25-bad1-5d524c13e052</Uuid>
+    <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase</Package>
+    <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">RunScore</Name>
+    <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">amos</LastModificationAuthor>
+    <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2025-06-10T15:07:39.7743442Z</LastModificationDate>
+    <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-04-12T11:41:19.1826071Z</CreationDate>
+    <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+  </Properties>
+  <Body>
+    <TaskList>
+      <StartTask Identifier="StartTask" />
+      <StopTask Identifier="StopTask" />
+      <RuleTask Identifier="BankAccountLimitation Task">
+        <RuleList>
+          <Package Name="DnB.Shany.BusinessRules.Score.RulesBase.Points.BankAccountLimitation" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="CollateralAttachments Task">
+        <RuleList>
+          <Package Name="DnB.Shany.BusinessRules.Score.RulesBase.Points.CollateralAttachments" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Company Task">
+        <RuleList>
+          <Package Name="DnB.Shany.BusinessRules.Score.RulesBase.Points.Company" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="CompanySic Task">
+        <RuleList>
+          <Package Name="DnB.Shany.BusinessRules.Score.RulesBase.Points.CompanySic" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="DelayAndAccuracyReport Task">
+        <RuleList>
+          <Package Name="DnB.Shany.BusinessRules.Score.RulesBase.Points.DelayAndAccuracyReport" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="EmployeesStatistics Task">
+        <RuleList>
+          <Package Name="DnB.Shany.BusinessRules.Score.RulesBase.Points.EmployeesStatistics" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Finance Task">
+        <RuleList>
+          <Package Name="DnB.Shany.BusinessRules.Score.RulesBase.Points.Finance" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="PurchaseBehavior Task">
+        <RuleList>
+          <Package Name="DnB.Shany.BusinessRules.Score.RulesBase.Points.PurchaseBehavior" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Seniority Task">
+        <RuleList>
+          <Package Name="DnB.Shany.BusinessRules.Score.RulesBase.Points.Seniority" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Turnover Task">
+        <RuleList>
+          <Package Name="DnB.Shany.BusinessRules.Score.RulesBase.Points.Turnover" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="ScoreToGrade Task">
+        <RuleList>
+          <Package Name="DnB.Shany.BusinessRules.Score.RulesBase.ScoreToGrade" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="FinancialVolume Task">
+        <RuleList>
+          <Package Name="DnB.Shany.BusinessRules.Score.RulesBase.FinancialVolume" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="ExtraCalculation Task">
+        <RuleList>
+          <Package Name="DnB.Shany.BusinessRules.Score.RulesBase.ExtraCalculation" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="SpecialConditions Task">
+        <RuleList>
+          <Rule Uuid="de943a5c-e5c9-4ae1-bc03-fd37b929dab7" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Rating Task">
+        <RuleList>
+          <Rule Uuid="e5948507-2492-41a8-a6a0-81e8c6396e7e" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="TotalScorePoints Task">
+        <RuleList>
+          <Package Name="DnB.Shany.BusinessRules.Score.RulesBase.Points.TotalScorePoints" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Final Score Task">
+        <RuleList>
+          <Rule Uuid="de943a5c-e5c9-4ae1-bc03-fd37b929dab7" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="SpecialGradeConditions SupplierReports Task">
+        <RuleList>
+          <Rule Uuid="5b4d6062-7529-4374-a623-98cd00090310" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Final Score Function Task">
+        <RuleList>
+          <Rule Uuid="3db83ca1-36e8-4ac0-8f29-ffdd619d0a00" />
+          <Rule Uuid="f3b917ee-174a-49f6-b8a8-501bd82bbb76" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="SpecialGradeConditions  PosNewsItem Task">
+        <RuleList>
+          <Rule Uuid="a1084ddb-6900-4156-bc15-a35f522b3e0e" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="SpecialGradeConditions  BankAccountExists Task">
+        <RuleList>
+          <Rule Uuid="4a8900cd-0576-4ad9-a80c-5aa44d72ed92" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="SpecialGradeConditions  EmployeeStatisticsExists Task">
+        <RuleList>
+          <Rule Uuid="857cd46b-feaf-4679-8c22-e04ecefce2c4" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="DnBRankNotExists Task">
+        <RuleList>
+          <Package Name="DnB.Shany.BusinessRules.Score.RulesBase.DnBRank" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="NewsItem Task">
+        <RuleList>
+          <Package Name="DnB.Shany.BusinessRules.Score.RulesBase.Points.NewsItem" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Copy of Specials Rule Task">
+        <RuleList>
+          <Rule Uuid="842972dc-f00a-4903-96f8-ab8aeed0dfac" />
+          <Rule Uuid="e52f2fa3-e60f-4dc1-b142-3a8eda8d27d6" />
+          <Rule Uuid="588ae093-6135-496f-8304-d8d6cfaeb60e" />
+          <Rule Uuid="771119a1-6fad-46c4-8088-92d8da6fc832" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Copy of Final Rank Task">
+        <RuleList>
+          <Package Name="DnB.Shany.BusinessRules.Score.RulesBase.FinalRank" />
+          <Rule Uuid="3c0f747d-b505-4527-97ad-2d1a13f450c6" />
+          <Rule Uuid="ddbb6fe6-58f6-4aa5-a55f-a6768dd680f8" />
+          <Rule Uuid="a7090a7e-1640-454b-9524-7e834017ec61" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Final Rank Task">
+        <RuleList>
+          <Package Name="DnB.Shany.BusinessRules.Score.RulesBase.FinalRank" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Rating-parent company Task">
+        <RuleList>
+          <Rule Uuid="434d2fb3-73ec-4412-9fbb-1a19341dc76d" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Rating-auto04 Task">
+        <RuleList>
+          <Rule Uuid="91fdf8f0-2581-4f00-a19a-c5698fb36d25" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="MDto4 Task">
+        <RuleList>
+          <Rule Uuid="d32c2abc-fb9c-4e49-b179-fcb72af754be" />
+          <Rule Uuid="51c5b206-04d8-4153-a3d1-28053607a0f8" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Rating-MDTask">
+        <RuleList>
+          <Rule Uuid="e4049b24-631e-4c13-b43a-8f03b75a89c7" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Rating-Guarian StatusTask">
+        <RuleList>
+          <Rule Uuid="db7d7de7-2776-4811-8402-bd5c4193df9d" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Max Grade">
+        <RuleList>
+          <Rule Uuid="436703e5-1171-4c7a-ba9b-240023529592" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="AutoRule04">
+        <RuleList>
+          <Rule Uuid="588ae093-6135-496f-8304-d8d6cfaeb60e" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Copy of SpecialGradeConditions Turnover Task">
+        <RuleList>
+          <Rule Uuid="ed735664-b259-43f1-be03-909452ebff6c" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Copy of SpecialGradeConditions Hon Hozer Task">
+        <RuleList>
+          <Rule Uuid="70cf094c-f01d-4075-975a-1f221a294abe" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Copy of SpecialGradeConditions Equity Total Task">
+        <RuleList>
+          <Rule Uuid="3860d9c3-6989-4d8a-913c-eb935bdc9f7e" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="No Answer">
+        <RuleList>
+          <Rule Uuid="6ea9bdae-5370-42c7-86c2-cde4cd5cf384" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Inquiry Status">
+        <RuleList>
+          <Rule Uuid="3cb67553-963b-4f03-ab9d-f178d6999395" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Exists Limitation">
+        <RuleList>
+          <Rule Uuid="d971dae4-11f8-4c77-b53e-c000edc6aaa0" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Auto04 Prev Grade">
+        <RuleList>
+          <Rule Uuid="771119a1-6fad-46c4-8088-92d8da6fc832" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Finance Volume">
+        <RuleList>
+          <Rule Uuid="22bed527-e047-4615-8fd0-ae570a252f2b" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Leverage">
+        <RuleList>
+          <Rule Uuid="7c40bf9d-d37f-4d71-86e6-df824262fbc2" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Rating-Auto4SupersedesAll Task">
+        <RuleList>
+          <Rule Uuid="3d5d0af9-16ad-40e1-b77e-def8cb29c647" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Rating-MD Task">
+        <RuleList>
+          <Rule Uuid="52ef2928-2d0d-4a93-b4f6-4ea88123c037" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Status Score Task">
+        <RuleList>
+          <Rule Uuid="14eaac33-5a43-42cf-a2b6-38f31e533788" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="NQ-NA to MD Task">
+        <RuleList>
+          <Rule Uuid="4a04c056-c44c-482c-9377-60615b2cfeec" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="NBto4Task">
+        <RuleList>
+          <Rule Uuid="9b947afb-8dd2-4d83-867d-fe2f86f178d7" />
+          <Rule Uuid="c23be6db-39dd-4421-8675-9f73945c1897" />
+          <Rule Uuid="35908bf4-57e3-4f51-8efc-3998ef0a81f7" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Special FinalGrade To PointsTask">
+        <RuleList>
+          <Rule Uuid="6d4ece52-63d4-46a7-929d-1ae8531293d9" />
+          <Rule Uuid="de943a5c-e5c9-4ae1-bc03-fd37b929dab7" />
+          <Rule Uuid="c10f7811-3d53-4bc2-a84f-f1f5fa79a1d3" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Copy of Max Grade">
+        <RuleList>
+          <Rule Uuid="436703e5-1171-4c7a-ba9b-240023529592" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="FinanceVol Task">
+        <RuleList>
+          <Package Name="DnB.Shany.BusinessRules.Score.RulesBase.FinancialVolume" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Copy of FinanceVol Task">
+        <RuleList>
+          <Rule Uuid="588ae093-6135-496f-8304-d8d6cfaeb60e" />
+          <Rule Uuid="49f1cdcf-3839-4fb7-87ae-85e71a553d82" />
+          <Rule Uuid="f769145d-3519-4389-8b5e-84bb644967a3" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Nullable Grade Task">
+        <RuleList>
+          <Rule Uuid="a53cc818-78a9-4ee5-a61e-5f00e2edb7b3" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="MaxGradeTask">
+        <RuleList>
+          <Rule Uuid="3db83ca1-36e8-4ac0-8f29-ffdd619d0a00" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Copy of Copy of UpdateEntitiesTask">
+        <RuleList>
+          <Package Name="DnB.Shany.BusinessRules.Score.RulesBase.UpdateEntities" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="CompanyMainStatus Task">
+        <RuleList>
+          <Rule Uuid="bc03c6ca-6e03-48bb-abca-7406aa5839f5" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="ShlaveyHafsakatPeilut Task">
+        <RuleList>
+          <Rule Uuid="94829599-11a7-4ad9-9667-ccac5c48680f" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier=" SpecialConditions Task Retrn Checks without refernce">
+        <RuleList>
+          <Rule Uuid="a00a6dd6-b533-4311-a86d-a06019d80d50" />
+        </RuleList>
+      </RuleTask>
+    </TaskList>
+    <NodeList>
+      <TaskNode Task="StartTask" Identifier="startTaskNode1" />
+      <TaskNode Task="StopTask" Identifier="stopTaskNode1" />
+      <TaskNode Task="BankAccountLimitation Task" Identifier="ruleTaskNode1" />
+      <TaskNode Task="CollateralAttachments Task" Identifier="ruleTaskNode2" />
+      <TaskNode Task="Company Task" Identifier="ruleTaskNode3" />
+      <TaskNode Task="CompanySic Task" Identifier="ruleTaskNode4" />
+      <TaskNode Task="DelayAndAccuracyReport Task" Identifier="ruleTaskNode5" />
+      <TaskNode Task="EmployeesStatistics Task" Identifier="ruleTaskNode6" />
+      <TaskNode Task="Finance Task" Identifier="ruleTaskNode7" />
+      <TaskNode Task="PurchaseBehavior Task" Identifier="ruleTaskNode8" />
+      <TaskNode Task="Seniority Task" Identifier="ruleTaskNode9" />
+      <TaskNode Task="Turnover Task" Identifier="ruleTaskNode10" />
+      <TaskNode Task="ScoreToGrade Task" Identifier="ruleTaskNode12" />
+      <TaskNode Task="FinancialVolume Task" Identifier="ruleTaskNode13" />
+      <TaskNode Task="ExtraCalculation Task" Identifier="ruleTaskNode16" />
+      <TaskNode Task="SpecialConditions Task" Identifier="ruleTaskNode19" />
+      <TaskNode Task="Rating Task" Identifier="ruleTaskNode20" />
+      <TaskNode Task="TotalScorePoints Task" Identifier="ruleTaskNode33" />
+      <TaskNode Task="Final Score Task" Identifier="ruleTaskNode34" />
+      <TaskNode Task="SpecialGradeConditions SupplierReports Task" Identifier="ruleTaskNode35" />
+      <TaskNode Task="Final Score Function Task" Identifier="ruleTaskNode40" />
+      <TaskNode Task="SpecialGradeConditions  PosNewsItem Task" Identifier="ruleTaskNode41" />
+      <TaskNode Task="SpecialGradeConditions  BankAccountExists Task" Identifier="ruleTaskNode42" />
+      <TaskNode Task="SpecialGradeConditions  EmployeeStatisticsExists Task" Identifier="ruleTaskNode43" />
+      <TaskNode Task="DnBRankNotExists Task" Identifier="ruleTaskNode45" />
+      <TaskNode Task="NewsItem Task" Identifier="ruleTaskNode46" />
+      <TaskNode Task="Copy of Specials Rule Task" Identifier="ruleTaskNode47" />
+      <TaskNode Task="Copy of Final Rank Task" Identifier="ruleTaskNode48" />
+      <TaskNode Task="Final Rank Task" Identifier="ruleTaskNode50" />
+      <TaskNode Task="Rating-parent company Task" Identifier="ruleTaskNode51" />
+      <TaskNode Task="Rating-auto04 Task" Identifier="ruleTaskNode53" />
+      <TaskNode Task="MDto4 Task" Identifier="ruleTaskNode54" />
+      <TaskNode Task="Rating-MDTask" Identifier="ruleTaskNode55" />
+      <TaskNode Task="Rating-Guarian StatusTask" Identifier="ruleTaskNode56" />
+      <TaskNode Task="Max Grade" Identifier="ruleTaskNode57" />
+      <TaskNode Task="AutoRule04" Identifier="ruleTaskNode58" />
+      <TaskNode Task="Copy of SpecialGradeConditions Turnover Task" Identifier="ruleTaskNode59" />
+      <TaskNode Task="Copy of SpecialGradeConditions Hon Hozer Task" Identifier="ruleTaskNode60" />
+      <TaskNode Task="Copy of SpecialGradeConditions Equity Total Task" Identifier="ruleTaskNode62" />
+      <TaskNode Task="No Answer" Identifier="ruleTaskNode66" />
+      <TaskNode Task="Inquiry Status" Identifier="ruleTaskNode67" />
+      <TaskNode Task="Exists Limitation" Identifier="ruleTaskNode68" />
+      <TaskNode Task="Auto04 Prev Grade" Identifier="ruleTaskNode69" />
+      <TaskNode Task="Finance Volume" Identifier="ruleTaskNode70" />
+      <TaskNode Task="Leverage" Identifier="ruleTaskNode71" />
+      <TaskNode Task="Rating-Auto4SupersedesAll Task" Identifier="ruleTaskNode74" />
+      <TaskNode Task="Rating-MD Task" Identifier="ruleTaskNode75" />
+      <TaskNode Task="Status Score Task" Identifier="ruleTaskNode76" />
+      <TaskNode Task="NQ-NA to MD Task" Identifier="ruleTaskNode78" />
+      <TaskNode Task="NBto4Task" Identifier="ruleTaskNode80" />
+      <TaskNode Task="Special FinalGrade To PointsTask" Identifier="ruleTaskNode81" />
+      <TaskNode Task="Copy of Max Grade" Identifier="ruleTaskNode82" />
+      <TaskNode Task="FinanceVol Task" Identifier="ruleTaskNode83" />
+      <TaskNode Task="Copy of FinanceVol Task" Identifier="ruleTaskNode84" />
+      <TaskNode Task="Nullable Grade Task" Identifier="ruleTaskNode85" />
+      <TaskNode Task="MaxGradeTask" Identifier="ruleTaskNode86" />
+      <TaskNode Task="Copy of Copy of UpdateEntitiesTask" Identifier="ruleTaskNode87" />
+      <TaskNode Task="CompanyMainStatus Task" Identifier="ruleTaskNode88" />
+      <TaskNode Task="ShlaveyHafsakatPeilut Task" Identifier="ruleTaskNode89" />
+      <TaskNode Task=" SpecialConditions Task Retrn Checks without refernce" Identifier="ruleTaskNode91" />
+    </NodeList>
+    <TransitionList>
+      <Transition Identifier="transition1" Source="startTaskNode1" Target="ruleTaskNode88" />
+      <Transition Identifier="transition2" Source="ruleTaskNode1" Target="ruleTaskNode2" />
+      <Transition Identifier="transition3" Source="ruleTaskNode2" Target="ruleTaskNode3" />
+      <Transition Identifier="transition4" Source="ruleTaskNode3" Target="ruleTaskNode4" />
+      <Transition Identifier="transition5" Source="ruleTaskNode4" Target="ruleTaskNode5" />
+      <Transition Identifier="transition6" Source="ruleTaskNode5" Target="ruleTaskNode6" />
+      <Transition Identifier="transition7" Source="ruleTaskNode6" Target="ruleTaskNode7" />
+      <Transition Identifier="transition8" Source="ruleTaskNode7" Target="ruleTaskNode8" />
+      <Transition Identifier="transition9" Source="ruleTaskNode8" Target="ruleTaskNode9" />
+      <Transition Identifier="transition11" Source="ruleTaskNode33" Target="ruleTaskNode12" />
+      <Transition Identifier="transition13" Source="ruleTaskNode12" Target="ruleTaskNode13" />
+      <Transition Identifier="transition14" Source="ruleTaskNode13" Target="ruleTaskNode57" />
+      <Transition Identifier="transition17" Source="ruleTaskNode34" Target="ruleTaskNode50" />
+      <Transition Identifier="transition19" Source="ruleTaskNode45" Target="ruleTaskNode47" />
+      <Transition Identifier="transition20" Source="ruleTaskNode16" Target="ruleTaskNode19" />
+      <Transition Identifier="transition21" Source="ruleTaskNode20" Target="ruleTaskNode51" />
+      <Transition Identifier="transition35" Source="ruleTaskNode10" Target="ruleTaskNode33" />
+      <Transition Identifier="transition36" Source="ruleTaskNode35" Target="ruleTaskNode43" />
+      <Transition Identifier="transition41" Source="ruleTaskNode40" Target="ruleTaskNode34" />
+      <Transition Identifier="transition42" Source="ruleTaskNode41" Target="ruleTaskNode78" />
+      <Transition Identifier="transition43" Source="ruleTaskNode42" Target="ruleTaskNode41" />
+      <Transition Identifier="transition44" Source="ruleTaskNode43" Target="ruleTaskNode42" />
+      <Transition Identifier="transition46" Source="ruleTaskNode46" Target="ruleTaskNode10" />
+      <Transition Identifier="transition49" Source="ruleTaskNode9" Target="ruleTaskNode46" />
+      <Transition Identifier="transition50" Source="ruleTaskNode47" Target="ruleTaskNode80" />
+      <Transition Identifier="transition51" Source="ruleTaskNode48" Target="ruleTaskNode83" />
+      <Transition Identifier="transition53" Source="ruleTaskNode50" Target="ruleTaskNode16" />
+      <Transition Identifier="transition54" Source="ruleTaskNode51" Target="ruleTaskNode55" />
+      <Transition Identifier="transition56" Source="ruleTaskNode53" Target="ruleTaskNode56" />
+      <Transition Identifier="transition58" Source="ruleTaskNode55" Target="ruleTaskNode74" />
+      <Transition Identifier="transition59" Source="ruleTaskNode56" Target="ruleTaskNode1" />
+      <Transition Identifier="transition60" Source="ruleTaskNode57" Target="ruleTaskNode70" />
+      <Transition Identifier="transition61" Source="ruleTaskNode58" Target="ruleTaskNode82" />
+      <Transition Identifier="transition62" Source="ruleTaskNode59" Target="ruleTaskNode60" />
+      <Transition Identifier="transition63" Source="ruleTaskNode60" Target="ruleTaskNode62" />
+      <Transition Identifier="transition65" Source="ruleTaskNode62" Target="ruleTaskNode35" />
+      <Transition Identifier="transition67" Source="ruleTaskNode54" Target="ruleTaskNode66" />
+      <Transition Identifier="transition68" Source="ruleTaskNode67" Target="ruleTaskNode68" />
+      <Transition Identifier="transition69" Source="ruleTaskNode66" Target="ruleTaskNode67" />
+      <Transition Identifier="transition71" Source="ruleTaskNode68" Target="ruleTaskNode69" />
+      <Transition Identifier="transition72" Source="ruleTaskNode69" Target="ruleTaskNode58" />
+      <Transition Identifier="transition73" Source="ruleTaskNode70" Target="ruleTaskNode71" />
+      <Transition Identifier="transition74" Source="ruleTaskNode71" Target="ruleTaskNode59" />
+      <Transition Identifier="transition77" Source="ruleTaskNode74" Target="ruleTaskNode75" />
+      <Transition Identifier="transition78" Source="ruleTaskNode75" Target="ruleTaskNode53" />
+      <Transition Identifier="transition79" Source="ruleTaskNode88" Target="ruleTaskNode76" />
+      <Transition Identifier="transition81" Source="ruleTaskNode78" Target="ruleTaskNode54" />
+      <Transition Identifier="transition82" Source="ruleTaskNode80" Target="ruleTaskNode81" />
+      <Transition Identifier="transition84" Source="ruleTaskNode82" Target="ruleTaskNode40" />
+      <Transition Identifier="transition85" Source="ruleTaskNode83" Target="ruleTaskNode84" />
+      <Transition Identifier="transition86" Source="ruleTaskNode84" Target="ruleTaskNode87" />
+      <Transition Identifier="transition87" Source="ruleTaskNode81" Target="ruleTaskNode85" />
+      <Transition Identifier="transition88" Source="ruleTaskNode85" Target="ruleTaskNode86" />
+      <Transition Identifier="transition89" Source="ruleTaskNode87" Target="stopTaskNode1" />
+      <Transition Identifier="transition90" Source="ruleTaskNode76" Target="ruleTaskNode20" />
+      <Transition Identifier="transition91" Source="ruleTaskNode89" Target="ruleTaskNode48" />
+      <Transition Identifier="transition93" Source="ruleTaskNode19" Target="ruleTaskNode45" />
+      <Transition Identifier="transition94" Source="ruleTaskNode86" Target="ruleTaskNode91" />
+      <Transition Identifier="transition95" Source="ruleTaskNode91" Target="ruleTaskNode89" />
+    </TransitionList>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="ruleTaskNode1#Rectangle">-55,-275,110,68.20702</Data>
+      <Data Name="ruleTaskNode1#TaskAnchors">{{boundsAnchor3;0.001119073,0.0005007202;Right};{boundsAnchor4;3.832862E-08,0.001449223;Bottom};{boundsAnchor121;0.001119073,0.0005002863;Right}}</Data>
+      <Data Name="ruleTaskNode1#TaskName"><![CDATA[BankAccountLimitation Task]]></Data>
+      <Data Name="ruleTaskNode1#ZOrder">2</Data>
+      <Data Name="ruleTaskNode10#Rectangle">72,447.9998,110,54.92968</Data>
+      <Data Name="ruleTaskNode10#TaskAnchors">{{boundsAnchor21;0.0001072255,0.001501251;Left};{boundsAnchor22;0.0001072255,0.001501251;Left};{boundsAnchor63;0.0001072202,0.001501251;Left};{boundsAnchor69;0.0007411123,0.001501251;Right};{boundsAnchor66;0.0001072817,0.001501252;Left};{boundsAnchor97;0.0001072202,0.001501251;Left};{boundsAnchor99;-8.470144E-05,0.0008775147;Top}}</Data>
+      <Data Name="ruleTaskNode10#TaskName"><![CDATA[Turnover Task]]></Data>
+      <Data Name="ruleTaskNode10#ZOrder">11</Data>
+      <Data Name="ruleTaskNode12#Rectangle">-55,613,110,54.92968</Data>
+      <Data Name="ruleTaskNode12#TaskAnchors">{{boundsAnchor24;-8.47385E-05,0.0008780506;Top};{boundsAnchor26;-8.47385E-05,0.000124212;Bottom}}</Data>
+      <Data Name="ruleTaskNode12#TaskName"><![CDATA[ScoreToGrade Task]]></Data>
+      <Data Name="ruleTaskNode12#ZOrder">22</Data>
+      <Data Name="ruleTaskNode13#Rectangle">-55,701,110,54.92968</Data>
+      <Data Name="ruleTaskNode13#TaskAnchors">{{boundsAnchor27;-8.47385E-05,0.0008780506;Top};{boundsAnchor28;0.0007411411,0.07750082;Right}}</Data>
+      <Data Name="ruleTaskNode13#TaskName"><![CDATA[FinancialVolume Task]]></Data>
+      <Data Name="ruleTaskNode13#ZOrder">24</Data>
+      <Data Name="ruleTaskNode16#Rectangle">-64,888,110,54.92968</Data>
+      <Data Name="ruleTaskNode16#TaskAnchors">{{boundsAnchor33;-8.473812E-05,0.0008780506;Top};{boundsAnchor34;-8.473812E-05,0.0001252828;Bottom}}</Data>
+      <Data Name="ruleTaskNode16#TaskName"><![CDATA[ExtraCalculation Task]]></Data>
+      <Data Name="ruleTaskNode16#ZOrder">26</Data>
+      <Data Name="ruleTaskNode19#Rectangle">-64,984,110,54.92968</Data>
+      <Data Name="ruleTaskNode19#TaskAnchors">{{boundsAnchor37;-8.473812E-05,0.0008791214;Top};{boundsAnchor38;-8.473807E-05,0.0001263536;Bottom}}</Data>
+      <Data Name="ruleTaskNode19#TaskName"><![CDATA[SpecialConditions Task]]></Data>
+      <Data Name="ruleTaskNode19#ZOrder">30</Data>
+      <Data Name="ruleTaskNode2#Rectangle">-55,-187,110,68.20702</Data>
+      <Data Name="ruleTaskNode2#TaskAnchors">{{boundsAnchor5;7.665725E-08,0.001551623;Top};{boundsAnchor6;7.665725E-08,0.001449006;Bottom}}</Data>
+      <Data Name="ruleTaskNode2#TaskName"><![CDATA[CollateralAttachments Task]]></Data>
+      <Data Name="ruleTaskNode2#ZOrder">3</Data>
+      <Data Name="ruleTaskNode20#Rectangle">-64,-392.0005,110,41.65234</Data>
+      <Data Name="ruleTaskNode20#TaskAnchors">{{boundsAnchor31;-6.486761E-05,0.0002362201;Top};{boundsAnchor32;0.166804,0.00023622;Top};{boundsAnchor76;0.0005585828,0.0003354605;Right}}</Data>
+      <Data Name="ruleTaskNode20#TaskName"><![CDATA[Rating Task]]></Data>
+      <Data Name="ruleTaskNode20#ZOrder">31</Data>
+      <Data Name="ruleTaskNode3#Rectangle">-55,-107,110,54.92968</Data>
+      <Data Name="ruleTaskNode3#TaskAnchors">{{boundsAnchor7;-8.47386E-05,0.0008775142;Top};{boundsAnchor8;-8.47386E-05,0.0001230074;Bottom}}</Data>
+      <Data Name="ruleTaskNode3#TaskName"><![CDATA[Company Task]]></Data>
+      <Data Name="ruleTaskNode3#ZOrder">4</Data>
+      <Data Name="ruleTaskNode33#Rectangle">-64,536,120,54.92968</Data>
+      <Data Name="ruleTaskNode33#TaskAnchors">{{boundsAnchor67;0.0008361494,0.001500501;Right};{boundsAnchor68;-7.779129E-05,0.0001241717;Bottom}}</Data>
+      <Data Name="ruleTaskNode33#TaskName"><![CDATA[TotalScorePoints Task]]></Data>
+      <Data Name="ruleTaskNode33#ZOrder">34</Data>
+      <Data Name="ruleTaskNode34#Rectangle">120,864,110,54.92968</Data>
+      <Data Name="ruleTaskNode34#TaskAnchors">{{boundsAnchor23;-8.443424E-05,0.0008789504;Top};{boundsAnchor25;-8.47876E-05,0.000879416;Top};{boundsAnchor135;0.1668444,0.0008791166;Top};{boundsAnchor183;0.0007414137,0.001501251;Right};{boundsAnchor56;0.0007412774,0.001501251;Right}}</Data>
+      <Data Name="ruleTaskNode34#TaskName"><![CDATA[Final Score Task]]></Data>
+      <Data Name="ruleTaskNode34#ZOrder">35</Data>
+      <Data Name="ruleTaskNode35#Rectangle">680,608,110,81.48437</Data>
+      <Data Name="ruleTaskNode35#TaskAnchors">{{boundsAnchor30;4.151038E-07,0.001451204;Bottom};{boundsAnchor29;0.0004794384,0.0005005643;Left};{boundsAnchor95;-0.0001238351,0.0003098598;Top};{boundsAnchor150;0.000479017,0.0005007076;Left}}</Data>
+      <Data Name="ruleTaskNode35#TaskName"><![CDATA[SpecialGradeConditions SupplierReports Task]]></Data>
+      <Data Name="ruleTaskNode35#ZOrder">37</Data>
+      <Data Name="ruleTaskNode4#Rectangle">-55,-35.00012,110,54.92968</Data>
+      <Data Name="ruleTaskNode4#TaskAnchors">{{boundsAnchor9;-8.47386E-05,0.0008773218;Top};{boundsAnchor10;-8.47386E-05,0.0001228818;Bottom}}</Data>
+      <Data Name="ruleTaskNode4#TaskName"><![CDATA[CompanySic Task]]></Data>
+      <Data Name="ruleTaskNode4#ZOrder">5</Data>
+      <Data Name="ruleTaskNode40#Rectangle">256,856,110,68.20702</Data>
+      <Data Name="ruleTaskNode40#TaskAnchors">{{boundsAnchor83;0.0001370593,0.000501832;Left};{boundsAnchor82;0.0001372461,0.02050176;Left};{boundsAnchor84;2.086163E-07,0.001450826;Bottom}}</Data>
+      <Data Name="ruleTaskNode40#TaskName"><![CDATA[Final Score Function Task]]></Data>
+      <Data Name="ruleTaskNode40#ZOrder">39</Data>
+      <Data Name="ruleTaskNode41#Rectangle">272,608,110,81.48437</Data>
+      <Data Name="ruleTaskNode41#TaskAnchors">{{boundsAnchor85;0.0007638937,0.0005009511;Right};{boundsAnchor86;-0.0001239681,0.0006912808;Bottom};{boundsAnchor93;-0.0001239776,0.0006919249;Bottom};{boundsAnchor131;-0.0001239777,0.0006922191;Bottom}}</Data>
+      <Data Name="ruleTaskNode41#TaskName"><![CDATA[SpecialGradeConditions  PosNewsItem Task]]></Data>
+      <Data Name="ruleTaskNode41#ZOrder">40</Data>
+      <Data Name="ruleTaskNode42#Rectangle">408,608,110,81.48437</Data>
+      <Data Name="ruleTaskNode42#TaskAnchors">{{boundsAnchor87;0.0004790127,0.1664999;Left};{boundsAnchor88;0.0004794342,0.0005007143;Left};{boundsAnchor89;0.0004798344,0.01650142;Left};{boundsAnchor152;0.0007640293,0.0005007077;Right}}</Data>
+      <Data Name="ruleTaskNode42#TaskName"><![CDATA[SpecialGradeConditions  BankAccountExists Task]]></Data>
+      <Data Name="ruleTaskNode42#ZOrder">41</Data>
+      <Data Name="ruleTaskNode43#Rectangle">544,600,110,94.7617</Data>
+      <Data Name="ruleTaskNode43#TaskAnchors">{{boundsAnchor90;0.001723973,0.01333408;Left};{boundsAnchor91;-0.0001238386,0.0006924207;Bottom};{boundsAnchor92;0.001724239,-0.06866531;Left};{boundsAnchor94;-0.0001433236,0.001675998;Bottom};{boundsAnchor151;0.001446858,0.01333424;Right}}</Data>
+      <Data Name="ruleTaskNode43#TaskName"><![CDATA[SpecialGradeConditions  EmployeeStatisticsExists Task]]></Data>
+      <Data Name="ruleTaskNode43#ZOrder">42</Data>
+      <Data Name="ruleTaskNode45#Rectangle">-64,1192,120,54.92968</Data>
+      <Data Name="ruleTaskNode45#TaskAnchors">{{boundsAnchor102;0.0008772218,0.00150601;Left};{boundsAnchor103;0.0008771906,0.001505554;Left};{boundsAnchor81;-7.774011E-05,0.0008801912;Top};{boundsAnchor207;-7.773228E-05,0.0008801931;Top}}</Data>
+      <Data Name="ruleTaskNode45#TaskName"><![CDATA[DnBRankNotExists Task]]></Data>
+      <Data Name="ruleTaskNode45#ZOrder">47</Data>
+      <Data Name="ruleTaskNode46#Rectangle">88,352,110,54.92968</Data>
+      <Data Name="ruleTaskNode46#TaskAnchors">{{boundsAnchor100;0.0001071915,0.001500667;Left};{boundsAnchor101;0.0001072255,0.001501251;Left};{boundsAnchor105;0.0001072202,0.001501251;Left};{boundsAnchor106;-8.470138E-05,0.0001242343;Bottom}}</Data>
+      <Data Name="ruleTaskNode46#TaskName"><![CDATA[NewsItem Task]]></Data>
+      <Data Name="ruleTaskNode46#ZOrder">48</Data>
+      <Data Name="ruleTaskNode47#Rectangle">-64,1280,120,68.20703</Data>
+      <Data Name="ruleTaskNode47#TaskAnchors">{{boundsAnchor107;0.0007022309,0.0004999985;Left};{boundsAnchor108;0.00025868,0.0004992774;Right}}</Data>
+      <Data Name="ruleTaskNode47#TaskName"><![CDATA[Copy of Specials Rule Task]]></Data>
+      <Data Name="ruleTaskNode47#ZOrder">50</Data>
+      <Data Name="ruleTaskNode48#Rectangle">296,1344,120,54.92968</Data>
+      <Data Name="ruleTaskNode48#TaskAnchors">{{boundsAnchor109;0.000877103,0.001505319;Left};{boundsAnchor110;0.0008773474,0.001501418;Left};{boundsAnchor42;-7.771009E-05,0.0008823346;Top};{boundsAnchor43;0.000877109,0.001503392;Left};{boundsAnchor156;-7.754833E-05,0.0008780496;Top};{boundsAnchor159;-7.750998E-05,0.0001242146;Bottom};{boundsAnchor202;-7.704435E-05,0.0001263532;Bottom}}</Data>
+      <Data Name="ruleTaskNode48#TaskName"><![CDATA[Copy of Final Rank Task]]></Data>
+      <Data Name="ruleTaskNode48#ZOrder">51</Data>
+      <Data Name="ruleTaskNode5#Rectangle">-55,37,110,68.20702</Data>
+      <Data Name="ruleTaskNode5#TaskAnchors">{{boundsAnchor11;3.832862E-08,0.001551515;Top};{boundsAnchor12;3.832862E-08,0.001449006;Bottom}}</Data>
+      <Data Name="ruleTaskNode5#TaskName"><![CDATA[DelayAndAccuracyReport Task]]></Data>
+      <Data Name="ruleTaskNode5#ZOrder">6</Data>
+      <Data Name="ruleTaskNode50#Rectangle">-56,784,110,54.92968</Data>
+      <Data Name="ruleTaskNode50#TaskAnchors">{{boundsAnchor114;0.1668437,0.0001241341;Bottom};{boundsAnchor113;-0.1670131,0.00012573;Bottom}}</Data>
+      <Data Name="ruleTaskNode50#TaskName"><![CDATA[Final Rank Task]]></Data>
+      <Data Name="ruleTaskNode50#ZOrder">55</Data>
+      <Data Name="ruleTaskNode51#Rectangle">96,-352,152,54.92968</Data>
+      <Data Name="ruleTaskNode51#TaskAnchors">{{boundsAnchor115;0.0003247419,0.001500883;Left};{boundsAnchor116;0.0004156565,0.001500543;Right}}</Data>
+      <Data Name="ruleTaskNode51#TaskName"><![CDATA[Rating-parent company Task]]></Data>
+      <Data Name="ruleTaskNode51#ZOrder">56</Data>
+      <Data Name="ruleTaskNode53#Rectangle">304,-272,110,54.92968</Data>
+      <Data Name="ruleTaskNode53#TaskAnchors">{{boundsAnchor119;-8.424907E-05,0.0008780092;Top};{boundsAnchor120;0.0001072819,0.001500655;Left};{boundsAnchor190;-8.419582E-05,0.0008780494;Top};{boundsAnchor193;0.0007414137,0.001500447;Right}}</Data>
+      <Data Name="ruleTaskNode53#TaskName"><![CDATA[Rating-auto04 Task]]></Data>
+      <Data Name="ruleTaskNode53#ZOrder">58</Data>
+      <Data Name="ruleTaskNode54#Rectangle">400,712,110,41.65234</Data>
+      <Data Name="ruleTaskNode54#TaskAnchors">{{boundsAnchor118;-6.457469E-05,0.0002362639;Top};{boundsAnchor117;-6.460293E-05,0.0004355075;Bottom};{boundsAnchor122;0.0005592004,0.0003354539;Right};{boundsAnchor123;-0.1669337,0.0004350582;Bottom};{boundsAnchor48;9.100778E-05,0.0003354603;Left}}</Data>
+      <Data Name="ruleTaskNode54#TaskName"><![CDATA[MDto4 Task]]></Data>
+      <Data Name="ruleTaskNode54#ZOrder">60</Data>
+      <Data Name="ruleTaskNode55#Rectangle">328,-360,110,54.92968</Data>
+      <Data Name="ruleTaskNode55#TaskAnchors">{{boundsAnchor124;-0.1670126,0.0001235627;Bottom};{boundsAnchor125;0.0007413583,0.001501288;Right};{boundsAnchor128;0.0001073586,0.001500983;Left}}</Data>
+      <Data Name="ruleTaskNode55#TaskName"><![CDATA[Rating-MDTask]]></Data>
+      <Data Name="ruleTaskNode55#ZOrder">61</Data>
+      <Data Name="ruleTaskNode56#Rectangle">104,-280,110,68.20702</Data>
+      <Data Name="ruleTaskNode56#TaskAnchors">{{boundsAnchor126;0.001119277,0.02050041;Right};{boundsAnchor127;0.0001370716,0.0005005775;Left}}</Data>
+      <Data Name="ruleTaskNode56#TaskName"><![CDATA[Rating-Guarian StatusTask]]></Data>
+      <Data Name="ruleTaskNode56#ZOrder">63</Data>
+      <Data Name="ruleTaskNode57#Rectangle">104,712,120,41.65234</Data>
+      <Data Name="ruleTaskNode57#TaskAnchors">{{boundsAnchor129;0.0003224357,0.0003354608;Left};{boundsAnchor130;-5.947176E-05,0.0002348223;Top}}</Data>
+      <Data Name="ruleTaskNode57#TaskName"><![CDATA[Max Grade]]></Data>
+      <Data Name="ruleTaskNode57#ZOrder">65</Data>
+      <Data Name="ruleTaskNode58#Rectangle">416,871.9999,120,41.65234</Data>
+      <Data Name="ruleTaskNode58#TaskAnchors">{{boundsAnchor132;-5.953429E-05,0.0004360989;Bottom};{boundsAnchor133;-5.928415E-05,0.0002343324;Top};{boundsAnchor136;-5.928417E-05,0.0004344397;Bottom};{boundsAnchor188;0.0002746582,0.0003354602;Right}}</Data>
+      <Data Name="ruleTaskNode58#TaskName"><![CDATA[AutoRule04]]></Data>
+      <Data Name="ruleTaskNode58#ZOrder">68</Data>
+      <Data Name="ruleTaskNode59#Rectangle">272,480,110,94.7617</Data>
+      <Data Name="ruleTaskNode59#TaskAnchors">{{boundsAnchor138;0.001724246,-0.000665505;Left};{boundsAnchor137;0.001447266,-0.000665697;Right};{boundsAnchor139;-0.0001234328,0.0003110207;Top};{boundsAnchor140;-0.0001436578,0.001674106;Bottom}}</Data>
+      <Data Name="ruleTaskNode59#TaskName"><![CDATA[Copy of SpecialGradeConditions Turnover Task]]></Data>
+      <Data Name="ruleTaskNode59#ZOrder">70</Data>
+      <Data Name="ruleTaskNode6#Rectangle">-55,125,110,54.92968</Data>
+      <Data Name="ruleTaskNode6#TaskAnchors">{{boundsAnchor13;-8.476963E-05,0.0008772468;Top};{boundsAnchor14;-8.476963E-05,0.0001234088;Bottom}}</Data>
+      <Data Name="ruleTaskNode6#TaskName"><![CDATA[EmployeesStatistics Task]]></Data>
+      <Data Name="ruleTaskNode6#ZOrder">7</Data>
+      <Data Name="ruleTaskNode60#Rectangle">408,480,110,94.7617</Data>
+      <Data Name="ruleTaskNode60#TaskAnchors">{{boundsAnchor143;0.0001370593,0.000501832;Left};{boundsAnchor142;0.001446728,-0.0006654327;Right};{boundsAnchor144;0.001724376,-0.0006658481;Left}}</Data>
+      <Data Name="ruleTaskNode60#TaskName"><![CDATA[Copy of SpecialGradeConditions Hon Hozer Task]]></Data>
+      <Data Name="ruleTaskNode60#ZOrder">72</Data>
+      <Data Name="ruleTaskNode62#Rectangle">680,472,110,94.7617</Data>
+      <Data Name="ruleTaskNode62#TaskAnchors">{{boundsAnchor149;0.001723973,-0.000665505;Left};{boundsAnchor148;-0.0001434599,0.001674516;Bottom};{boundsAnchor145;0.001723977,-0.000665777;Left}}</Data>
+      <Data Name="ruleTaskNode62#TaskName"><![CDATA[Copy of SpecialGradeConditions Equity Total Task]]></Data>
+      <Data Name="ruleTaskNode62#ZOrder">74</Data>
+      <Data Name="ruleTaskNode66#Rectangle">544,711.9999,110,41.65234</Data>
+      <Data Name="ruleTaskNode66#TaskAnchors">{{boundsAnchor170;0.0005585834,0.0003355044;Right};{boundsAnchor169;0.0005593725,0.0003348732;Right};{boundsAnchor171;0.001119416,0.0005017862;Right};{boundsAnchor172;-0.1669337,0.0004350582;Bottom};{boundsAnchor173;9.182521E-05,0.0003356645;Left}}</Data>
+      <Data Name="ruleTaskNode66#TaskName"><![CDATA[No Answer]]></Data>
+      <Data Name="ruleTaskNode66#ZOrder">78</Data>
+      <Data Name="ruleTaskNode67#Rectangle">704,703.9999,110,54.92968</Data>
+      <Data Name="ruleTaskNode67#TaskAnchors">{{boundsAnchor175;0.0005585834,0.0003355044;Right};{boundsAnchor174;-8.367215E-05,0.0001251695;Bottom};{boundsAnchor176;0.001119416,0.0005017862;Right};{boundsAnchor177;-0.1669337,0.0004350582;Bottom};{boundsAnchor178;0.0001073586,0.02350145;Left}}</Data>
+      <Data Name="ruleTaskNode67#TaskName"><![CDATA[Inquiry Status]]></Data>
+      <Data Name="ruleTaskNode67#ZOrder">79</Data>
+      <Data Name="ruleTaskNode68#Rectangle">560,784,120,54.92968</Data>
+      <Data Name="ruleTaskNode68#TaskAnchors">{{boundsAnchor180;-5.953429E-05,0.0004360989;Bottom};{boundsAnchor181;-5.928414E-05,0.0002357302;Top};{boundsAnchor179;0.0008782559,0.001501292;Left};{boundsAnchor182;-7.704438E-05,0.0008791201;Top}}</Data>
+      <Data Name="ruleTaskNode68#TaskName"><![CDATA[Exists Limitation]]></Data>
+      <Data Name="ruleTaskNode68#ZOrder">81</Data>
+      <Data Name="ruleTaskNode69#Rectangle">416,784,120,54.92968</Data>
+      <Data Name="ruleTaskNode69#TaskAnchors">{{boundsAnchor185;-5.953429E-05,0.0004360989;Bottom};{boundsAnchor186;0.0008362334,0.001502477;Right};{boundsAnchor184;-7.729501E-05,0.0001242549;Bottom};{boundsAnchor187;0.0008369821,0.001501251;Right}}</Data>
+      <Data Name="ruleTaskNode69#TaskName"><![CDATA[Auto04 Prev Grade]]></Data>
+      <Data Name="ruleTaskNode69#ZOrder">83</Data>
+      <Data Name="ruleTaskNode7#Rectangle">-55,213,110,41.65234</Data>
+      <Data Name="ruleTaskNode7#TaskAnchors">{{boundsAnchor15;-6.491668E-05,0.0002337741;Top};{boundsAnchor16;-6.491668E-05,0.0004326043;Bottom}}</Data>
+      <Data Name="ruleTaskNode7#TaskName"><![CDATA[Finance Task]]></Data>
+      <Data Name="ruleTaskNode7#ZOrder">8</Data>
+      <Data Name="ruleTaskNode70#Rectangle">104,632,120,54.92968</Data>
+      <Data Name="ruleTaskNode70#TaskAnchors">{{boundsAnchor70;0.0003224357,0.0003368586;Left};{boundsAnchor71;-7.773228E-05,0.0008776247;Top};{boundsAnchor74;-7.766973E-05,0.0001242119;Bottom}}</Data>
+      <Data Name="ruleTaskNode70#TaskName"><![CDATA[Finance Volume]]></Data>
+      <Data Name="ruleTaskNode70#ZOrder">84</Data>
+      <Data Name="ruleTaskNode71#Rectangle">104,536,120,41.65234</Data>
+      <Data Name="ruleTaskNode71#TaskAnchors">{{boundsAnchor72;0.0003224357,0.0003368586;Left};{boundsAnchor73;0.0002742143,0.0003347174;Right};{boundsAnchor75;-5.966596E-05,0.000434186;Bottom}}</Data>
+      <Data Name="ruleTaskNode71#TaskName"><![CDATA[Leverage]]></Data>
+      <Data Name="ruleTaskNode71#ZOrder">86</Data>
+      <Data Name="ruleTaskNode74#Rectangle">512,-368,110,68.20702</Data>
+      <Data Name="ruleTaskNode74#TaskAnchors">{{boundsAnchor134;0.0001370034,0.02050041;Left};{boundsAnchor189;4.768372E-07,0.00144938;Bottom}}</Data>
+      <Data Name="ruleTaskNode74#TaskName"><![CDATA[Rating-Auto4SupersedesAll Task]]></Data>
+      <Data Name="ruleTaskNode74#ZOrder">88</Data>
+      <Data Name="ruleTaskNode75#Rectangle">528,-264,110,54.92968</Data>
+      <Data Name="ruleTaskNode75#TaskAnchors">{{boundsAnchor191;-8.315926E-05,0.0008781249;Top};{boundsAnchor192;0.0001078268,0.001500383;Left}}</Data>
+      <Data Name="ruleTaskNode75#TaskName"><![CDATA[Rating-MD Task]]></Data>
+      <Data Name="ruleTaskNode75#ZOrder">90</Data>
+      <Data Name="ruleTaskNode76#Rectangle">-80,-480,150,41.65234</Data>
+      <Data Name="ruleTaskNode76#TaskAnchors">{{boundsAnchor194;-4.779612E-05,0.0004345496;Bottom};{boundsAnchor195;-4.779562E-05,0.0002365758;Top};{boundsAnchor198;-4.779665E-05,0.0004340023;Bottom};{boundsAnchor199;0.0004115858,0.0003354607;Right}}</Data>
+      <Data Name="ruleTaskNode76#TaskName"><![CDATA[Status Score Task]]></Data>
+      <Data Name="ruleTaskNode76#ZOrder">92</Data>
+      <Data Name="ruleTaskNode78#Rectangle">264,712,110,54.92968</Data>
+      <Data Name="ruleTaskNode78#TaskAnchors">{{boundsAnchor44;-8.419313E-05,0.0008765976;Top};{boundsAnchor45;0.0007419331,-0.1164993;Right};{boundsAnchor46;0.0005592004,0.0003368516;Right};{boundsAnchor47;-0.1669337,0.0004350582;Bottom}}</Data>
+      <Data Name="ruleTaskNode78#TaskName"><![CDATA[NQ-NA to MD Task]]></Data>
+      <Data Name="ruleTaskNode78#ZOrder">94</Data>
+      <Data Name="ruleTaskNode8#Rectangle">-56,272,110,54.92968</Data>
+      <Data Name="ruleTaskNode8#TaskAnchors">{{boundsAnchor17;-8.476962E-05,0.0008780501;Top};{boundsAnchor18;-8.476961E-05,0.0001236766;Bottom}}</Data>
+      <Data Name="ruleTaskNode8#TaskName"><![CDATA[PurchaseBehavior Task]]></Data>
+      <Data Name="ruleTaskNode8#ZOrder">9</Data>
+      <Data Name="ruleTaskNode80#Rectangle">128,1240,120,41.65234</Data>
+      <Data Name="ruleTaskNode80#TaskAnchors">{{boundsAnchor49;-9.592195E-05,0.001552446;Top};{boundsAnchor50;0.0002740478,0.0003316714;Right};{boundsAnchor51;0.000322453,0.0003337918;Left}}</Data>
+      <Data Name="ruleTaskNode80#TaskName"><![CDATA[NBto4Task]]></Data>
+      <Data Name="ruleTaskNode80#ZOrder">96</Data>
+      <Data Name="ruleTaskNode81#Rectangle">296,1240,120,68.20703</Data>
+      <Data Name="ruleTaskNode81#TaskAnchors">{{boundsAnchor52;0.0007024794,-0.1894996;Left};{boundsAnchor53;0.000259178,0.0005022591;Right};{boundsAnchor54;0.0002588065,0.02050004;Right};{boundsAnchor201;-9.605532E-05,0.001551622;Top}}</Data>
+      <Data Name="ruleTaskNode81#TaskName"><![CDATA[Special FinalGrade To PointsTask]]></Data>
+      <Data Name="ruleTaskNode81#ZOrder">98</Data>
+      <Data Name="ruleTaskNode82#Rectangle">336,1032,120,54.92968</Data>
+      <Data Name="ruleTaskNode82#TaskAnchors">{{boundsAnchor35;-0.1664056,0.000880821;Top};{boundsAnchor36;-7.75989E-05,0.0008805346;Top};{boundsAnchor55;0.1662503,0.0008805794;Top};{boundsAnchor57;0.1662503,0.0008801912;Top}}</Data>
+      <Data Name="ruleTaskNode82#TaskName"><![CDATA[Copy of Max Grade]]></Data>
+      <Data Name="ruleTaskNode82#ZOrder">99</Data>
+      <Data Name="ruleTaskNode83#Rectangle">136,1344,120,54.92968</Data>
+      <Data Name="ruleTaskNode83#TaskAnchors">{{boundsAnchor58;-0.1664053,0.000879975;Top};{boundsAnchor59;-7.779848E-05,0.0001250189;Bottom};{boundsAnchor60;0.0008361361,0.00150369;Right};{boundsAnchor61;0.000877109,0.001503392;Left};{boundsAnchor155;0.0008363164,0.001501252;Right}}</Data>
+      <Data Name="ruleTaskNode83#TaskName"><![CDATA[FinanceVol Task]]></Data>
+      <Data Name="ruleTaskNode83#ZOrder">101</Data>
+      <Data Name="ruleTaskNode84#Rectangle">136,1440,120,68.20703</Data>
+      <Data Name="ruleTaskNode84#TaskAnchors">{{boundsAnchor64;-9.602086E-05,0.001552177;Top};{boundsAnchor77;0.0002588095,0.0005007022;Right};{boundsAnchor78;0.0008360877,0.00150369;Right};{boundsAnchor79;0.000877109,0.001503392;Left}}</Data>
+      <Data Name="ruleTaskNode84#TaskName"><![CDATA[Copy of FinanceVol Task]]></Data>
+      <Data Name="ruleTaskNode84#ZOrder">103</Data>
+      <Data Name="ruleTaskNode85#Rectangle">472,1248,112,54.92968</Data>
+      <Data Name="ruleTaskNode85#TaskAnchors">{{boundsAnchor80;0.0008950185,-0.0004938507;Right};{boundsAnchor104;-8.301254E-05,0.0001267579;Bottom};{boundsAnchor153;0.0008365923,0.001508664;Right};{boundsAnchor154;0.0009387904,-0.0004968479;Left};{boundsAnchor157;-0.1664047,0.0008769803;Top};{boundsAnchor158;0.0008956597,0.001501252;Right}}</Data>
+      <Data Name="ruleTaskNode85#TaskName"><![CDATA[Nullable Grade Task]]></Data>
+      <Data Name="ruleTaskNode85#ZOrder">105</Data>
+      <Data Name="ruleTaskNode86#Rectangle">472,1344,112,54.92968</Data>
+      <Data Name="ruleTaskNode86#TaskAnchors">{{boundsAnchor160;-8.24536E-05,0.0001257182;Bottom};{boundsAnchor161;-7.635941E-05,0.0001288956;Bottom};{boundsAnchor162;0.166917,0.0008790382;Top};{boundsAnchor163;-0.1670829,0.0008790104;Top};{boundsAnchor164;-0.1664047,0.0008769803;Top};{boundsAnchor165;0.0008956597,0.001501252;Right}}</Data>
+      <Data Name="ruleTaskNode86#TaskName"><![CDATA[MaxGradeTask]]></Data>
+      <Data Name="ruleTaskNode86#ZOrder">107</Data>
+      <Data Name="ruleTaskNode87#Rectangle">296,1504,120,81.48437</Data>
+      <Data Name="ruleTaskNode87#TaskAnchors">{{boundsAnchor111;-0.1672818,0.001552446;Top};{boundsAnchor112;0.16709,0.001550961;Top};{boundsAnchor166;0.0002121221,0.0005029038;Left};{boundsAnchor168;-0.0001138155,0.000694412;Bottom}}</Data>
+      <Data Name="ruleTaskNode87#TaskName"><![CDATA[Copy of Copy of UpdateEntitiesTask]]></Data>
+      <Data Name="ruleTaskNode87#ZOrder">109</Data>
+      <Data Name="ruleTaskNode88#Rectangle">128,-480,150,54.92968</Data>
+      <Data Name="ruleTaskNode88#TaskAnchors">{{boundsAnchor197;0.0004540875,-0.1164992;Left};{boundsAnchor196;0.0004541884,-0.1164991;Left};{boundsAnchor200;-6.244057E-05,0.0008780496;Top}}</Data>
+      <Data Name="ruleTaskNode88#TaskName"><![CDATA[CompanyMainStatus Task]]></Data>
+      <Data Name="ruleTaskNode88#ZOrder">112</Data>
+      <Data Name="ruleTaskNode89#Rectangle">704,1496,120,54.92968</Data>
+      <Data Name="ruleTaskNode89#TaskAnchors">{{boundsAnchor141;-0.1664047,0.0008799884;Top};{boundsAnchor146;0.166251,0.000880571;Top};{boundsAnchor147;-0.1664053,0.0001288538;Bottom}}</Data>
+      <Data Name="ruleTaskNode89#TaskName"><![CDATA[ShlaveyHafsakatPeilut Task]]></Data>
+      <Data Name="ruleTaskNode89#ZOrder">113</Data>
+      <Data Name="ruleTaskNode9#Rectangle">-56,359.9992,110,54.92968</Data>
+      <Data Name="ruleTaskNode9#TaskAnchors">{{boundsAnchor19;-8.476961E-05,0.0008775147;Top};{boundsAnchor20;0.0001072255,0.001501251;Left};{boundsAnchor96;0.0001072202,0.001501251;Left};{boundsAnchor98;0.0007411125,0.00150018;Right}}</Data>
+      <Data Name="ruleTaskNode9#TaskName"><![CDATA[Seniority Task]]></Data>
+      <Data Name="ruleTaskNode9#ZOrder">10</Data>
+      <Data Name="ruleTaskNode91#Rectangle">800,1288,110,108.039</Data>
+      <Data Name="ruleTaskNode91#TaskAnchors">{{boundsAnchor41;-0.0001637232,0.001745731;Top};{boundsAnchor203;0.1670541,0.0009253263;Bottom};{boundsAnchor208;-0.1673801,0.0009252242;Bottom}}</Data>
+      <Data Name="ruleTaskNode91#TaskName"><![CDATA[ SpecialConditions Task Retrn Checks without refernce]]></Data>
+      <Data Name="ruleTaskNode91#ZOrder">115</Data>
+      <Data Name="startTaskNode1#Rectangle">-24,-552,32,32</Data>
+      <Data Name="startTaskNode1#TaskAnchors">{{boundsAnchor1;-0.000164585,0.0005924926;Bottom}}</Data>
+      <Data Name="startTaskNode1#ZOrder">0</Data>
+      <Data Name="stopTaskNode1#Rectangle">112,1616,32,32</Data>
+      <Data Name="stopTaskNode1#TaskAnchors">{{boundsAnchor2;0,0;Left};{boundsAnchor65;0,0;Top};{boundsAnchor62;0,0;Top};{boundsAnchor167;0,0;Top}}</Data>
+      <Data Name="stopTaskNode1#ZOrder">1</Data>
+      <Data Name="transition1#EndAnchorName"><![CDATA[boundsAnchor200]]></Data>
+      <Data Name="transition1#LinkPoints">{-8.00003,-518.9769;-8.000031,-499.9885;203,-499.9885;203,-480.943}</Data>
+      <Data Name="transition1#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition1#StartAnchorName"><![CDATA[boundsAnchor1]]></Data>
+      <Data Name="transition1#ZOrder">12</Data>
+      <Data Name="transition11#EndAnchorName"><![CDATA[boundsAnchor24]]></Data>
+      <Data Name="transition11#LinkPoints">{-4.000003,591.943;-4.000004,595.5;-3.814697E-06,595.5;-3.37942E-06,612.0571}</Data>
+      <Data Name="transition11#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition11#StartAnchorName"><![CDATA[boundsAnchor68]]></Data>
+      <Data Name="transition11#ZOrder">21</Data>
+      <Data Name="transition13#EndAnchorName"><![CDATA[boundsAnchor27]]></Data>
+      <Data Name="transition13#LinkPoints">{-3.37942E-06,668.943;-3.37942E-06,700.0571}</Data>
+      <Data Name="transition13#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition13#StartAnchorName"><![CDATA[boundsAnchor26]]></Data>
+      <Data Name="transition13#ZOrder">23</Data>
+      <Data Name="transition14#EndAnchorName"><![CDATA[boundsAnchor129]]></Data>
+      <Data Name="transition14#LinkPoints">{56.08794,732.889;79.56462,732.889;79.56462,732.848;103.0413,732.848}</Data>
+      <Data Name="transition14#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition14#StartAnchorName"><![CDATA[boundsAnchor28]]></Data>
+      <Data Name="transition14#ZOrder">25</Data>
+      <Data Name="transition17#EndAnchorName"><![CDATA[boundsAnchor114]]></Data>
+      <Data Name="transition17#LinkPoints">{175,863.0571;175,847.5;17.69598,847.5;17.69598,839.9429}</Data>
+      <Data Name="transition17#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition17#StartAnchorName"><![CDATA[boundsAnchor25]]></Data>
+      <Data Name="transition17#ZOrder">27</Data>
+      <Data Name="transition19#EndAnchorName"><![CDATA[boundsAnchor107]]></Data>
+      <Data Name="transition19#LinkPoints">{-64.87587,1219.557;-4,1219.557;-4,1314.143;-64.9087,1314.143}</Data>
+      <Data Name="transition19#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition19#StartAnchorName"><![CDATA[boundsAnchor103]]></Data>
+      <Data Name="transition19#ZOrder">28</Data>
+      <Data Name="transition2#EndAnchorName"><![CDATA[boundsAnchor5]]></Data>
+      <Data Name="transition2#LinkPoints">{-3.278097E-06,-205.6902;-3.278097E-06,-187.8828}</Data>
+      <Data Name="transition2#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition2#StartAnchorName"><![CDATA[boundsAnchor4]]></Data>
+      <Data Name="transition2#ZOrder">13</Data>
+      <Data Name="transition20#EndAnchorName"><![CDATA[boundsAnchor37]]></Data>
+      <Data Name="transition20#LinkPoints">{-9.000004,943.943;-9.000004,983.0571}</Data>
+      <Data Name="transition20#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition20#StartAnchorName"><![CDATA[boundsAnchor34]]></Data>
+      <Data Name="transition20#ZOrder">29</Data>
+      <Data Name="transition21#EndAnchorName"><![CDATA[boundsAnchor115]]></Data>
+      <Data Name="transition21#LinkPoints">{47.06794,-371.1522;71,-371.1522;71,-324.443;95.05001,-324.443}</Data>
+      <Data Name="transition21#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition21#StartAnchorName"><![CDATA[boundsAnchor76]]></Data>
+      <Data Name="transition21#ZOrder">32</Data>
+      <Data Name="transition3#EndAnchorName"><![CDATA[boundsAnchor7]]></Data>
+      <Data Name="transition3#LinkPoints">{-3.278097E-06,-117.6901;-3.278097E-06,-107.943}</Data>
+      <Data Name="transition3#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition3#StartAnchorName"><![CDATA[boundsAnchor6]]></Data>
+      <Data Name="transition3#ZOrder">14</Data>
+      <Data Name="transition35#EndAnchorName"><![CDATA[boundsAnchor67]]></Data>
+      <Data Name="transition35#LinkPoints">{71.026,475.557;64,475.557;64,563.557;57.10393,563.557}</Data>
+      <Data Name="transition35#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition35#StartAnchorName"><![CDATA[boundsAnchor66]]></Data>
+      <Data Name="transition35#ZOrder">33</Data>
+      <Data Name="transition36#EndAnchorName"><![CDATA[boundsAnchor151]]></Data>
+      <Data Name="transition36#LinkPoints">{679.055,648.7917;667.1091,648.7917;667.1091,648.6916;655.1633,648.6916}</Data>
+      <Data Name="transition36#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition36#StartAnchorName"><![CDATA[boundsAnchor29]]></Data>
+      <Data Name="transition36#ZOrder">36</Data>
+      <Data Name="transition4#EndAnchorName"><![CDATA[boundsAnchor9]]></Data>
+      <Data Name="transition4#LinkPoints">{-3.37977E-06,-51.057;-3.37977E-06,-35.943}</Data>
+      <Data Name="transition4#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition4#StartAnchorName"><![CDATA[boundsAnchor8]]></Data>
+      <Data Name="transition4#ZOrder">15</Data>
+      <Data Name="transition41#EndAnchorName"><![CDATA[boundsAnchor56]]></Data>
+      <Data Name="transition41#LinkPoints">{255.0147,891.5498;243.0513,891.5498;243.0513,891.557;231.088,891.557}</Data>
+      <Data Name="transition41#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition41#StartAnchorName"><![CDATA[boundsAnchor82]]></Data>
+      <Data Name="transition41#ZOrder">38</Data>
+      <Data Name="transition42#EndAnchorName"><![CDATA[boundsAnchor44]]></Data>
+      <Data Name="transition42#LinkPoints">{327,690.5417;327,697.9166;319,697.9166;319,711.057}</Data>
+      <Data Name="transition42#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition42#StartAnchorName"><![CDATA[boundsAnchor86]]></Data>
+      <Data Name="transition42#ZOrder">43</Data>
+      <Data Name="transition43#EndAnchorName"><![CDATA[boundsAnchor85]]></Data>
+      <Data Name="transition43#LinkPoints">{407.055,648.7917;383.112,648.7917}</Data>
+      <Data Name="transition43#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition43#StartAnchorName"><![CDATA[boundsAnchor88]]></Data>
+      <Data Name="transition43#ZOrder">44</Data>
+      <Data Name="transition44#EndAnchorName"><![CDATA[boundsAnchor152]]></Data>
+      <Data Name="transition44#LinkPoints">{543.224,648.6916;531.168,648.6916;531.168,648.7917;519.112,648.7917}</Data>
+      <Data Name="transition44#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition44#StartAnchorName"><![CDATA[boundsAnchor90]]></Data>
+      <Data Name="transition44#ZOrder">45</Data>
+      <Data Name="transition46#EndAnchorName"><![CDATA[boundsAnchor99]]></Data>
+      <Data Name="transition46#LinkPoints">{143,407.943;143,431.5;127,431.5;127,447.057}</Data>
+      <Data Name="transition46#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition46#StartAnchorName"><![CDATA[boundsAnchor106]]></Data>
+      <Data Name="transition46#ZOrder">46</Data>
+      <Data Name="transition49#EndAnchorName"><![CDATA[boundsAnchor100]]></Data>
+      <Data Name="transition49#LinkPoints">{55.08797,387.557;71,387.557;71,379.557;87.02601,379.557}</Data>
+      <Data Name="transition49#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition49#StartAnchorName"><![CDATA[boundsAnchor98]]></Data>
+      <Data Name="transition49#ZOrder">49</Data>
+      <Data Name="transition5#EndAnchorName"><![CDATA[boundsAnchor11]]></Data>
+      <Data Name="transition5#LinkPoints">{-3.37977E-06,20.943;-3.37977E-06,36.11723}</Data>
+      <Data Name="transition5#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition5#StartAnchorName"><![CDATA[boundsAnchor10]]></Data>
+      <Data Name="transition5#ZOrder">16</Data>
+      <Data Name="transition50#EndAnchorName"><![CDATA[boundsAnchor51]]></Data>
+      <Data Name="transition50#LinkPoints">{57.04937,1314.143;92,1314.143;92,1260.848;127.0414,1260.848}</Data>
+      <Data Name="transition50#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition50#StartAnchorName"><![CDATA[boundsAnchor108]]></Data>
+      <Data Name="transition50#ZOrder">52</Data>
+      <Data Name="transition51#EndAnchorName"><![CDATA[boundsAnchor155]]></Data>
+      <Data Name="transition51#LinkPoints">{295.124,1371.557;257.104,1371.557}</Data>
+      <Data Name="transition51#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition51#StartAnchorName"><![CDATA[boundsAnchor110]]></Data>
+      <Data Name="transition51#ZOrder">53</Data>
+      <Data Name="transition53#EndAnchorName"><![CDATA[boundsAnchor33]]></Data>
+      <Data Name="transition53#LinkPoints">{-19.69598,839.9429;-19.69598,847.5;-9.000004,847.5;-9.000004,887.0571}</Data>
+      <Data Name="transition53#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition53#StartAnchorName"><![CDATA[boundsAnchor113]]></Data>
+      <Data Name="transition53#ZOrder">54</Data>
+      <Data Name="transition54#EndAnchorName"><![CDATA[boundsAnchor128]]></Data>
+      <Data Name="transition54#LinkPoints">{249.064,-324.443;288,-324.443;288,-332.443;327.026,-332.443}</Data>
+      <Data Name="transition54#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition54#StartAnchorName"><![CDATA[boundsAnchor116]]></Data>
+      <Data Name="transition54#ZOrder">57</Data>
+      <Data Name="transition56#EndAnchorName"><![CDATA[boundsAnchor126]]></Data>
+      <Data Name="transition56#LinkPoints">{303.0259,-244.443;259.076,-244.443;259.076,-244.4501;215.126,-244.4501}</Data>
+      <Data Name="transition56#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition56#StartAnchorName"><![CDATA[boundsAnchor120]]></Data>
+      <Data Name="transition56#ZOrder">59</Data>
+      <Data Name="transition58#EndAnchorName"><![CDATA[boundsAnchor134]]></Data>
+      <Data Name="transition58#LinkPoints">{439.088,-332.443;475.0513,-332.443;475.0513,-332.4502;511.0146,-332.4502}</Data>
+      <Data Name="transition58#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition58#StartAnchorName"><![CDATA[boundsAnchor125]]></Data>
+      <Data Name="transition58#ZOrder">62</Data>
+      <Data Name="transition59#EndAnchorName"><![CDATA[boundsAnchor121]]></Data>
+      <Data Name="transition59#LinkPoints">{103.0146,-245.8568;79.5,-245.8568;79.5,-240.8568;56.12599,-240.8568}</Data>
+      <Data Name="transition59#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition59#StartAnchorName"><![CDATA[boundsAnchor127]]></Data>
+      <Data Name="transition59#ZOrder">64</Data>
+      <Data Name="transition6#EndAnchorName"><![CDATA[boundsAnchor13]]></Data>
+      <Data Name="transition6#LinkPoints">{-3.278097E-06,106.3099;-3.278097E-06,124.057}</Data>
+      <Data Name="transition6#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition6#StartAnchorName"><![CDATA[boundsAnchor12]]></Data>
+      <Data Name="transition6#ZOrder">17</Data>
+      <Data Name="transition60#EndAnchorName"><![CDATA[boundsAnchor74]]></Data>
+      <Data Name="transition60#LinkPoints">{164,711.0146;164,687.943}</Data>
+      <Data Name="transition60#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition60#StartAnchorName"><![CDATA[boundsAnchor130]]></Data>
+      <Data Name="transition60#ZOrder">66</Data>
+      <Data Name="transition61#EndAnchorName"><![CDATA[boundsAnchor57]]></Data>
+      <Data Name="transition61#LinkPoints">{476,914.6813;476,963.5;416.292,963.5;416.292,1031.057}</Data>
+      <Data Name="transition61#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition61#StartAnchorName"><![CDATA[boundsAnchor136]]></Data>
+      <Data Name="transition61#ZOrder">67</Data>
+      <Data Name="transition62#EndAnchorName"><![CDATA[boundsAnchor144]]></Data>
+      <Data Name="transition62#LinkPoints">{383.1633,527.3359;407.224,527.3359}</Data>
+      <Data Name="transition62#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition62#StartAnchorName"><![CDATA[boundsAnchor137]]></Data>
+      <Data Name="transition62#ZOrder">69</Data>
+      <Data Name="transition63#EndAnchorName"><![CDATA[boundsAnchor149]]></Data>
+      <Data Name="transition63#LinkPoints">{519.1633,527.3359;599,527.3359;599,519.3359;679.224,519.3359}</Data>
+      <Data Name="transition63#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition63#StartAnchorName"><![CDATA[boundsAnchor142]]></Data>
+      <Data Name="transition63#ZOrder">71</Data>
+      <Data Name="transition65#EndAnchorName"><![CDATA[boundsAnchor95]]></Data>
+      <Data Name="transition65#LinkPoints">{735,567.9462;735,607.0417}</Data>
+      <Data Name="transition65#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition65#StartAnchorName"><![CDATA[boundsAnchor148]]></Data>
+      <Data Name="transition65#ZOrder">73</Data>
+      <Data Name="transition67#EndAnchorName"><![CDATA[boundsAnchor173]]></Data>
+      <Data Name="transition67#LinkPoints">{511.0681,732.848;543.0193,732.848}</Data>
+      <Data Name="transition67#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition67#StartAnchorName"><![CDATA[boundsAnchor122]]></Data>
+      <Data Name="transition67#ZOrder">75</Data>
+      <Data Name="transition68#EndAnchorName"><![CDATA[boundsAnchor182]]></Data>
+      <Data Name="transition68#LinkPoints">{759,759.943;759,775.5;620,775.5;620,783.0571}</Data>
+      <Data Name="transition68#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition68#StartAnchorName"><![CDATA[boundsAnchor174]]></Data>
+      <Data Name="transition68#ZOrder">76</Data>
+      <Data Name="transition69#EndAnchorName"><![CDATA[boundsAnchor178]]></Data>
+      <Data Name="transition69#LinkPoints">{655.0681,732.848;679.047,732.848;679.047,732.811;703.026,732.811}</Data>
+      <Data Name="transition69#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition69#StartAnchorName"><![CDATA[boundsAnchor169]]></Data>
+      <Data Name="transition69#ZOrder">77</Data>
+      <Data Name="transition7#EndAnchorName"><![CDATA[boundsAnchor15]]></Data>
+      <Data Name="transition7#LinkPoints">{-3.379653E-06,180.943;-3.379653E-06,212.0146}</Data>
+      <Data Name="transition7#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition7#StartAnchorName"><![CDATA[boundsAnchor14]]></Data>
+      <Data Name="transition7#ZOrder">18</Data>
+      <Data Name="transition71#EndAnchorName"><![CDATA[boundsAnchor186]]></Data>
+      <Data Name="transition71#LinkPoints">{559.124,811.557;537.104,811.557}</Data>
+      <Data Name="transition71#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition71#StartAnchorName"><![CDATA[boundsAnchor179]]></Data>
+      <Data Name="transition71#ZOrder">80</Data>
+      <Data Name="transition72#EndAnchorName"><![CDATA[boundsAnchor133]]></Data>
+      <Data Name="transition72#LinkPoints">{476,839.943;476,871.0146}</Data>
+      <Data Name="transition72#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition72#StartAnchorName"><![CDATA[boundsAnchor184]]></Data>
+      <Data Name="transition72#ZOrder">82</Data>
+      <Data Name="transition73#EndAnchorName"><![CDATA[boundsAnchor75]]></Data>
+      <Data Name="transition73#LinkPoints">{164,631.057;164,578.6812}</Data>
+      <Data Name="transition73#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition73#StartAnchorName"><![CDATA[boundsAnchor71]]></Data>
+      <Data Name="transition73#ZOrder">85</Data>
+      <Data Name="transition74#EndAnchorName"><![CDATA[boundsAnchor138]]></Data>
+      <Data Name="transition74#LinkPoints">{225.0459,556.8479;248,556.8479;248,527.3359;271.224,527.3359}</Data>
+      <Data Name="transition74#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition74#StartAnchorName"><![CDATA[boundsAnchor73]]></Data>
+      <Data Name="transition74#ZOrder">87</Data>
+      <Data Name="transition77#EndAnchorName"><![CDATA[boundsAnchor191]]></Data>
+      <Data Name="transition77#LinkPoints">{567,-298.6902;567,-288.5;583,-288.5;583,-264.943}</Data>
+      <Data Name="transition77#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition77#StartAnchorName"><![CDATA[boundsAnchor189]]></Data>
+      <Data Name="transition77#ZOrder">89</Data>
+      <Data Name="transition78#EndAnchorName"><![CDATA[boundsAnchor193]]></Data>
+      <Data Name="transition78#LinkPoints">{527.0259,-236.443;471,-236.443;471,-244.443;415.088,-244.443}</Data>
+      <Data Name="transition78#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition78#StartAnchorName"><![CDATA[boundsAnchor192]]></Data>
+      <Data Name="transition78#ZOrder">91</Data>
+      <Data Name="transition79#EndAnchorName"><![CDATA[boundsAnchor199]]></Data>
+      <Data Name="transition79#LinkPoints">{127.076,-459.169;99.07162,-459.169;99.07162,-459.1521;71.06725,-459.1521}</Data>
+      <Data Name="transition79#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition79#StartAnchorName"><![CDATA[boundsAnchor197]]></Data>
+      <Data Name="transition79#ZOrder">93</Data>
+      <Data Name="transition8#EndAnchorName"><![CDATA[boundsAnchor17]]></Data>
+      <Data Name="transition8#LinkPoints">{-3.481167E-06,255.6812;-3.814697E-06,263.3333;-1.000004,263.3333;-1.000003,271.057}</Data>
+      <Data Name="transition8#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition8#StartAnchorName"><![CDATA[boundsAnchor16]]></Data>
+      <Data Name="transition8#ZOrder">19</Data>
+      <Data Name="transition81#EndAnchorName"><![CDATA[boundsAnchor48]]></Data>
+      <Data Name="transition81#LinkPoints">{375.088,732.831;387.0536,732.831;387.0536,732.848;399.0193,732.848}</Data>
+      <Data Name="transition81#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition81#StartAnchorName"><![CDATA[boundsAnchor45]]></Data>
+      <Data Name="transition81#ZOrder">95</Data>
+      <Data Name="transition82#EndAnchorName"><![CDATA[boundsAnchor52]]></Data>
+      <Data Name="transition82#LinkPoints">{249.0459,1260.848;272.0686,1260.848;272.0686,1260.78;295.0913,1260.78}</Data>
+      <Data Name="transition82#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition82#StartAnchorName"><![CDATA[boundsAnchor50]]></Data>
+      <Data Name="transition82#ZOrder">97</Data>
+      <Data Name="transition84#EndAnchorName"><![CDATA[boundsAnchor84]]></Data>
+      <Data Name="transition84#LinkPoints">{375.708,1031.057;375.708,963.5;311,963.5;311,925.3098}</Data>
+      <Data Name="transition84#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition84#StartAnchorName"><![CDATA[boundsAnchor35]]></Data>
+      <Data Name="transition84#ZOrder">100</Data>
+      <Data Name="transition85#EndAnchorName"><![CDATA[boundsAnchor64]]></Data>
+      <Data Name="transition85#LinkPoints">{196,1399.943;196,1439.117}</Data>
+      <Data Name="transition85#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition85#StartAnchorName"><![CDATA[boundsAnchor59]]></Data>
+      <Data Name="transition85#ZOrder">102</Data>
+      <Data Name="transition86#EndAnchorName"><![CDATA[boundsAnchor166]]></Data>
+      <Data Name="transition86#LinkPoints">{257.0494,1474.143;276,1474.143;276,1544.792;295.045,1544.792}</Data>
+      <Data Name="transition86#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition86#StartAnchorName"><![CDATA[boundsAnchor77]]></Data>
+      <Data Name="transition86#ZOrder">104</Data>
+      <Data Name="transition87#EndAnchorName"><![CDATA[boundsAnchor154]]></Data>
+      <Data Name="transition87#LinkPoints">{417.0494,1275.55;444.0817,1275.55;444.0817,1275.443;471.114,1275.443}</Data>
+      <Data Name="transition87#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition87#StartAnchorName"><![CDATA[boundsAnchor54]]></Data>
+      <Data Name="transition87#ZOrder">106</Data>
+      <Data Name="transition88#EndAnchorName"><![CDATA[boundsAnchor163]]></Data>
+      <Data Name="transition88#LinkPoints">{528,1303.943;528,1370.083;508.962,1370.083;508.962,1343.057}</Data>
+      <Data Name="transition88#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition88#StartAnchorName"><![CDATA[boundsAnchor104]]></Data>
+      <Data Name="transition88#ZOrder">108</Data>
+      <Data Name="transition89#EndAnchorName"><![CDATA[boundsAnchor167]]></Data>
+      <Data Name="transition89#LinkPoints">{356,1586.542;356,1601.25;128,1601.25;128,1616}</Data>
+      <Data Name="transition89#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition89#StartAnchorName"><![CDATA[boundsAnchor168]]></Data>
+      <Data Name="transition89#ZOrder">110</Data>
+      <Data Name="transition9#EndAnchorName"><![CDATA[boundsAnchor19]]></Data>
+      <Data Name="transition9#LinkPoints">{-1.000003,327.943;-1.000003,359.057}</Data>
+      <Data Name="transition9#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition9#StartAnchorName"><![CDATA[boundsAnchor18]]></Data>
+      <Data Name="transition9#ZOrder">20</Data>
+      <Data Name="transition90#EndAnchorName"><![CDATA[boundsAnchor31]]></Data>
+      <Data Name="transition90#LinkPoints">{-5.000007,-437.3188;-5.000008,-408.5;-9.000004,-408.5;-9.000004,-392.9855}</Data>
+      <Data Name="transition90#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition90#StartAnchorName"><![CDATA[boundsAnchor198]]></Data>
+      <Data Name="transition90#ZOrder">111</Data>
+      <Data Name="transition91#EndAnchorName"><![CDATA[boundsAnchor159]]></Data>
+      <Data Name="transition91#LinkPoints">{743.708,1495.057;743.708,1419.5;356,1419.5;356,1399.943}</Data>
+      <Data Name="transition91#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition91#StartAnchorName"><![CDATA[boundsAnchor141]]></Data>
+      <Data Name="transition91#ZOrder">114</Data>
+      <Data Name="transition93#EndAnchorName"><![CDATA[boundsAnchor207]]></Data>
+      <Data Name="transition93#LinkPoints">{-9.000004,1039.943;-9.000004,1139.5;-4.000004,1139.5;-4.000003,1191.057}</Data>
+      <Data Name="transition93#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition93#StartAnchorName"><![CDATA[boundsAnchor38]]></Data>
+      <Data Name="transition93#ZOrder">116</Data>
+      <Data Name="transition94#EndAnchorName"><![CDATA[boundsAnchor208]]></Data>
+      <Data Name="transition94#LinkPoints">{547.038,1343.057;547.038,1370.083;836.2717,1370.083;836.2717,1397.148}</Data>
+      <Data Name="transition94#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition94#StartAnchorName"><![CDATA[boundsAnchor162]]></Data>
+      <Data Name="transition94#ZOrder">117</Data>
+      <Data Name="transition95#EndAnchorName"><![CDATA[boundsAnchor146]]></Data>
+      <Data Name="transition95#LinkPoints">{873.7283,1397.148;873.7283,1419.5;784.292,1419.5;784.292,1495.057}</Data>
+      <Data Name="transition95#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition95#StartAnchorName"><![CDATA[boundsAnchor203]]></Data>
+      <Data Name="transition95#ZOrder">118</Data>
+    </ResourceSet>
+  </Resources>
+</Ruleflow>

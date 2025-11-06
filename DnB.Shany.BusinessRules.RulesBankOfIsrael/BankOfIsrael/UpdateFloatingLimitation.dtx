@@ -1,0 +1,376 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.RulesBankOfIsrael.BankOfIsrael</brprop:Package>
+    <brprop:LastModificationAuthor>adiy</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2011-05-29T11:55:32.6071941Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2010-01-10T09:53:16.8614411Z</brprop:CreationDate>
+    <brprop:Author>adiy</brprop:Author>
+    <brprop:Name>UpdateFloatingLimitation</brprop:Name>
+    <brprop:Uuid>4fae972c-5acf-4c79-8127-e1dfc046ea73</brprop:Uuid>
+  </Properties>
+  <Body>
+    <Properties>
+      <Property Name="Check.Gap">false</Property>
+      <Property Name="Check.Overlap">false</Property>
+    </Properties>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the before of the bank account limitation history before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the bank account limitation history before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the account limitation end date of the before of the bank account limitation history before after entity pair is not null and the account limitation end date of the before of the bank account limitation history before after entity pair is before Today  is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C9">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the account limitation end date of the after of the bank account limitation history before after entity pair is not null and the account limitation end date of the after of the bank account limitation history before after entity pair is before Today  is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A6">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the status of the after of the bank account limitation history before after entity pair to the PickList Key for entityType "BankAccountLimitationHistory" and field "Status" when the Value of the field is <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the limitation status of the bank account of the after of the bank account limitation history before after entity pair to  the PickList Key for entityType "BankAccount" and field "LimitationStatus" when the Value of the field is <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A3">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the account limitation end date of the bank account of the after of the bank account limitation history before after entity pair to  <a date>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A7">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the account limitation start date of the bank account of the after of the bank account limitation history before after entity pair to  <a date>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A8">
+          <ExpressionDefinition>
+            <Text><![CDATA[set Teststr to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C2">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C1">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C9">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A6">
+                          <Expression>
+                            <Param><![CDATA["תום הגבלה"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA["הוגבל בעבר"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A3">
+                          <Expression>
+                            <Param><![CDATA[the account limitation end date of the after of the bank account limitation history before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A7">
+                          <Expression>
+                            <Param><![CDATA[the account limitation start date of the after of the bank account limitation history before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A8">
+                          <Expression>
+                            <Param><![CDATA["21"]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A6">
+                          <Expression>
+                            <Param><![CDATA["חידוש הגבלה"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA["מוגבל"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A3">
+                          <Expression>
+                            <Param><![CDATA[the account limitation end date of the after of the bank account limitation history before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A7">
+                          <Expression>
+                            <Param><![CDATA[the account limitation start date of the after of the bank account limitation history before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A8">
+                          <Expression>
+                            <Param><![CDATA["22"]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                  </Partition>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C9">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A6">
+                          <Expression>
+                            <Param><![CDATA["הארכה/קיצור הגבלה חדשה"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA["מוגבל"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A3">
+                          <Expression>
+                            <Param><![CDATA[the account limitation end date of the after of the bank account limitation history before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A7">
+                          <Expression>
+                            <Param><![CDATA[the account limitation start date of the after of the bank account limitation history before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A8">
+                          <Expression>
+                            <Param><![CDATA["23"]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A6">
+                          <Expression>
+                            <Param><![CDATA["תום הגבלה"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA["הוגבל בעבר"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A3">
+                          <Expression>
+                            <Param><![CDATA[the account limitation end date of the after of the bank account limitation history before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A7">
+                          <Expression>
+                            <Param><![CDATA[the account limitation start date of the after of the bank account limitation history before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A8">
+                          <Expression>
+                            <Param><![CDATA["24"]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[false]]></Param>
+          </Expression>
+          <Partition DefId="C1">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C9">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A6">
+                          <Expression>
+                            <Param><![CDATA["הארכה/קיצור הגבלה חדשה"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA["מוגבל"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A3">
+                          <Expression>
+                            <Param><![CDATA[the account limitation end date of the after of the bank account limitation history before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A7">
+                          <Expression>
+                            <Param><![CDATA[the account limitation start date of the after of the bank account limitation history before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A8">
+                          <Expression>
+                            <Param><![CDATA["25"]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A6">
+                          <Expression>
+                            <Param><![CDATA["תום הגבלה"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA["הוגבל בעבר"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A3">
+                          <Expression>
+                            <Param><![CDATA[the account limitation end date of the after of the bank account limitation history before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A7">
+                          <Expression>
+                            <Param><![CDATA[the account limitation start date of the after of the bank account limitation history before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A8">
+                          <Expression>
+                            <Param><![CDATA["26"]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet>
+            <Action DefId="A6">
+              <Expression>
+                <Param><![CDATA["הארכה/קיצור הגבלה חדשה"]]></Param>
+              </Expression>
+            </Action>
+            <Action DefId="A1">
+              <Expression>
+                <Param><![CDATA["מוגבל"]]></Param>
+              </Expression>
+            </Action>
+            <Action DefId="A3">
+              <Expression>
+                <Param><![CDATA[the account limitation end date of the after of the bank account limitation history before after entity pair]]></Param>
+              </Expression>
+            </Action>
+            <Action DefId="A7">
+              <Expression>
+                <Param><![CDATA[the account limitation start date of the after of the bank account limitation history before after entity pair]]></Param>
+              </Expression>
+            </Action>
+            <Action DefId="A8">
+              <Expression>
+                <Param><![CDATA["27"]]></Param>
+              </Expression>
+            </Action>
+          </ActionSet>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[Set Account LimitationStatus]]></Data>
+      <Data Name="Definitions(A1)#Width">101</Data>
+      <Data Name="Definitions(A3)#HeaderText"><![CDATA[Set Account EndLimitationDate]]></Data>
+      <Data Name="Definitions(A6)#HeaderText"><![CDATA[After Entity Status]]></Data>
+      <Data Name="Definitions(A7)#HeaderText"><![CDATA[Set Account StartLimitationDate]]></Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[After Entity Exists]]></Data>
+      <Data Name="Definitions(C1)#Width">93</Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[Before Entity Exists]]></Data>
+      <Data Name="Definitions(C2)#Width">87</Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[Renew Limitation]]></Data>
+      <Data Name="Definitions(C3)#Width">76</Data>
+      <Data Name="Definitions(C9)#HeaderText"><![CDATA[After Limitation End Date  Before Today]]></Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

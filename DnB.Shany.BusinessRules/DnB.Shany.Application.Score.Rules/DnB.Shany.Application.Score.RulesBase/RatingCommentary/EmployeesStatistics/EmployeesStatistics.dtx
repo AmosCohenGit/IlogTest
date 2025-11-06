@@ -1,0 +1,230 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.Score.RulesBase.RatingCommentary.EmployeesStatistics</brprop:Package>
+    <brprop:LastModificationAuthor>adiy</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2012-03-14T19:41:58.0343319Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2011-06-02T07:40:40.5483901Z</brprop:CreationDate>
+    <brprop:Author>adiy</brprop:Author>
+    <brprop:Name>EmployeesStatistics</brprop:Name>
+    <brprop:Uuid>7ca7762b-1b69-431f-baba-111359416fa4</brprop:Uuid>
+  </Properties>
+  <Body>
+    <Properties>
+      <Property Name="Check.Overlap">false</Property>
+      <Property Name="Check.Gap">false</Property>
+    </Properties>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company score statistics is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company is is score relevant defined is true and the company is is score relevant is true is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C6">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company score before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C5">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company score before after entity pair is final rank defined is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the final rank of the after of the company score before after entity pair is one of <objects>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C9">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[Year Today is less than (Year the employee statistic last update date of the company score statistics + <a number>) is true]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C10">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[Year Today is less than (Year the employee statistic current update date of the company score statistics + <a number>) is true]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C7">
+          <ExpressionDefinition>
+            <Text><![CDATA[the company score statistics is employee statistics ratio defined is true is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C8">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the employee statistics ratio of the company score statistics is between <min> and <max> ]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the news item template name of NewsItemCreationParameters to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[AddRatingCommentary( the company, the after of the company score before after entity pair, MergeText(NewsItemCreationParameters,<a boolean>),<a number>,ShanyScoreRatingCommentary,<a string>)]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C1">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C6">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C5">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <Partition DefId="C4">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[{the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "4",the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "3"}]]></Param>
+                              </Expression>
+                              <Partition DefId="C9">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[4]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C10">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[3]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C7">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C8">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[0.01]]></Param>
+                                                <Param><![CDATA[79.99]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["NewsItemsTemplate_RatingCommentary61"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA[true]]></Param>
+                                                    <Param><![CDATA[11.0]]></Param>
+                                                    <Param><![CDATA["NewsItemsTemplate_RatingCommentary61"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[set news item template name ]]></Data>
+      <Data Name="Definitions(A1)#Width">247</Data>
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[AddRatingCommentary]]></Data>
+      <Data Name="Definitions(A2)#Width">202</Data>
+      <Data Name="Definitions(A2)[0]#HeaderText"><![CDATA[a boolean]]></Data>
+      <Data Name="Definitions(A2)[1]#HeaderText"><![CDATA[a number]]></Data>
+      <Data Name="Definitions(A2)[2]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[company exists]]></Data>
+      <Data Name="Definitions(C10)#HeaderText"><![CDATA[current update date <2 years]]></Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[score statistics  exists]]></Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[is score relevant]]></Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[final rank ]]></Data>
+      <Data Name="Definitions(C5)#HeaderText"><![CDATA[final rank defined ]]></Data>
+      <Data Name="Definitions(C6)#HeaderText"><![CDATA[company score exists]]></Data>
+      <Data Name="Definitions(C7)#HeaderText"><![CDATA[ employee statistics ratio  exists]]></Data>
+      <Data Name="Definitions(C8)#HeaderText"><![CDATA[ employee statistics ratio ]]></Data>
+      <Data Name="Definitions(C8)[0]#HeaderText"><![CDATA[min]]></Data>
+      <Data Name="Definitions(C8)[1]#HeaderText"><![CDATA[max]]></Data>
+      <Data Name="Definitions(C9)#HeaderText"><![CDATA[last update date  <3 years]]></Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

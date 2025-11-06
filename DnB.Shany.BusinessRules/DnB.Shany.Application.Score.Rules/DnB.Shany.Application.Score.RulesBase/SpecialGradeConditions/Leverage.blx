@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">7c40bf9d-d37f-4d71-86e6-df824262fbc2</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.SpecialGradeConditions</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">Leverage</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">administrator</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-12-31T08:50:59.9820565Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-03-28T18:16:42.0580062Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">motie</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- the company legal status of the company score statistics is not one of { the PickList Key for entityType 
+			"CompanyScoreStatistics" and field "CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the 
+			PickList Key for entityType "CompanyScoreStatistics" and field "CompanyLegalStatus" when the Value of the field is 
+			"סיווג לא רלוונטי" }
+		- the after of the company score before after entity pair is dnb rank defined is true
+		- the dnb rank of the after of the company score before after entity pair is the PickList Key for entityType "CompanyScore" and field "DnBRank" when the Value of the field is "1"
+		- (the company score statistics is financial reports single count defined is true
+					and  the financial reports single count of the company score statistics is 0) 
+			or (the company score statistics is financial reports single count defined is false) 
+			or ( the company score statistics is leverage defined is true
+					and  the leverage of the company score statistics is less than 0.8)
+        - the after of  the company score before after entity pair is final grade defined is true 
+		- the final grade of the after of the company score before after entity pair is more than 85
+then 
+set Teststr to "SpecialConditions2";
+AddExtraCalculationToScoreStatistics ( sectionKey = "DnB.Shany.BusinessRules.Score.RulesBase.SpecialConditions.SpecialConditions2" , GradeBeforeExtraCalculation = the final grade of the after of the company score before after entity pair ,GradeAfterExtraCalculation = 85   , Company = the company , CompanyScore = the after of the company score before after entity pair, CompanyScoreStatistics = the company  score statistics, ShanyScoreExtraCalculationsResult =   ShanyScoreExtraCalculationsResult);
+set the final rank of the after of the company score before after entity pair to the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "2";
+set the final grade of the after of the company score before after entity pair to 85;]]></Body>
+  </Rule>
+</Rules>

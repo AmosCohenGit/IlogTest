@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">4bd639a7-af1e-4048-bd30-2ca267c85411</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.CompanySic</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">Sic4</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T16:47:14.8178569Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-17T14:26:45.5941548Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- the company score statistics is sic code4 digits defined is true
+		- the sic code4 digits of the company score statistics is more than 0 and at most 1400
+then 
+AddGradeToCompany ( SectionKey= "CompanySic4" , Company= the company , CompanyScore=  the company score , NewGrade= 66 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">02a0adf0-0433-4b1e-9582-bace8f2cdd31</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.CompanySic</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">Sic4_2</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T16:47:14.8178569Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-17T14:50:26.9361548Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+       - the company score statistics is sic code4 digits defined is true
+		- the sic code4 digits of the company score statistics is more than 6000 and at most 6700
+then 
+AddGradeToCompany ( SectionKey= "CompanySic4" , Company= the company , CompanyScore=  the company score , NewGrade= 8 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">d8ca1ee3-a225-4468-95c8-29cd482a380c</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.CompanySic</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">Sic4_3</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T16:47:14.8178569Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-17T15:55:47.3371548Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- the company score statistics is sic code4 digits defined is true
+		- the sic code4 digits of the company score statistics is more than 2000 and at most 4900
+then 
+AddGradeToCompany ( SectionKey= "CompanySic4" , Company= the company , CompanyScore=  the company score , NewGrade= 6 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;]]></Body>
+  </Rule>
+</Rules>

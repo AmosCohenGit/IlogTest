@@ -1,0 +1,98 @@
+<?xml version="1.0"?>
+<Project Guid="80bf27e5-32c7-4da2-8bf2-039afbf6a84d" SccAuxPath="SAK" SccLocalPath="SAK" SccProjectName="SAK" SccProvider="SAK" xmlns="http://www.ilog.com/rules/visual_studio/7.0">
+  <Properties AssemblyName="DnB.Shany.BusinessRules.RulesAmutot" RulesetNamespace="" DefaultPackage="DnB.Shany.BusinessRules.RulesAmutot" RulesetName="ShanyRulesAmutot" OutputType="ClassLibrary" PreBuildEvent="" PostBuildEvent="" RunPostBuildEvent="OnBuildSuccessful" AssemblyInfoTitle="" AssemblyInfoDescription="" AssemblyInfoConfiguration="" AssemblyInfoCompany="" AssemblyInfoProduct="" AssemblyInfoCopyright="" AssemblyInfoTrademark="" AssemblyInfoCulture="" AssemblyInfoVersion="1.0.0.0" AssemblyInfoDelaySign="False" AssemblyInfoKeyFile="..\..\Dnb.Shany.Core\DnB.Shany.Core.Common\ShanyKey.snk" AssemblyInfoKeyName="">
+    <Build>
+      <Config Name="Debug" ExtractorPath="" DebugSymbols="True" TreatWarningsAsErrors="False" EmbedRuleProperties="True" />
+      <Config Name="Release" ExtractorPath="" DebugSymbols="False" TreatWarningsAsErrors="False" EmbedRuleProperties="True" />
+    </Build>
+    <RulesetParameters>
+      <RulesetParameter Name="Teststr" Type="System.String" Mode="Out" />
+      <RulesetParameter Name="NewsItemCreationParameters" Type="DnB.Shany.BusinessRules.Entities.NewsItemCreationParameters" Mode="InOut" />
+      <RulesetParameter Name="QueueRecord" Type="DnB.Shany.QueueManager.BusinessEntities.QueueRecord" Mode="InOut" />
+    </RulesetParameters>
+    <AutomaticVariables>
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+CompanyClassificationType" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+InquiryStatus" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+LimitationStatus" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+Status" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.BusinessRules.Entities.NewsItemCreationParameters" />
+      <Type Name="DnB.Shany.BusinessRules.IlogExtentions.IlogShanyOperations" />
+      <Type Name="DnB.Shany.BusinessRules.IlogExtentions.IlogValidationsServices" />
+      <Type Name="DnB.Shany.QueueManager.BusinessEntities.QueueRecord" />
+      <Type Name="System.IAsyncResult" />
+      <Type Name="System.ICloneable" />
+      <Type Name="System.IComparable" />
+      <Type Name="System.IConvertible" />
+      <Type Name="System.IDisposable" />
+      <Type Name="System.IFormattable" />
+      <Type Name="System.IServiceProvider" />
+      <Type Name="System.Array" />
+      <Type Name="System.AsyncCallback" />
+      <Type Name="System.Boolean" />
+      <Type Name="System.BrlPlatform" />
+      <Type Name="System.Byte" />
+      <Type Name="System.Char" />
+      <Type Name="System.DateTime" />
+      <Type Name="System.Day" />
+      <Type Name="System.Decimal" />
+      <Type Name="System.Delegate" />
+      <Type Name="System.Double" />
+      <Type Name="System.Enum" />
+      <Type Name="System.EventArgs" />
+      <Type Name="System.Exception" />
+      <Type Name="System.Guid" />
+      <Type Name="System.Int16" />
+      <Type Name="System.Int32" />
+      <Type Name="System.Int64" />
+      <Type Name="System.Month" />
+      <Type Name="System.MulticastDelegate" />
+      <Type Name="System.Object" />
+      <Type Name="System.SimpleDate" />
+      <Type Name="System.String" />
+      <Type Name="System.Time" />
+      <Type Name="System.UniversalDate" />
+      <Type Name="System.UniversalTime" />
+      <Type Name="System.ValueType" />
+      <Type Name="System.Void" />
+      <Type Name="System.Year" />
+      <Type Name="System.Data.Objects.ObjectContext" />
+      <Type Name="System.Data.Objects.DataClasses.IEntityWithChangeTracker" />
+      <Type Name="System.Data.Objects.DataClasses.IEntityWithKey" />
+      <Type Name="System.Data.Objects.DataClasses.IEntityWithRelationships" />
+      <Type Name="System.Data.Objects.DataClasses.EntityObject" />
+      <Type Name="System.Data.Objects.DataClasses.StructuralObject" />
+    </AutomaticVariables>
+    <SynchronizationParameters>
+      <Section name="Project.General.Category">
+        <Parameter name="NewRuleFile" value="" />
+        <Parameter name="FactoryName" value="" />
+        <Parameter name="PublishingLanguage" value="en-US" />
+      </Section>
+      <Section name="JavaRuleTeamServer">
+        <Parameter name="TeamServerURL" value="" />
+        <Parameter name="DataSource" value="" />
+        <Parameter name="ProjectName" value="" />
+      </Section>
+      <Section name="FileSystemTeamServer">
+        <Parameter name="Directory" value="" />
+      </Section>
+      <Section name="WindowsSharePointTeamServer">
+        <Parameter name="SiteURL" value="" />
+        <Parameter name="DocumentLibrary" value="" />
+      </Section>
+    </SynchronizationParameters>
+  </Properties>
+  <References>
+    <Reference Name="DnB.Shany.BusinessRules.IlogExtentions" AssemblyName="DnB.Shany.BusinessRules.IlogExtentions" Project="618e4938-5177-4e16-8308-2dd001d791e9" Private="True" />
+    <Reference Name="DnB.Shany.BusinessRules.Bom.Amutot" AssemblyName="DnB.Shany.BusinessRules.Bom.Amutot" HintPath="..\..\Shared\Shany\DnB.Shany.BusinessRules.Bom.Amutot.dll" />
+  </References>
+  <Files>
+    <File Path="Amutot\CheckAmutaStatus.dtx" BuildAction="Compile" />
+    <File Path="Amutot\CheckAmutaStatus.rfx" BuildAction="Compile" />
+    <File Path="Amutot\CheckStatusNihulTakin.dtx" BuildAction="Compile" />
+    <File Path="Amutot\CheckStatusNihulTakin.rfx" BuildAction="Compile" />
+  </Files>
+</Project>

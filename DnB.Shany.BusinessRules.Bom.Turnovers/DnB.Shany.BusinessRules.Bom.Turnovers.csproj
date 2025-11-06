@@ -1,0 +1,117 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="3.5" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.21022</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{29C87529-4702-4F30-838F-723DD92E3CE8}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>DnB.Shany.BusinessRules.Bom.Turnovers</RootNamespace>
+    <AssemblyName>DnB.Shany.BusinessRules.Bom.Turnovers</AssemblyName>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>
+    </SccProjectName>
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccAuxPath>
+    </SccAuxPath>
+    <SccProvider>
+    </SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DnB.Shany.Application.BusinessEntities, Version=0.5.0.0, Culture=neutral, PublicKeyToken=fa85ada3200231f0, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Shared\2008Dlls\DnB.Shany.Application.BusinessEntities.dll</HintPath>
+    </Reference>
+    <Reference Include="DnB.Shany.BusinessRules.Entities, Version=1.22.1215.0, Culture=neutral, PublicKeyToken=008a1771fe689807, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Shared\2008Dlls\DnB.Shany.BusinessRules.Entities.dll</HintPath>
+    </Reference>
+    <Reference Include="DnB.Shany.Core.BusinessEntities, Version=1.22.1215.0, Culture=neutral, PublicKeyToken=008a1771fe689807, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Shared\2008Dlls\DnB.Shany.Core.BusinessEntities.dll</HintPath>
+    </Reference>
+    <Reference Include="DnB.Shany.Core.BusinessLogic, Version=1.22.1215.0, Culture=neutral, PublicKeyToken=008a1771fe689807, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Shared\2008Dlls\DnB.Shany.Core.BusinessLogic.dll</HintPath>
+    </Reference>
+    <Reference Include="DnB.Shany.Data.Extentions, Version=1.22.1215.0, Culture=neutral, PublicKeyToken=008a1771fe689807, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Shared\2008Dlls\DnB.Shany.Data.Extentions.dll</HintPath>
+    </Reference>
+    <Reference Include="DnB.Shany.Import.BusinessEntities, Version=1.22.1215.0, Culture=neutral, PublicKeyToken=008a1771fe689807, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Shared\2008Dlls\DnB.Shany.Import.BusinessEntities.dll</HintPath>
+    </Reference>
+    <Reference Include="DnB.Shany.QueueManager.BusinessEntities, Version=1.22.1215.0, Culture=neutral, PublicKeyToken=008a1771fe689807, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Shared\2008Dlls\DnB.Shany.QueueManager.BusinessEntities.dll</HintPath>
+    </Reference>
+    <Reference Include="ILOG.Rules, Version=7.1.135.162, Culture=neutral, PublicKeyToken=249b1f6759e7ef16, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Shared\2008Dlls\ILOG.Rules.dll</HintPath>
+    </Reference>
+    <Reference Include="ILOG.Rules.RuleEngine, Version=7.1.135.162, Culture=neutral, PublicKeyToken=249b1f6759e7ef16, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Shared\2008Dlls\ILOG.Rules.RuleEngine.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.Entity">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BomAssemblyInfo.cs" />
+    <Compile Include="IlogTurnoversServices.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Model.bmx">
+      <DependentUpon>BomAssemblyInfo.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <ProjectExtensions>
+    <VisualStudio>
+      <UserProperties BusinessModel="True" />
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>

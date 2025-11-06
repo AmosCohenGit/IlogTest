@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Ruleflow xmlns="http://schemas.ilog.com/Rules/7.0/Ruleflow">
+  <Properties>
+    <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">faefa88a-f876-4fcc-86af-1d9ff38d4203</Uuid>
+    <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.CompanyLegalStatus</Package>
+    <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CompanyLegalStatus</Name>
+    <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">meirr</LastModificationAuthor>
+    <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-10-25T09:02:11.0126326Z</LastModificationDate>
+    <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-10-25T08:50:03.3818768Z</CreationDate>
+    <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">meirr</Author>
+  </Properties>
+  <Body>
+    <TaskList>
+      <StartTask Identifier="StartTask" />
+      <StopTask Identifier="StopTask" />
+      <RuleTask Identifier="CompanyLegalStatus Task">
+        <RuleList>
+          <Rule Uuid="dbaab5cd-3537-45e8-bb1d-07aee61dbec5" />
+        </RuleList>
+      </RuleTask>
+    </TaskList>
+    <NodeList>
+      <TaskNode Task="StartTask" Identifier="startTaskNode1" />
+      <TaskNode Task="StopTask" Identifier="stopTaskNode1" />
+      <TaskNode Task="CompanyLegalStatus Task" Identifier="CompanyLegalStatus" />
+    </NodeList>
+    <TransitionList>
+      <Transition Identifier="transition1" Source="startTaskNode1" Target="CompanyLegalStatus" />
+      <Transition Identifier="transition2" Source="CompanyLegalStatus" Target="stopTaskNode1" />
+    </TransitionList>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="CompanyLegalStatus#Rectangle">16,208,120,54.92968</Data>
+      <Data Name="CompanyLegalStatus#TaskAnchors">{{boundsAnchor1;-7.760721E-05,0.0008777512;Top};{boundsAnchor3;-7.76072E-05,0.0001234721;Bottom}}</Data>
+      <Data Name="CompanyLegalStatus#TaskName"><![CDATA[CompanyLegalStatus Task]]></Data>
+      <Data Name="CompanyLegalStatus#ZOrder">2</Data>
+      <Data Name="startTaskNode1#Rectangle">56,64,32,32</Data>
+      <Data Name="startTaskNode1#TaskAnchors">{{boundsAnchor2;-0.0001642574,0.000594509;Bottom}}</Data>
+      <Data Name="startTaskNode1#ZOrder">0</Data>
+      <Data Name="stopTaskNode1#Rectangle">40,400,32,32</Data>
+      <Data Name="stopTaskNode1#TaskAnchors">{{boundsAnchor4;0,0;Top}}</Data>
+      <Data Name="stopTaskNode1#ZOrder">1</Data>
+      <Data Name="transition1#EndAnchorName"><![CDATA[boundsAnchor1]]></Data>
+      <Data Name="transition1#LinkPoints">{71.99998,97.0231;71.99998,152.0116;76,152.0116;76.00001,207.057}</Data>
+      <Data Name="transition1#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition1#StartAnchorName"><![CDATA[boundsAnchor2]]></Data>
+      <Data Name="transition1#ZOrder">3</Data>
+      <Data Name="transition2#EndAnchorName"><![CDATA[boundsAnchor4]]></Data>
+      <Data Name="transition2#LinkPoints">{76.00001,263.943;76,332;56,332;56,400}</Data>
+      <Data Name="transition2#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition2#StartAnchorName"><![CDATA[boundsAnchor3]]></Data>
+      <Data Name="transition2#ZOrder">4</Data>
+    </ResourceSet>
+  </Resources>
+</Ruleflow>

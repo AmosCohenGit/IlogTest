@@ -1,0 +1,185 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.Rules.Contractor</brprop:Package>
+    <brprop:LastModificationAuthor>omerm</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2020-02-13T12:44:46.7122561Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2009-12-30T15:44:56.486171Z</brprop:CreationDate>
+    <brprop:Author>meirr</brprop:Author>
+    <brprop:Name>ContractorAmountLimit</brprop:Name>
+    <brprop:Uuid>3f870a54-7700-4eb3-8d5b-03bdb6d9349b</brprop:Uuid>
+    <Locale xmlns="http://schemas.ilog.com/Rules/1.1/Properties">en_US</Locale>
+  </Properties>
+  <Body>
+    <Properties>
+      <Property Name="Check.Gap">false</Property>
+      <Property Name="Check.Overlap">false</Property>
+    </Properties>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the before of the contractor classification amount limit before after entity pair is not null and the after of the contractor classification amount limit before after entity pair is not null and the contractor classification is known registered is false is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the amount of the before of the contractor classification amount limit before after entity pair equals the amount of the after of the contractor classification amount limit before after entity pair is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the amount of the before of the contractor classification amount limit before after entity pair is more than the amount of the after of the contractor classification amount limit before after entity pair is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[Send the news item received in NewsItemCreationParameters with the Template Name <a string> , Title <a string> , Status <a status> , Item Origin <an item origin> , Destination <a destination> , Summary <a string> , Essential <an essential> , Essential Type <an essential type> , Article summary <a string> , Main chapter name <a string> , Main chapter section <a string> , Relate it to the company of NewsItemCreationParameters]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C4">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C1">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["NewsItemTemplate_ContructorClassificationAmountUp"]]></Param>
+                        <Param><![CDATA["עליה בהיקף סיווג  הקבלן ברשם הקבלנים"]]></Param>
+                        <Param><![CDATA[Status_Auto]]></Param>
+                        <Param><![CDATA[ItemOrigin_RobotRashamKablanim]]></Param>
+                        <Param><![CDATA[Destination_External]]></Param>
+                        <Param><![CDATA["עליה בהיקף סיווג  הקבלן ברשם הקבלנים"]]></Param>
+                        <Param><![CDATA[Essential_Essential]]></Param>
+                        <Param><![CDATA[EssentialType_Positive]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA["פעילות"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C1">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["NewsItemTemplate_ContructorClassificationAmountDown"]]></Param>
+                        <Param><![CDATA["ירידה בהיקף סיווג  הקבלן ברשם הקבלנים"]]></Param>
+                        <Param><![CDATA[Status_Auto]]></Param>
+                        <Param><![CDATA[ItemOrigin_RobotRashamKablanim]]></Param>
+                        <Param><![CDATA[Destination_External]]></Param>
+                        <Param><![CDATA["ירידה בהיקף סיווג  הקבלן ברשם הקבלנים"]]></Param>
+                        <Param><![CDATA[Essential_Essential]]></Param>
+                        <Param><![CDATA[EssentialType_Negative]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA["פעילות"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C1">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <ActionSet />
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#Width">521</Data>
+      <Data Name="Definitions(A1)[0]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A1)[1]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A1)[10]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A1)[2]#HeaderText"><![CDATA[a status]]></Data>
+      <Data Name="Definitions(A1)[3]#HeaderText"><![CDATA[an item origin]]></Data>
+      <Data Name="Definitions(A1)[4]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A1)[5]#HeaderText"><![CDATA[an essential]]></Data>
+      <Data Name="Definitions(A1)[6]#HeaderText"><![CDATA[an essential type]]></Data>
+      <Data Name="Definitions(A1)[7]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A1)[8]#HeaderText"><![CDATA[a destination]]></Data>
+      <Data Name="Definitions(A1)[9]#HeaderText"><![CDATA[a string]]></Data>
+    </ResourceSet>
+    <ResourceSet Locale="en_AU">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[Send news item]]></Data>
+      <Data Name="Definitions(A1)#Width">706</Data>
+      <Data Name="Definitions(A1)[0]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A1)[1]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A1)[2]#HeaderText"><![CDATA[a status]]></Data>
+      <Data Name="Definitions(A1)[3]#HeaderText"><![CDATA[an item origin]]></Data>
+      <Data Name="Definitions(A1)[4]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A1)[5]#HeaderText"><![CDATA[an essential]]></Data>
+      <Data Name="Definitions(A1)[6]#HeaderText"><![CDATA[an essential type]]></Data>
+      <Data Name="Definitions(A1)[7]#HeaderText"><![CDATA[an arcticle summary]]></Data>
+      <Data Name="Definitions(A1)[8]#HeaderText"><![CDATA[a destination]]></Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[Amount known is bigger\less than recieved]]></Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[Amount equals known data]]></Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[Contractor classification "not known registered"]]></Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

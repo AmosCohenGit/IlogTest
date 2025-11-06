@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Ruleflow xmlns="http://schemas.ilog.com/Rules/7.0/Ruleflow">
+  <Properties>
+    <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">7d5c467a-e2b3-4cd2-8dd0-6b2f9fef1823</Uuid>
+    <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.RulesGuardian.Guardian</Package>
+    <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">LiquidationOrderStatus</Name>
+    <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">omerm</LastModificationAuthor>
+    <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2013-01-27T13:13:35.4476022Z</LastModificationDate>
+    <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2013-01-21T11:15:47.4359016Z</CreationDate>
+    <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">omerm</Author>
+  </Properties>
+  <Body>
+    <TaskList>
+      <StartTask Identifier="StartTask" />
+      <StopTask Identifier="StopTask" />
+      <RuleTask Identifier="LiquidationOrderStatus1">
+        <RuleList>
+          <Rule Uuid="b40b66d2-5786-479e-bd92-d6a99d20242e" />
+        </RuleList>
+      </RuleTask>
+    </TaskList>
+    <NodeList>
+      <TaskNode Task="StartTask" Identifier="startTaskNode1" />
+      <TaskNode Task="StopTask" Identifier="stopTaskNode1" />
+      <TaskNode Task="LiquidationOrderStatus1" Identifier="LiquidationOrderStatus" />
+    </NodeList>
+    <TransitionList>
+      <Transition Identifier="transition1" Source="startTaskNode1" Target="LiquidationOrderStatus" />
+      <Transition Identifier="transition2" Source="LiquidationOrderStatus" Target="stopTaskNode1" />
+    </TransitionList>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="LiquidationOrderStatus#Rectangle">-120,248,120,54.92968</Data>
+      <Data Name="LiquidationOrderStatus#TaskAnchors">{{boundsAnchor2;-7.774595E-05,0.0008780195;Top};{boundsAnchor3;-7.773227E-05,0.0001243797;Bottom}}</Data>
+      <Data Name="LiquidationOrderStatus#TaskName"><![CDATA[LiquidationOrderStatus1]]></Data>
+      <Data Name="LiquidationOrderStatus#ZOrder">2</Data>
+      <Data Name="startTaskNode1#Rectangle">-76,141,32,32</Data>
+      <Data Name="startTaskNode1#TaskAnchors">{{boundsAnchor1;-0.0001636972,0.0005951813;Bottom}}</Data>
+      <Data Name="startTaskNode1#ZOrder">0</Data>
+      <Data Name="stopTaskNode1#Rectangle">-72,432,32,32</Data>
+      <Data Name="stopTaskNode1#TaskAnchors">{{boundsAnchor4;0,0;Top}}</Data>
+      <Data Name="stopTaskNode1#ZOrder">1</Data>
+      <Data Name="transition1#EndAnchorName"><![CDATA[boundsAnchor2]]></Data>
+      <Data Name="transition1#LinkPoints">{-60.00003,174.0231;-60.00003,210.5116;-60,210.5116;-60.00003,247.057}</Data>
+      <Data Name="transition1#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition1#StartAnchorName"><![CDATA[boundsAnchor1]]></Data>
+      <Data Name="transition1#ZOrder">3</Data>
+      <Data Name="transition2#EndAnchorName"><![CDATA[boundsAnchor4]]></Data>
+      <Data Name="transition2#LinkPoints">{-60,303.943;-60,368;-56,368;-56,432}</Data>
+      <Data Name="transition2#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition2#StartAnchorName"><![CDATA[boundsAnchor3]]></Data>
+      <Data Name="transition2#ZOrder">4</Data>
+    </ResourceSet>
+  </Resources>
+</Ruleflow>

@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">d9af66f2-7971-4fba-8f23-87c53c44bcfe</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.RulesTurnovers.Turnovers</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CheckForDeviation 1</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">rane</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-10-13T08:05:53.6370442Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-10-12T15:34:15.4573025Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">rane</Author>
+    </Properties>
+    <Body><![CDATA[if all of the following conditions are true :
+
+- the check deviation of the after of the turnovers before after entity pair is "B"
+- Check Deviation For Result B the company the after of the turnovers before after entity pair is true,
+
+then Add ValidationRequest to the shany validation result with Key "Deviation1" DebugMsg
+"שים לב! שינוי של למעלה מ40% במחזור זה." FriendlyMsg
+"שים לב! שינוי של למעלה מ40% במחזור זה." Priority 1;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">c13b1c56-c206-4e3f-9b72-bc197702e46a</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.RulesTurnovers.Turnovers</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CheckForDeviation 2</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">rane</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-10-13T08:05:53.6370442Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-10-12T15:58:39.0939025Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">rane</Author>
+    </Properties>
+    <Body><![CDATA[if all of the following conditions are true :
+
+- the check deviation of the after of the turnovers before after entity pair is "C"
+- Check Deviation For Result C the company the after of the turnovers before after entity pair is true,
+
+then Add ValidationRequest to the shany validation result with Key "Deviation1" DebugMsg
+"שים לב! שינוי של למעלה מ40% במחזור זה." FriendlyMsg
+"שים לב! שינוי של למעלה מ40% במחזור זה." Priority 2;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">1aef9177-1b71-435d-b8d7-4ec1bd823128</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.RulesTurnovers.Turnovers</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CheckForDeviation 3</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">rane</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-10-13T08:05:53.6370442Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-10-12T15:59:30.9951025Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">rane</Author>
+    </Properties>
+    <Body><![CDATA[if all of the following conditions are true :
+
+- the check deviation of the after of the turnovers before after entity pair is "D"
+- Check Deviation For Result D the company the after of the turnovers before after entity pair is true,
+
+then Add ValidationRequest to the shany validation result with Key "Deviation1" DebugMsg
+"שים לב! שינוי של למעלה מ40% במחזור זה." FriendlyMsg
+"שים לב! שינוי של למעלה מ40% במחזור זה." Priority 3;]]></Body>
+  </Rule>
+</Rules>

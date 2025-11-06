@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">e842bc42-af44-4330-b6f0-76a317f9fa40</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Validation.CompanySic</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CompanySic 1</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">omerm</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-06-17T15:44:24.6943336Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-05-17T13:56:02.1849288Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">erezb</Author>
+    </Properties>
+    <Body><![CDATA[
+if all of the following conditions are true :
+- the after of the company sic before after entity pair is not null
+- SumOfCompanySicsActivityPercentagesIsMoreThan100(the after of the company sic before after entity pair),
+
+then Add ValidationRequest to pShanyValidationResult with Key "sic1" DebugMsg
+"אחוז הפעילות בסיווגים גבוה מ 100%." FriendlyMsg
+"אחוז הפעילות בסיווגים גבוה מ 100%." Priority 1;
+]]></Body>
+  </Rule>
+</Rules>

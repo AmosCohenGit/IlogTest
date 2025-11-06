@@ -1,0 +1,295 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.Rules.CourtHouse</brprop:Package>
+    <brprop:LastModificationAuthor>rane</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2010-08-05T09:35:23.730388Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2010-01-04T11:54:51.4034271Z</brprop:CreationDate>
+    <brprop:Author>rane</brprop:Author>
+    <brprop:Name>CaseSides</brprop:Name>
+    <brprop:Uuid>f94dec9b-b3c4-411c-8303-0ca230c85c1e</brprop:Uuid>
+    <Locale xmlns="http://schemas.ilog.com/Rules/1.1/Properties">en_US</Locale>
+  </Properties>
+  <Body>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the before of the case side before after entity pair is null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C5">
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the case side before after entity pair is null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <ExpressionDefinition>
+            <Text><![CDATA[the name of the before of the case side before after entity pair is not the name of the after of the case side before after entity pair is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <ExpressionDefinition>
+            <Text><![CDATA[the party status of the before of the case side before after entity pair is the PickList Key for entityType "CaseSide" and field "PartyStatus" when the Value of the field is "שויך דנס" is true is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the party status of the before of the case side before after entity pair to the PickList Key for entityType "CaseSide" and field "PartyStatus" when the Value of the field is <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A5">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the record status of the court case to the PickList Key for entityType "CourtCase" and field "RecordStatus" when the Value of the field is <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the record status of the court case of the before of the case side before after entity pair to the PickList Key for entityType "CourtCase" and field "RecordStatus" when the Value of the field is <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A3">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the name of the before of the case side before after entity pair to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A8">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the party status of the before of the case side before after entity pair to the PickList Key for entityType "CaseSide" and field "PartyStatus" when the Value of the field is <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A6">
+          <ExpressionDefinition>
+            <Text><![CDATA[Send <an object> to queue <a string> with userName : <a string> , priority : <a number> , status Name <a string> with QueueRecord received]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A9">
+          <ExpressionDefinition>
+            <Text><![CDATA[Send the news item received in 'NewsItemCreationParameters' with the Template Name <a string> ,Title :  <a string> +" "+ the case number of the court case, Status : <a status> , Item Origin : <an item origin> , Summary : <a string> +" "+ the case number of the court case , Essential : <an essential> ,Essential Type <an essential type> , Article summary : <a string> To Destination <a destination> , Relate it to the company of 'NewsItemCreationParameters']]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A4">
+          <ExpressionDefinition>
+            <Text><![CDATA[set Teststr to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C1">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression />
+              <ActionSet>
+                <Action DefId="A5">
+                  <Expression>
+                    <Param><![CDATA["לטיפול"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A1">
+                  <Expression />
+                </Action>
+                <Action DefId="A6">
+                  <Expression>
+                    <Param><![CDATA[the court case]]></Param>
+                    <Param><![CDATA["CourtsQueue"]]></Param>
+                    <Param><![CDATA[""]]></Param>
+                    <Param><![CDATA[1]]></Param>
+                    <Param><![CDATA["לטיפול"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A4">
+                  <Expression>
+                    <Param><![CDATA["1"]]></Param>
+                  </Expression>
+                </Action>
+              </ActionSet>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[false]]></Param>
+          </Expression>
+          <Partition DefId="C5">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C2">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["לטיפול"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A3">
+                      <Expression>
+                        <Param><![CDATA[the name of the after of the case side before after entity pair]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A8">
+                      <Expression>
+                        <Param><![CDATA["לטיפול"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A6">
+                      <Expression>
+                        <Param><![CDATA[the court case of the before of the case side before after entity pair]]></Param>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["לטיפול"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A4">
+                      <Expression>
+                        <Param><![CDATA["2"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[false]]></Param>
+          </Expression>
+          <Partition DefId="C5">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C2">
+                <Condition>
+                  <Expression />
+                  <Partition DefId="C3">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A2">
+                          <Expression>
+                            <Param><![CDATA["נגרע"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A1">
+                          <Expression></Expression>
+                        </Action>
+                        <Action DefId="A9">
+                          <Expression>
+                            <Param><![CDATA["UpdateCaseSideWasRemoved"]]></Param>
+                            <Param><![CDATA["הסרה מתיק משפטי"]]></Param>
+                            <Param><![CDATA[Status_Auto]]></Param>
+                            <Param><![CDATA[ItemOrigin_Judicial]]></Param>
+                            <Param><![CDATA["הסרה מתיק משפטי"]]></Param>
+                            <Param><![CDATA[Essential_LessEssential]]></Param>
+                            <Param><![CDATA[EssentialType_Positive]]></Param>
+                            <Param><![CDATA[""]]></Param>
+                            <Param><![CDATA[Destination_External]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A4">
+                          <Expression>
+                            <Param><![CDATA["3"]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[Change record status]]></Data>
+      <Data Name="Definitions(A1)#TextAlign">Center</Data>
+      <Data Name="Definitions(A1)#Width">80</Data>
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[Set Party Status Of Case side to Removed]]></Data>
+      <Data Name="Definitions(A2)#TextAlign">Center</Data>
+      <Data Name="Definitions(A3)#HeaderText"><![CDATA[Change the name of side  to new name]]></Data>
+      <Data Name="Definitions(A3)#TextAlign">Center</Data>
+      <Data Name="Definitions(A4)#HeaderText"><![CDATA[Teststr]]></Data>
+      <Data Name="Definitions(A4)#TextAlign">Center</Data>
+      <Data Name="Definitions(A4)#Width">79</Data>
+      <Data Name="Definitions(A5)#HeaderText"><![CDATA[Change Record Status of Case From Core]]></Data>
+      <Data Name="Definitions(A5)#TextAlign">Center</Data>
+      <Data Name="Definitions(A6)#HeaderText"><![CDATA[Load Case To Queue]]></Data>
+      <Data Name="Definitions(A6)#TextAlign">Center</Data>
+      <Data Name="Definitions(A6)#Width">396</Data>
+      <Data Name="Definitions(A6)[0]#HeaderText"><![CDATA[Court Case]]></Data>
+      <Data Name="Definitions(A6)[1]#HeaderText"><![CDATA[Queue name]]></Data>
+      <Data Name="Definitions(A6)[2]#HeaderText"><![CDATA[User name]]></Data>
+      <Data Name="Definitions(A6)[3]#HeaderText"><![CDATA[Priority]]></Data>
+      <Data Name="Definitions(A6)[4]#HeaderText"><![CDATA[Status]]></Data>
+      <Data Name="Definitions(A8)#HeaderText"><![CDATA[Set the PartyStatus of side to LETIPUL]]></Data>
+      <Data Name="Definitions(A8)#TextAlign">Center</Data>
+      <Data Name="Definitions(A9)#HeaderText"><![CDATA[Send News Item]]></Data>
+      <Data Name="Definitions(A9)#Width">927</Data>
+      <Data Name="Definitions(A9)[0]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A9)[1]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A9)[2]#HeaderText"><![CDATA[a status]]></Data>
+      <Data Name="Definitions(A9)[3]#HeaderText"><![CDATA[an item origin]]></Data>
+      <Data Name="Definitions(A9)[4]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A9)[5]#HeaderText"><![CDATA[an essential]]></Data>
+      <Data Name="Definitions(A9)[6]#HeaderText"><![CDATA[an essential type]]></Data>
+      <Data Name="Definitions(A9)[7]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A9)[8]#HeaderText"><![CDATA[a destination]]></Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[New case side?]]></Data>
+      <Data Name="Definitions(C1)#TextAlign">Center</Data>
+      <Data Name="Definitions(C1)#Width">93</Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[Name of side changed?]]></Data>
+      <Data Name="Definitions(C2)#TextAlign">Center</Data>
+      <Data Name="Definitions(C2)#Width">98</Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[CaseSide is Duns related]]></Data>
+      <Data Name="Definitions(C3)#TextAlign">Center</Data>
+      <Data Name="Definitions(C5)#HeaderText"><![CDATA[Side was deleted]]></Data>
+      <Data Name="Definitions(C5)#TextAlign">Center</Data>
+      <Data Name="Definitions(C5)#Width">116</Data>
+    </ResourceSet>
+    <ResourceSet Locale="en_AU">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[Change record status]]></Data>
+      <Data Name="Definitions(A1)#Width">80</Data>
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[Load to Queue]]></Data>
+      <Data Name="Definitions(A2)#Width">333</Data>
+      <Data Name="Definitions(A2)[0]#HeaderText"><![CDATA[Queue name]]></Data>
+      <Data Name="Definitions(A2)[1]#HeaderText"><![CDATA[User name]]></Data>
+      <Data Name="Definitions(A2)[2]#HeaderText"><![CDATA[Priority]]></Data>
+      <Data Name="Definitions(A2)[3]#HeaderText"><![CDATA[Status]]></Data>
+      <Data Name="Definitions(A3)#HeaderText"><![CDATA[Send News Item]]></Data>
+      <Data Name="Definitions(A3)#Width">717</Data>
+      <Data Name="Definitions(A3)[0]#HeaderText"><![CDATA[Template name]]></Data>
+      <Data Name="Definitions(A3)[1]#HeaderText"><![CDATA[Title]]></Data>
+      <Data Name="Definitions(A3)[2]#HeaderText"><![CDATA[a status]]></Data>
+      <Data Name="Definitions(A3)[3]#HeaderText"><![CDATA[an item origin]]></Data>
+      <Data Name="Definitions(A3)[4]#HeaderText"><![CDATA[Summary (Content)]]></Data>
+      <Data Name="Definitions(A3)[5]#HeaderText"><![CDATA[an essential]]></Data>
+      <Data Name="Definitions(A3)[6]#HeaderText"><![CDATA[an essential type]]></Data>
+      <Data Name="Definitions(A3)[7]#HeaderText"><![CDATA[a destination]]></Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[New case side?]]></Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[Name of side changed?]]></Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[Side was deleted and has Duns]]></Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

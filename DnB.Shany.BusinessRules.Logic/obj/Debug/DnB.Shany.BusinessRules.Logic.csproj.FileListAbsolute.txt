@@ -1,0 +1,8 @@
+C:\DevProjects\Shany\Shany-BackOffice_1_159_1\VS-2008\DnB.Shany.BusinessRules\DnB.Shany.BusinessRules.Logic\obj\Debug\ResolveAssemblyReference.cache
+C:\DevProjects\Shany\Shany-BackOffice_1_159_1\VS-2008\DnB.Shany.BusinessRules\DnB.Shany.BusinessRules.Logic\obj\Debug\DnB.Shany.BusinessRules.Logic.Errors.resources
+C:\DevProjects\Shany\Shany-BackOffice_1_159_1\VS-2008\DnB.Shany.BusinessRules\DnB.Shany.BusinessRules.Logic\obj\Debug\DnB.Shany.BusinessRules.Logic.ErrorsFriendly.resources
+C:\DevProjects\Shany\Shany-BackOffice_1_159_1\VS-2008\DnB.Shany.BusinessRules\DnB.Shany.BusinessRules.Logic\obj\Debug\DnB.Shany.BusinessRules.Logic.csproj.GenerateResource.Cache
+C:\DevProjects\Shany\Main\VS-2008\DnB.Shany.BusinessRules\DnB.Shany.BusinessRules.Logic\obj\Debug\ResolveAssemblyReference.cache
+C:\DevProjects\Shany\Main\VS-2008\DnB.Shany.BusinessRules\DnB.Shany.BusinessRules.Logic\obj\Debug\DnB.Shany.BusinessRules.Logic.Errors.resources
+C:\DevProjects\Shany\Main\VS-2008\DnB.Shany.BusinessRules\DnB.Shany.BusinessRules.Logic\obj\Debug\DnB.Shany.BusinessRules.Logic.ErrorsFriendly.resources
+C:\DevProjects\Shany\Main\VS-2008\DnB.Shany.BusinessRules\DnB.Shany.BusinessRules.Logic\obj\Debug\DnB.Shany.BusinessRules.Logic.csproj.GenerateResource.Cache

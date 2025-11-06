@@ -1,0 +1,119 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">4243d56d-feb8-4e21-b480-e368cc7c4ee1</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.RatingCommentary.AutoRule04</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">AutoRule04</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-08-10T13:16:05.6452679Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-26T08:52:13.7396369Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if
+	all of the following conditions are true :
+			- the company is not null is true 
+			- the company score statistics is not null is true 
+			- the company is is score relevant defined is true 
+			and the company is is score relevant is true is true 
+			- the after of the company score before after entity pair is not null is true is true 
+
+			- the after of the company score before after entity pair is auto rank defined is true
+			- the auto rank of the after of the company score before after entity pair is the PickList Key for entityType 						"CompanyScore" and field "AutoRank" when the Value of the field is "4" 
+
+			- the company score statistics is parent company dn BRank defined is true is true
+			- the parent company dn BRank of the company score statistics is the PickList Key for entityType "CompanyScore" and field 				"DnBRank" when the Value of the field is "4"
+
+,
+then
+	set the news item template name of 'NewsItemCreationParameters' to "NewsItemsTemplate_RatingCommentary4" ;
+	AddRatingCommentary( the company , the after of the company score before after entity pair , MergeText( 'NewsItemCreationParameters' , false ) , 0.04 , 'ShanyScoreRatingCommentary' ,"NewsItemsTemplate_RatingCommentary4") ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">4957f1ad-4cae-4e40-988d-7dfae7f3bd75</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.RatingCommentary.AutoRule04</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">AutoRule04 2</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-08-10T13:16:05.6452679Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-26T08:59:03.0196369Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if
+	all of the following conditions are true :
+			- the company is not null is true 
+			- the company score statistics is not null is true 
+			- the company is is score relevant defined is true 
+			and the company is is score relevant is true is true 
+			- the after of the company score before after entity pair is not null is true is true 
+
+			- the after of the company score before after entity pair is auto rank defined is true
+			- the auto rank of the after of the company score before after entity pair is the PickList Key for entityType 						"CompanyScore" and field "AutoRank"  when the Value of the field is "4" 
+			- the company  is guardian status defined is true
+			- the guardian status of the company is  the PickList Key for entityType "Company" and field "GuardianStatus" when the 					Value of the field is "בכינוס נכסים"
+
+
+,
+then
+	set the news item template name of 'NewsItemCreationParameters' to "NewsItemsTemplate_RatingCommentary1" ;
+	AddRatingCommentary( the company , the after of the company score before after entity pair , MergeText( 'NewsItemCreationParameters' , false ) , 0.01 , 'ShanyScoreRatingCommentary' ,"NewsItemsTemplate_RatingCommentary1") ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2ff83c05-edde-40ed-8acb-03330cb10c6a</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.RatingCommentary.AutoRule04</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">AutoRule04 3</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-08-10T13:16:05.6452679Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-26T11:08:25.6296369Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if
+	all of the following conditions are true :
+			- the company is not null is true 
+			- the company score statistics is not null is true 
+			- the company is is score relevant defined is true 
+			and the company is is score relevant is true is true 
+			- the after of the company score before after entity pair is not null is true is true 
+
+			- the after of the company score before after entity pair is auto rank defined is true
+			- the auto rank of the after of the company score before after entity pair is the PickList Key for entityType 						"CompanyScore" and field "AutoRank"  when the Value of the field is "4" 
+			- the company  is guardian status defined is true
+			- the guardian status of the company is  the PickList Key for entityType "Company" and field "GuardianStatus" when the 					Value of the field is "בפירוק"
+
+
+,
+then
+	set the news item template name of 'NewsItemCreationParameters' to "NewsItemsTemplate_RatingCommentary2" ;
+	AddRatingCommentary( the company , the after of the company score before after entity pair , MergeText( 'NewsItemCreationParameters' , false ) , 0.02 , 'ShanyScoreRatingCommentary',"NewsItemsTemplate_RatingCommentary2"  ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">80ddf7ac-20d8-4f85-b39d-db1ac84b05ec</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.RatingCommentary.AutoRule04</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">AutoRule04 4</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-08-10T13:16:05.6452679Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-26T13:10:50.5566369Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if
+	all of the following conditions are true :
+			- the company is not null is true 
+			- the company score statistics is not null is true 
+			- the company is is score relevant defined is true 
+			and the company is is score relevant is true is true 
+			- the after of the company score before after entity pair is not null is true is true 
+
+			- the after of the company score before after entity pair is auto rank defined is true
+			- the auto rank of the after of the company score before after entity pair is the PickList Key for entityType 						"CompanyScore" and field "AutoRank"  when the Value of the field is "4"  
+
+			- the supplier reports bads count of the company score statistics is more than 2
+
+
+,
+then
+	set the news item template name of 'NewsItemCreationParameters' to "NewsItemsTemplate_RatingCommentary3" ;
+	AddRatingCommentary( the company , the after of the company score before after entity pair , MergeText( 'NewsItemCreationParameters' , true ) , 0.03 , 'ShanyScoreRatingCommentary', "NewsItemsTemplate_RatingCommentary3" ) ;]]></Body>
+  </Rule>
+</Rules>

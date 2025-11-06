@@ -1,0 +1,193 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="3.5" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{606AE649-BC89-4185-8064-B5FEDC3A02FA}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>DnB.Shany.BusinessRules.Logic</RootNamespace>
+    <AssemblyName>DnB.Shany.BusinessRules.Logic</AssemblyName>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>ShanyKey.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DnB.Shany.Common, Version=0.24.1210.0, Culture=neutral, PublicKeyToken=008a1771fe689807, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\Shany\DnB.Shany.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="DnB.Shany.Core.Context, Version=0.24.1126.0, Culture=neutral, PublicKeyToken=008a1771fe689807, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\Shany\DnB.Shany.Core.Context.dll</HintPath>
+    </Reference>
+    <Reference Include="DnB.Shany.Core.Extentions, Version=0.24.1126.0, Culture=neutral, PublicKeyToken=008a1771fe689807, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\Shany\DnB.Shany.Core.Extentions.dll</HintPath>
+    </Reference>
+    <Reference Include="DnB.Shany.Core.Metadata, Version=0.24.1126.0, Culture=neutral, PublicKeyToken=008a1771fe689807, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\Shany\DnB.Shany.Core.Metadata.dll</HintPath>
+    </Reference>
+    <Reference Include="DnB.Shany.Import.BusinessEntities, Version=0.32.426.0, Culture=neutral, PublicKeyToken=008a1771fe689807, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\Shany\DnB.Shany.Import.BusinessEntities.dll</HintPath>
+    </Reference>
+    <Reference Include="ILOG.Rules, Version=7.0.3018.1, Culture=neutral, PublicKeyToken=249b1f6759e7ef16, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\ILOG\ILOG.Rules.dll</HintPath>
+    </Reference>
+    <Reference Include="ILOG.Rules.RuleEngine, Version=7.0.3018.1, Culture=neutral, PublicKeyToken=249b1f6759e7ef16, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Shared\ILOG\ILOG.Rules.RuleEngine.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.Entity">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Errors.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Errors.resx</DependentUpon>
+    </Compile>
+    <Compile Include="ErrorsFriendly.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ErrorsFriendly.resx</DependentUpon>
+    </Compile>
+    <Compile Include="RulesWrapper.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Errors.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Errors.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ErrorsFriendly.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>ErrorsFriendly.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ShanyKey.snk" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Dnb.Shany.Core\Dnb.Shany.Application.BusinessEntities\DnB.Shany.Application.BusinessEntities.csproj">
+      <Project>{F8707C6D-0FEE-42E4-8E93-20BC6EC9409F}</Project>
+      <Name>DnB.Shany.Application.BusinessEntities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Dnb.Shany.Core\DnB.Shany.Core.BusinessEntities\DnB.Shany.Core.BusinessEntities.csproj">
+      <Project>{25FE1B45-42A4-475C-AD05-EE62A70F9D7A}</Project>
+      <Name>DnB.Shany.Core.BusinessEntities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\DnB.Shany.QueueManager\DnB.Shany.QueueManager.BusinessEntities\DnB.Shany.QueueManager.BusinessEntities.csproj">
+      <Project>{D70DC67A-0212-45ED-9E29-20B5E816807B}</Project>
+      <Name>DnB.Shany.QueueManager.BusinessEntities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DnB.Shany.Application.Score.Rules\DnB.Shany.Application.Score.RulesBase\DnB.Shany.BusinessRules.Score.RulesBase.rulep">
+      <Project>{D5DADCEF-B8E0-400F-8C5C-F1CB4A41F63E}</Project>
+      <Name>DnB.Shany.BusinessRules.Score.RulesBase</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DnB.Shany.Application.Score.Rules\DnB.Shany.BusinessRules.RulesMaxCredit\DnB.Shany.BusinessRules.RulesMaxCredit.rulep">
+      <Project>{16AC41DD-3280-4BEB-8A8D-453323323308}</Project>
+      <Name>DnB.Shany.BusinessRules.RulesMaxCredit</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DnB.Shany.BusinessRules.Entities\DnB.Shany.BusinessRules.Entities.csproj">
+      <Project>{7ADB4B26-A22B-4F5E-BB41-9A4691582253}</Project>
+      <Name>DnB.Shany.BusinessRules.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DnB.Shany.BusinessRules.RulesAccounts\DnB.Shany.BusinessRules.RulesAccounts.rulep">
+      <Project>{0C1500B6-ACBE-47A3-B2A5-738B554A98A9}</Project>
+      <Name>DnB.Shany.BusinessRules.RulesAccounts</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DnB.Shany.BusinessRules.RulesAgudot\DnB.Shany.BusinessRules.RulesAgudot.rulep">
+      <Project>{21F95940-AA9B-46FC-9DF5-CC18F8D6D194}</Project>
+      <Name>DnB.Shany.BusinessRules.RulesAgudot</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DnB.Shany.BusinessRules.RulesAmutot\DnB.Shany.BusinessRules.RulesAmutot.rulep">
+      <Project>{80BF27E5-32C7-4DA2-8BF2-039AFBF6A84D}</Project>
+      <Name>DnB.Shany.BusinessRules.RulesAmutot</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DnB.Shany.BusinessRules.RulesBankOfIsrael\DnB.Shany.BusinessRules.RulesBankOfIsrael.rulep">
+      <Project>{2002DE66-04C1-4DA3-88EA-1772332F692E}</Project>
+      <Name>DnB.Shany.BusinessRules.RulesBankOfIsrael</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DnB.Shany.BusinessRules.RulesCompany\DnB.Shany.BusinessRules.RulesCompany.rulep">
+      <Project>{D5D95A75-5DEA-40F9-A38E-466CC2336420}</Project>
+      <Name>DnB.Shany.BusinessRules.RulesCompany</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DnB.Shany.BusinessRules.RulesCourtHouse\DnB.Shany.BusinessRules.RulesCourtHouse.rulep">
+      <Project>{CC496FFD-12E4-4F0E-AA17-081EE2C40FD0}</Project>
+      <Name>DnB.Shany.BusinessRules.RulesCourtHouse</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DnB.Shany.BusinessRules.RulesEshkol\DnB.Shany.BusinessRules.RulesEshkol.rulep">
+      <Project>{40435365-763F-401A-8082-6E0511EA7B8A}</Project>
+      <Name>DnB.Shany.BusinessRules.RulesEshkol</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DnB.Shany.BusinessRules.RulesFinancial\DnB.Shany.BusinessRules.RulesFinancial.rulep">
+      <Project>{79670952-4BAF-42AD-83A7-5D1CA96ACA4F}</Project>
+      <Name>DnB.Shany.BusinessRules.RulesFinancial</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DnB.Shany.BusinessRules.RulesGuardian\DnB.Shany.BusinessRules.RulesGuardian.rulep">
+      <Project>{BD161858-4C25-4570-A9A2-145080CB3DD3}</Project>
+      <Name>DnB.Shany.BusinessRules.RulesGuardian</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DnB.Shany.BusinessRules.RulesTurnovers\DnB.Shany.BusinessRules.RulesTurnovers.rulep">
+      <Project>{6131A8C5-A6AC-41D2-A4E1-8BB8A43A533E}</Project>
+      <Name>DnB.Shany.BusinessRules.RulesTurnovers</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DnB.Shany.BusinessRules.Rules\DnB.Shany.BusinessRules.Rules.rulep">
+      <Project>{359F6BFB-8B01-4EF3-B68E-7F1BB97BCB01}</Project>
+      <Name>DnB.Shany.BusinessRules.Rules</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <ProjectExtensions>
+    <VisualStudio>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>

@@ -1,0 +1,937 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.Rules.Address</brprop:Package>
+    <brprop:LastModificationAuthor>adiy</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2011-01-09T16:58:38.4254386Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2010-06-08T14:47:31.7421284Z</brprop:CreationDate>
+    <brprop:Author>annas</brprop:Author>
+    <brprop:Name>LeadingAddress</brprop:Name>
+    <brprop:Uuid>292b26a3-f4a2-41be-9f81-b0b650c03cde</brprop:Uuid>
+  </Properties>
+  <Body>
+    <Properties>
+      <Property Name="Check.Gap">false</Property>
+    </Properties>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C12">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[(is address the after of the company before after entity pair contains category the PickList Key for entityType "Address" and field "Category" when the Value of the field is "מגנ\"א" for current year check false) is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[(is address the after of the company before after entity pair contains category the PickList Key for entityType "Address" and field "Category" when the Value of the field is "מתפעל" and type the PickList Key for entityType "Address" and field "AddressType" when the Value of the field is "ראשי" for current year check false) is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[(is address the after of the company before after entity pair contains category the PickList Key for entityType "Address" and field "Category" when the Value of the field is "מתפעל" and type the PickList Key for entityType "Address" and field "AddressType" when the Value of the field is "ראשי" for current year check true) is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[(is address the after of the company before after entity pair contains category the PickList Key for entityType "Address" and field "Category" when the Value of the field is "מוצלב חישובי" for current year check false) is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C5">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[( is address the after of the company before after entity pair contains category the PickList Key for entityType "Address" and field "Category" when the Value of the field is "מוצלב חישובי" for current year check true ) is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C6">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[( is address the after of the company before after entity pair contains category the PickList Key for entityType "Address" and field "Category" when the Value of the field is "רשמים" for current year check false ) is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C7">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[( is address the after of the company before after entity pair contains category the PickList Key for entityType "Address" and field "Category" when the Value of the field is "רשמים" for current year check true ) is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C8">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[( is address the after of the company before after entity pair contains category the PickList Key for entityType "Address" and field "Category" when the Value of the field is "מרובה" for current year check false ) is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C9">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[( is address the after of the company before after entity pair contains category the PickList Key for entityType "Address" and field "Category" when the Value of the field is "מרובה" for current year check true ) is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C10">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[( is address the after of the company before after entity pair contains category the PickList Key for entityType "Address" and field "Category" when the Value of the field is "יחיד" for current year check false ) is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C11">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[( is address the after of the company before after entity pair contains category the PickList Key for entityType "Address" and field "Category" when the Value of the field is "יחיד" for current year check true ) is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[set company the after of the company before after entity pair address main according category the PickList Key for entityType "Address" and field "Category" when the Value of the field is <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set company the after of the company before after entity pair address main according category the PickList Key for entityType "Address" and field "Category" when the Value of the field is <a string> and type the PickList Key for entityType "Address" and field "Type" when the Value of the field is <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A3">
+          <ExpressionDefinition>
+            <Text><![CDATA[set Teststr to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C12">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C1">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <ActionSet>
+                <Action DefId="A2">
+                  <Expression>
+                    <Param><![CDATA["מגנ\"א"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A3">
+                  <Expression>
+                    <Param><![CDATA["1"]]></Param>
+                  </Expression>
+                </Action>
+              </ActionSet>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C2">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C3">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA["מתפעל"]]></Param>
+                            <Param><![CDATA["ראשי"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A3">
+                          <Expression>
+                            <Param><![CDATA["2"]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C2">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C3">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <Partition DefId="C8">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C10">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <ActionSet>
+                                        <Action DefId="A1">
+                                          <Expression>
+                                            <Param><![CDATA["מתפעל"]]></Param>
+                                            <Param><![CDATA["ראשי"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                        <Action DefId="A3">
+                                          <Expression>
+                                            <Param><![CDATA["3"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C2">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C3">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <Partition DefId="C5">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <ActionSet>
+                                <Action DefId="A2">
+                                  <Expression>
+                                    <Param><![CDATA["מוצלב חישובי"]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A3">
+                                  <Expression>
+                                    <Param><![CDATA["4"]]></Param>
+                                  </Expression>
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C2">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C3">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <Partition DefId="C5">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <Partition DefId="C6">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C7">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <ActionSet>
+                                        <Action DefId="A2">
+                                          <Expression>
+                                            <Param><![CDATA["רשמים"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                        <Action DefId="A3">
+                                          <Expression>
+                                            <Param><![CDATA["5"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C2">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C3">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <Partition DefId="C5">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <Partition DefId="C6">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C7">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <ActionSet>
+                                        <Action DefId="A3">
+                                          <Expression>
+                                            <Param><![CDATA["6"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C2">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C3">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A2">
+                                      <Expression>
+                                        <Param><![CDATA["רשמים"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                    <Action DefId="A3">
+                                      <Expression>
+                                        <Param><![CDATA["7"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C2">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C3">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A3">
+                                      <Expression>
+                                        <Param><![CDATA["8"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C2">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C3">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <ActionSet>
+                                <Action DefId="A3">
+                                  <Expression>
+                                    <Param><![CDATA["9"]]></Param>
+                                  </Expression>
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C2">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C4">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C5">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA["מוצלב חישובי"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["10"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C2">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C4">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C5">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A2">
+                                      <Expression>
+                                        <Param><![CDATA["אשמים"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                    <Action DefId="A3">
+                                      <Expression>
+                                        <Param><![CDATA["11"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C2">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C4">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C5">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A3">
+                                      <Expression>
+                                        <Param><![CDATA["12"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C2">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C4">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C5">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <ActionSet>
+                                <Action DefId="A3">
+                                  <Expression>
+                                    <Param><![CDATA["13"]]></Param>
+                                  </Expression>
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C2">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C4">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <Partition DefId="C6">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <Partition DefId="C7">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <ActionSet>
+                                <Action DefId="A2">
+                                  <Expression>
+                                    <Param><![CDATA["רשמים"]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A3">
+                                  <Expression>
+                                    <Param><![CDATA["14"]]></Param>
+                                  </Expression>
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C2">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C4">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <Partition DefId="C6">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <Partition DefId="C7">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <ActionSet>
+                                <Action DefId="A3">
+                                  <Expression>
+                                    <Param><![CDATA["15"]]></Param>
+                                  </Expression>
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C2">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C4">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <Partition DefId="C6">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C8">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <ActionSet>
+                                <Action DefId="A2">
+                                  <Expression>
+                                    <Param><![CDATA["מרובה"]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A3">
+                                  <Expression>
+                                    <Param><![CDATA["16"]]></Param>
+                                  </Expression>
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C2">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C4">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <Partition DefId="C6">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C8">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <Partition DefId="C10">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A2">
+                                      <Expression>
+                                        <Param><![CDATA["יחיד"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                    <Action DefId="A3">
+                                      <Expression>
+                                        <Param><![CDATA["17"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[Set address main]]></Data>
+      <Data Name="Definitions(A1)[0]#HeaderText"><![CDATA[Category]]></Data>
+      <Data Name="Definitions(A1)[1]#HeaderText"><![CDATA[Type]]></Data>
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[Set address main]]></Data>
+      <Data Name="Definitions(A3)#HeaderText"><![CDATA[tester]]></Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[Is address with magna category exists]]></Data>
+      <Data Name="Definitions(C1)#Width">211</Data>
+      <Data Name="Definitions(C10)#HeaderText"><![CDATA[Is address with yahid category exists]]></Data>
+      <Data Name="Definitions(C11)#HeaderText"><![CDATA[Is address with yahid category up to date]]></Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[Is address with operator category and main type exists]]></Data>
+      <Data Name="Definitions(C2)#Width">292</Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[Is address with operator category and main type up to date]]></Data>
+      <Data Name="Definitions(C3)#Width">315</Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[Is address with muzlav hishuvi category exists]]></Data>
+      <Data Name="Definitions(C4)#Width">249</Data>
+      <Data Name="Definitions(C5)#HeaderText"><![CDATA[Is address with muzlav hishuvi category up to date]]></Data>
+      <Data Name="Definitions(C5)#Width">272</Data>
+      <Data Name="Definitions(C6)#HeaderText"><![CDATA[Is address with reshamim category exists]]></Data>
+      <Data Name="Definitions(C6)#Width">226</Data>
+      <Data Name="Definitions(C7)#HeaderText"><![CDATA[Is address with reshamim category up to date]]></Data>
+      <Data Name="Definitions(C8)#HeaderText"><![CDATA[Is address with merube category exists]]></Data>
+      <Data Name="Definitions(C9)#HeaderText"><![CDATA[Is address with merube category up to date]]></Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

@@ -1,0 +1,152 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Ruleflow xmlns="http://schemas.ilog.com/Rules/7.0/Ruleflow">
+  <Properties>
+    <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">128759bf-281c-412b-8b39-af9effbca794</Uuid>
+    <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.RulesMaxCredit.MaxCredit</Package>
+    <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">SpecialMaxCreditText</Name>
+    <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">motie</LastModificationAuthor>
+    <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2020-11-09T11:16:35.0136266Z</LastModificationDate>
+    <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-12-13T16:49:31.8793552Z</CreationDate>
+    <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">RanE</Author>
+  </Properties>
+  <Body>
+    <TaskList>
+      <StartTask Identifier="StartTask" />
+      <StopTask Identifier="StopTask" />
+      <RuleTask Identifier="Task SpecialMaxCreditText">
+        <RuleList>
+          <Rule Uuid="68c70d29-4588-4f11-905d-15a8104e7f0a" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="MaxCreditPhase1 task">
+        <RuleList>
+          <Rule Uuid="5cc191a5-8151-4128-89ff-bf75619d629a" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="MaxCreditPhase2 task">
+        <RuleList>
+          <Rule Uuid="902858a0-1323-4a4e-bf2c-35eda9cb974f" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="MaxCreditPhase3 task">
+        <RuleList>
+          <Rule Uuid="a54fffcd-5d35-4914-adb2-14092841fc0e" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="MaxCreditPhase15 task">
+        <RuleList>
+          <Rule Uuid="e370881f-e84e-4b33-8986-5d67fd7f430f" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Copy of MaxCreditPhase3 task">
+        <RuleList>
+          <Rule Uuid="16bc7cb0-90c8-4aca-8027-1871838eb470" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="ReturnChecksWithoutRefernceMaxCredit Task">
+        <RuleList>
+          <Rule Uuid="dff4fea5-8b15-4653-aabf-3c9668fadb28" />
+        </RuleList>
+      </RuleTask>
+    </TaskList>
+    <NodeList>
+      <TaskNode Task="StartTask" Identifier="startTaskNode1" />
+      <TaskNode Task="StopTask" Identifier="stopTaskNode1" />
+      <TaskNode Task="Task SpecialMaxCreditText" Identifier="ruleTaskNode1" />
+      <TaskNode Task="MaxCreditPhase1 task" Identifier="ruleTaskNode2" />
+      <TaskNode Task="MaxCreditPhase2 task" Identifier="ruleTaskNode3" />
+      <TaskNode Task="MaxCreditPhase3 task" Identifier="ruleTaskNode4" />
+      <TaskNode Task="MaxCreditPhase15 task" Identifier="ruleTaskNode5" />
+      <TaskNode Task="Copy of MaxCreditPhase3 task" Identifier="ruleTaskNode6" />
+      <TaskNode Task="ReturnChecksWithoutRefernceMaxCredit Task" Identifier="ruleTaskNode7" />
+    </NodeList>
+    <TransitionList>
+      <Transition Identifier="transition2" Source="startTaskNode1" Target="ruleTaskNode1" />
+      <Transition Identifier="transition4" Source="ruleTaskNode1" Target="ruleTaskNode2" />
+      <Transition Identifier="transition7" Source="ruleTaskNode2" Target="ruleTaskNode5" />
+      <Transition Identifier="transition6" Source="ruleTaskNode3" Target="ruleTaskNode4" />
+      <Transition Identifier="transition8" Source="ruleTaskNode4" Target="ruleTaskNode6" />
+      <Transition Identifier="transition9" Source="ruleTaskNode5" Target="ruleTaskNode3" />
+      <Transition Identifier="transition10" Source="ruleTaskNode7" Target="stopTaskNode1" />
+      <Transition Identifier="transition11" Source="ruleTaskNode6" Target="ruleTaskNode7" />
+    </TransitionList>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="ruleTaskNode1#Rectangle">-168,112,110,68.20702</Data>
+      <Data Name="ruleTaskNode1#TaskAnchors">{{boundsAnchor2;1.362392E-07,0.001551624;Top};{boundsAnchor3;6.811959E-08,0.001449224;Bottom}}</Data>
+      <Data Name="ruleTaskNode1#TaskName"><![CDATA[Task SpecialMaxCreditText]]></Data>
+      <Data Name="ruleTaskNode1#ZOrder">3</Data>
+      <Data Name="ruleTaskNode2#Rectangle">-168,216,110,54.92968</Data>
+      <Data Name="ruleTaskNode2#TaskAnchors">{{boundsAnchor5;-8.467265E-05,0.0008775147;Top};{boundsAnchor6;-8.467265E-05,0.0001236766;Bottom}}</Data>
+      <Data Name="ruleTaskNode2#TaskName"><![CDATA[MaxCreditPhase1 task]]></Data>
+      <Data Name="ruleTaskNode2#ZOrder">5</Data>
+      <Data Name="ruleTaskNode3#Rectangle">-168,416,110,54.92968</Data>
+      <Data Name="ruleTaskNode3#TaskAnchors">{{boundsAnchor7;-8.467265E-05,0.0008780501;Top};{boundsAnchor8;-8.467265E-05,0.000124212;Bottom}}</Data>
+      <Data Name="ruleTaskNode3#TaskName"><![CDATA[MaxCreditPhase2 task]]></Data>
+      <Data Name="ruleTaskNode3#ZOrder">7</Data>
+      <Data Name="ruleTaskNode4#Rectangle">-168,504,110,54.92968</Data>
+      <Data Name="ruleTaskNode4#TaskAnchors">{{boundsAnchor9;-8.460453E-05,0.0008785861;Top};{boundsAnchor10;-8.460447E-05,0.0001252827;Bottom}}</Data>
+      <Data Name="ruleTaskNode4#TaskName"><![CDATA[MaxCreditPhase3 task]]></Data>
+      <Data Name="ruleTaskNode4#ZOrder">9</Data>
+      <Data Name="ruleTaskNode5#Rectangle">-168,312,110,54.92968</Data>
+      <Data Name="ruleTaskNode5#TaskAnchors">{{boundsAnchor11;-8.467265E-05,0.0008780501;Top};{boundsAnchor12;-8.467265E-05,0.000124212;Bottom}}</Data>
+      <Data Name="ruleTaskNode5#TaskName"><![CDATA[MaxCreditPhase15 task]]></Data>
+      <Data Name="ruleTaskNode5#ZOrder">12</Data>
+      <Data Name="ruleTaskNode6#Rectangle">-152,608,110,68.20703</Data>
+      <Data Name="ruleTaskNode6#TaskAnchors">{{boundsAnchor13;-8.460453E-05,0.000878586;Top};{boundsAnchor14;2.043588E-07,0.001449547;Bottom};{boundsAnchor15;2.224988E-07,0.001550757;Top};{boundsAnchor19;-0.1670414,0.001449224;Bottom}}</Data>
+      <Data Name="ruleTaskNode6#TaskName"><![CDATA[Copy of MaxCreditPhase3 task]]></Data>
+      <Data Name="ruleTaskNode6#ZOrder">13</Data>
+      <Data Name="ruleTaskNode7#Rectangle">-152,704,110,81.48438</Data>
+      <Data Name="ruleTaskNode7#TaskAnchors">{{boundsAnchor16;-0.0001241139,0.0003098988;Top};{boundsAnchor17;-0.0001241139,0.0006924075;Bottom};{boundsAnchor18;0.0001370907,0.0005015879;Left}}</Data>
+      <Data Name="ruleTaskNode7#TaskName"><![CDATA[ReturnChecksWithoutRefernceMaxCredit Task]]></Data>
+      <Data Name="ruleTaskNode7#ZOrder">15</Data>
+      <Data Name="startTaskNode1#Rectangle">-128,24,32,32</Data>
+      <Data Name="startTaskNode1#TaskAnchors">{{boundsAnchor1;-0.0001642574,0.0005951812;Bottom}}</Data>
+      <Data Name="startTaskNode1#ZOrder">0</Data>
+      <Data Name="stopTaskNode1#Rectangle">-112,880,32,32</Data>
+      <Data Name="stopTaskNode1#TaskAnchors">{{boundsAnchor4;0,0;Top}}</Data>
+      <Data Name="stopTaskNode1#ZOrder">1</Data>
+      <Data Name="transition10#EndAnchorName"><![CDATA[boundsAnchor4]]></Data>
+      <Data Name="transition10#LinkPoints">{-97.00002,786.5417;-97.00002,833.25;-96,833.25;-96,880}</Data>
+      <Data Name="transition10#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition10#StartAnchorName"><![CDATA[boundsAnchor17]]></Data>
+      <Data Name="transition10#ZOrder">14</Data>
+      <Data Name="transition11#EndAnchorName"><![CDATA[boundsAnchor16]]></Data>
+      <Data Name="transition11#LinkPoints">{-97.00001,677.3098;-97.00001,703.0417}</Data>
+      <Data Name="transition11#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition11#StartAnchorName"><![CDATA[boundsAnchor14]]></Data>
+      <Data Name="transition11#ZOrder">16</Data>
+      <Data Name="transition2#EndAnchorName"><![CDATA[boundsAnchor2]]></Data>
+      <Data Name="transition2#LinkPoints">{-112,57.02308;-112,84.01154;-113,84.01154;-113,111.1172}</Data>
+      <Data Name="transition2#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition2#StartAnchorName"><![CDATA[boundsAnchor1]]></Data>
+      <Data Name="transition2#ZOrder">2</Data>
+      <Data Name="transition4#EndAnchorName"><![CDATA[boundsAnchor5]]></Data>
+      <Data Name="transition4#LinkPoints">{-113,181.3099;-113,215.057}</Data>
+      <Data Name="transition4#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition4#StartAnchorName"><![CDATA[boundsAnchor3]]></Data>
+      <Data Name="transition4#ZOrder">4</Data>
+      <Data Name="transition6#EndAnchorName"><![CDATA[boundsAnchor9]]></Data>
+      <Data Name="transition6#LinkPoints">{-113,471.943;-113,503.057}</Data>
+      <Data Name="transition6#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition6#StartAnchorName"><![CDATA[boundsAnchor8]]></Data>
+      <Data Name="transition6#ZOrder">8</Data>
+      <Data Name="transition7#EndAnchorName"><![CDATA[boundsAnchor11]]></Data>
+      <Data Name="transition7#LinkPoints">{-113,271.943;-113,311.057}</Data>
+      <Data Name="transition7#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition7#StartAnchorName"><![CDATA[boundsAnchor6]]></Data>
+      <Data Name="transition7#ZOrder">6</Data>
+      <Data Name="transition8#EndAnchorName"><![CDATA[boundsAnchor15]]></Data>
+      <Data Name="transition8#LinkPoints">{-113,559.943;-113,583.4999;-97.00002,583.4999;-97.00001,607.1172}</Data>
+      <Data Name="transition8#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition8#StartAnchorName"><![CDATA[boundsAnchor10]]></Data>
+      <Data Name="transition8#ZOrder">10</Data>
+      <Data Name="transition9#EndAnchorName"><![CDATA[boundsAnchor7]]></Data>
+      <Data Name="transition9#LinkPoints">{-113,367.943;-113,415.057}</Data>
+      <Data Name="transition9#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition9#StartAnchorName"><![CDATA[boundsAnchor12]]></Data>
+      <Data Name="transition9#ZOrder">11</Data>
+    </ResourceSet>
+  </Resources>
+</Ruleflow>

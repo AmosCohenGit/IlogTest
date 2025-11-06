@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Ruleflow xmlns="http://schemas.ilog.com/Rules/7.0/Ruleflow">
+  <Properties>
+    <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">128759bf-281c-412b-8b39-af9effbca794</Uuid>
+    <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.RulesMaxCredit.MaxCredit</Package>
+    <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">SpecialMaxCreditText</Name>
+    <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">rane</LastModificationAuthor>
+    <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-01-25T19:06:25.6606737Z</LastModificationDate>
+    <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-12-13T16:49:31.8793552Z</CreationDate>
+    <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">RanE</Author>
+  </Properties>
+  <Body>
+    <TaskList>
+      <StartTask Identifier="StartTask" />
+      <StopTask Identifier="StopTask" />
+      <RuleTask Identifier="Task SpecialMaxCreditText">
+        <RuleList>
+          <Rule Uuid="f9ab8a6c-5e06-40ee-95b8-cce66b55d594" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Task 1">
+        <RuleList>
+          <Rule Uuid="5cc191a5-8151-4128-89ff-bf75619d629a" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Task 2">
+        <RuleList>
+          <Rule Uuid="902858a0-1323-4a4e-bf2c-35eda9cb974f" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="Task 3">
+        <RuleList>
+          <Rule Uuid="a54fffcd-5d35-4914-adb2-14092841fc0e" />
+        </RuleList>
+      </RuleTask>
+    </TaskList>
+    <NodeList>
+      <TaskNode Task="StartTask" Identifier="startTaskNode1" />
+      <TaskNode Task="StopTask" Identifier="stopTaskNode1" />
+      <TaskNode Task="Task SpecialMaxCreditText" Identifier="ruleTaskNode1" />
+      <TaskNode Task="Task 1" Identifier="ruleTaskNode2" />
+      <TaskNode Task="Task 2" Identifier="ruleTaskNode3" />
+      <TaskNode Task="Task 3" Identifier="ruleTaskNode4" />
+    </NodeList>
+    <TransitionList>
+      <Transition Identifier="transition2" Source="startTaskNode1" Target="ruleTaskNode1" />
+      <Transition Identifier="transition4" Source="ruleTaskNode1" Target="ruleTaskNode2" />
+      <Transition Identifier="transition7" Source="ruleTaskNode2" Target="ruleTaskNode3" />
+      <Transition Identifier="transition6" Source="ruleTaskNode3" Target="ruleTaskNode4" />
+      <Transition Identifier="transition8" Source="ruleTaskNode4" Target="stopTaskNode1" />
+    </TransitionList>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="ruleTaskNode1#Rectangle">-168,112,110,76.03709</Data>
+      <Data Name="ruleTaskNode1#TaskAnchors">{{boundsAnchor2;0,0;Top};{boundsAnchor3;0,0;Bottom}}</Data>
+      <Data Name="ruleTaskNode1#TaskName"><![CDATA[Task SpecialMaxCreditText]]></Data>
+      <Data Name="ruleTaskNode1#ZOrder">3</Data>
+      <Data Name="ruleTaskNode2#Rectangle">-168,240,110,51.13671</Data>
+      <Data Name="ruleTaskNode2#TaskAnchors">{{boundsAnchor5;0,0;Top};{boundsAnchor6;0,0;Bottom}}</Data>
+      <Data Name="ruleTaskNode2#TaskName"><![CDATA[Task 1]]></Data>
+      <Data Name="ruleTaskNode2#ZOrder">5</Data>
+      <Data Name="ruleTaskNode3#Rectangle">-168,352,110,51.13671</Data>
+      <Data Name="ruleTaskNode3#TaskAnchors">{{boundsAnchor7;0,0;Top};{boundsAnchor8;0,0;Bottom}}</Data>
+      <Data Name="ruleTaskNode3#TaskName"><![CDATA[Task 2]]></Data>
+      <Data Name="ruleTaskNode3#ZOrder">7</Data>
+      <Data Name="ruleTaskNode4#Rectangle">-168,464,110,51.13671</Data>
+      <Data Name="ruleTaskNode4#TaskAnchors">{{boundsAnchor9;0,0;Top};{boundsAnchor10;0,0;Bottom}}</Data>
+      <Data Name="ruleTaskNode4#TaskName"><![CDATA[Task 3]]></Data>
+      <Data Name="ruleTaskNode4#ZOrder">9</Data>
+      <Data Name="startTaskNode1#Rectangle">-128,24,32,32</Data>
+      <Data Name="startTaskNode1#TaskAnchors">{{boundsAnchor1;0,0;Bottom}}</Data>
+      <Data Name="startTaskNode1#ZOrder">0</Data>
+      <Data Name="stopTaskNode1#Rectangle">-128,600,32,32</Data>
+      <Data Name="stopTaskNode1#TaskAnchors">{{boundsAnchor4;0,0;Top}}</Data>
+      <Data Name="stopTaskNode1#ZOrder">1</Data>
+      <Data Name="transition2#EndAnchorName"><![CDATA[boundsAnchor2]]></Data>
+      <Data Name="transition2#LinkPoints">{-111.9944,57.00283;-112.987,111.0031}</Data>
+      <Data Name="transition2#LinkShapeType">Free</Data>
+      <Data Name="transition2#StartAnchorName"><![CDATA[boundsAnchor1]]></Data>
+      <Data Name="transition2#ZOrder">2</Data>
+      <Data Name="transition4#EndAnchorName"><![CDATA[boundsAnchor5]]></Data>
+      <Data Name="transition4#LinkPoints">{-112.987,189.0593;-112.9912,239.0013}</Data>
+      <Data Name="transition4#LinkShapeType">Free</Data>
+      <Data Name="transition4#StartAnchorName"><![CDATA[boundsAnchor3]]></Data>
+      <Data Name="transition4#ZOrder">4</Data>
+      <Data Name="transition6#EndAnchorName"><![CDATA[boundsAnchor9]]></Data>
+      <Data Name="transition6#LinkPoints">{-112.9912,404.1475;-112.9912,463.0012}</Data>
+      <Data Name="transition6#LinkShapeType">Free</Data>
+      <Data Name="transition6#StartAnchorName"><![CDATA[boundsAnchor8]]></Data>
+      <Data Name="transition6#ZOrder">8</Data>
+      <Data Name="transition7#EndAnchorName"><![CDATA[boundsAnchor7]]></Data>
+      <Data Name="transition7#LinkPoints">{-112.9912,292.1475;-112.9912,351.0012}</Data>
+      <Data Name="transition7#LinkShapeType">Free</Data>
+      <Data Name="transition7#StartAnchorName"><![CDATA[boundsAnchor6]]></Data>
+      <Data Name="transition7#ZOrder">6</Data>
+      <Data Name="transition8#EndAnchorName"><![CDATA[boundsAnchor4]]></Data>
+      <Data Name="transition8#LinkPoints">{-112.9912,516.1473;-112,600}</Data>
+      <Data Name="transition8#LinkShapeType">Free</Data>
+      <Data Name="transition8#StartAnchorName"><![CDATA[boundsAnchor10]]></Data>
+      <Data Name="transition8#ZOrder">10</Data>
+    </ResourceSet>
+  </Resources>
+</Ruleflow>

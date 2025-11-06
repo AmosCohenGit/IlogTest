@@ -1,0 +1,197 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 10.00
+# Visual Studio 2008
+Project("{B3C121A4-4E0A-41B6-933C-90CB9988B5EF}") = "DnB.Shany.BusinessRules.Validation", "DnB.Shany.BusinessRules.Validation\DnB.Shany.BusinessRules.Validation.rulep", "{C9D57B01-FA61-4874-8C84-BC4CCE55E72D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DnB.Shany.BusinessRules.ValidationLogic", "DnB.Shany.BusinessRules.ValidationLogic\DnB.Shany.BusinessRules.ValidationLogic.csproj", "{A5592A9D-568A-47FD-BA9A-CB1839744B9A}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Core", "Core", "{7A54D666-A304-4826-BB01-7602629B6D79}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Entities", "Entities", "{6EFB8094-BB01-4007-8462-E0ED28F7D576}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DnB.Shany.QueueManager.BusinessEntities", "..\DnB.Shany.QueueManager\DnB.Shany.QueueManager.BusinessEntities\DnB.Shany.QueueManager.BusinessEntities.csproj", "{D70DC67A-0212-45ED-9E29-20B5E816807B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DnB.Shany.Core.BusinessEntities", "..\Dnb.Shany.Core\DnB.Shany.Core.BusinessEntities\DnB.Shany.Core.BusinessEntities.csproj", "{25FE1B45-42A4-475C-AD05-EE62A70F9D7A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DnB.Shany.Application.BusinessEntities", "..\Dnb.Shany.Core\Dnb.Shany.Application.BusinessEntities\DnB.Shany.Application.BusinessEntities.csproj", "{F8707C6D-0FEE-42E4-8E93-20BC6EC9409F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DnB.Shany.BusinessRules.Entities", "DnB.Shany.BusinessRules.Entities\DnB.Shany.BusinessRules.Entities.csproj", "{7ADB4B26-A22B-4F5E-BB41-9A4691582253}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DnB.Shany.BusinessRules.Bom.Validation", "DnB.Shany.BusinessRules.Bom.Validation\DnB.Shany.BusinessRules.Bom.Validation.csproj", "{FCFF81A6-10BC-4D23-AF87-8189A482554F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DnB.Shany.Import.BusinessEntities", "..\DnB.Shany.Import\DnB.Shany.Import.BusinessEntities\DnB.Shany.Import.BusinessEntities.csproj", "{F27BD863-43EE-468F-8620-6772174CFC1E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DnB.Shany.Core.Metadata", "..\Dnb.Shany.Core\DnB.Shany.Core.Metadata\DnB.Shany.Core.Metadata.csproj", "{882B04BB-6A05-4979-8015-14E8F1FEA2D0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DnB.Shany.Data.Extentions", "..\Dnb.Shany.Core\DnB.Shany.Data.Extentions\DnB.Shany.Data.Extentions.csproj", "{12C5B705-CDFF-4745-88D2-E5EF740868A4}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|.NET = Debug|.NET
+		Debug|Any CPU = Debug|Any CPU
+		Debug|Mixed Platforms = Debug|Mixed Platforms
+		Release|.NET = Release|.NET
+		Release|Any CPU = Release|Any CPU
+		Release|Mixed Platforms = Release|Mixed Platforms
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C9D57B01-FA61-4874-8C84-BC4CCE55E72D}.Debug|.NET.ActiveCfg = Release|.NET
+		{C9D57B01-FA61-4874-8C84-BC4CCE55E72D}.Debug|Any CPU.ActiveCfg = Debug|.NET
+		{C9D57B01-FA61-4874-8C84-BC4CCE55E72D}.Debug|Mixed Platforms.ActiveCfg = Debug|.NET
+		{C9D57B01-FA61-4874-8C84-BC4CCE55E72D}.Debug|Mixed Platforms.Build.0 = Debug|.NET
+		{C9D57B01-FA61-4874-8C84-BC4CCE55E72D}.Release|.NET.ActiveCfg = Release|.NET
+		{C9D57B01-FA61-4874-8C84-BC4CCE55E72D}.Release|Any CPU.ActiveCfg = Release|.NET
+		{C9D57B01-FA61-4874-8C84-BC4CCE55E72D}.Release|Mixed Platforms.ActiveCfg = Release|.NET
+		{A5592A9D-568A-47FD-BA9A-CB1839744B9A}.Debug|.NET.ActiveCfg = Release|Any CPU
+		{A5592A9D-568A-47FD-BA9A-CB1839744B9A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A5592A9D-568A-47FD-BA9A-CB1839744B9A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A5592A9D-568A-47FD-BA9A-CB1839744B9A}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{A5592A9D-568A-47FD-BA9A-CB1839744B9A}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{A5592A9D-568A-47FD-BA9A-CB1839744B9A}.Release|.NET.ActiveCfg = Release|Any CPU
+		{A5592A9D-568A-47FD-BA9A-CB1839744B9A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A5592A9D-568A-47FD-BA9A-CB1839744B9A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A5592A9D-568A-47FD-BA9A-CB1839744B9A}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{A5592A9D-568A-47FD-BA9A-CB1839744B9A}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{D70DC67A-0212-45ED-9E29-20B5E816807B}.Debug|.NET.ActiveCfg = Release|Any CPU
+		{D70DC67A-0212-45ED-9E29-20B5E816807B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D70DC67A-0212-45ED-9E29-20B5E816807B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D70DC67A-0212-45ED-9E29-20B5E816807B}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{D70DC67A-0212-45ED-9E29-20B5E816807B}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{D70DC67A-0212-45ED-9E29-20B5E816807B}.Release|.NET.ActiveCfg = Release|Any CPU
+		{D70DC67A-0212-45ED-9E29-20B5E816807B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D70DC67A-0212-45ED-9E29-20B5E816807B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D70DC67A-0212-45ED-9E29-20B5E816807B}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{D70DC67A-0212-45ED-9E29-20B5E816807B}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{25FE1B45-42A4-475C-AD05-EE62A70F9D7A}.Debug|.NET.ActiveCfg = Release|Any CPU
+		{25FE1B45-42A4-475C-AD05-EE62A70F9D7A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{25FE1B45-42A4-475C-AD05-EE62A70F9D7A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{25FE1B45-42A4-475C-AD05-EE62A70F9D7A}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{25FE1B45-42A4-475C-AD05-EE62A70F9D7A}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{25FE1B45-42A4-475C-AD05-EE62A70F9D7A}.Release|.NET.ActiveCfg = Release|Any CPU
+		{25FE1B45-42A4-475C-AD05-EE62A70F9D7A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{25FE1B45-42A4-475C-AD05-EE62A70F9D7A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{25FE1B45-42A4-475C-AD05-EE62A70F9D7A}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{25FE1B45-42A4-475C-AD05-EE62A70F9D7A}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{F8707C6D-0FEE-42E4-8E93-20BC6EC9409F}.Debug|.NET.ActiveCfg = Release|Any CPU
+		{F8707C6D-0FEE-42E4-8E93-20BC6EC9409F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F8707C6D-0FEE-42E4-8E93-20BC6EC9409F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F8707C6D-0FEE-42E4-8E93-20BC6EC9409F}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{F8707C6D-0FEE-42E4-8E93-20BC6EC9409F}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{F8707C6D-0FEE-42E4-8E93-20BC6EC9409F}.Release|.NET.ActiveCfg = Release|Any CPU
+		{F8707C6D-0FEE-42E4-8E93-20BC6EC9409F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F8707C6D-0FEE-42E4-8E93-20BC6EC9409F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F8707C6D-0FEE-42E4-8E93-20BC6EC9409F}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{F8707C6D-0FEE-42E4-8E93-20BC6EC9409F}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{7ADB4B26-A22B-4F5E-BB41-9A4691582253}.Debug|.NET.ActiveCfg = Release|Any CPU
+		{7ADB4B26-A22B-4F5E-BB41-9A4691582253}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7ADB4B26-A22B-4F5E-BB41-9A4691582253}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7ADB4B26-A22B-4F5E-BB41-9A4691582253}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{7ADB4B26-A22B-4F5E-BB41-9A4691582253}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{7ADB4B26-A22B-4F5E-BB41-9A4691582253}.Release|.NET.ActiveCfg = Release|Any CPU
+		{7ADB4B26-A22B-4F5E-BB41-9A4691582253}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7ADB4B26-A22B-4F5E-BB41-9A4691582253}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7ADB4B26-A22B-4F5E-BB41-9A4691582253}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{7ADB4B26-A22B-4F5E-BB41-9A4691582253}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{FCFF81A6-10BC-4D23-AF87-8189A482554F}.Debug|.NET.ActiveCfg = Debug|Any CPU
+		{FCFF81A6-10BC-4D23-AF87-8189A482554F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FCFF81A6-10BC-4D23-AF87-8189A482554F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FCFF81A6-10BC-4D23-AF87-8189A482554F}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{FCFF81A6-10BC-4D23-AF87-8189A482554F}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{FCFF81A6-10BC-4D23-AF87-8189A482554F}.Release|.NET.ActiveCfg = Release|Any CPU
+		{FCFF81A6-10BC-4D23-AF87-8189A482554F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FCFF81A6-10BC-4D23-AF87-8189A482554F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FCFF81A6-10BC-4D23-AF87-8189A482554F}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{FCFF81A6-10BC-4D23-AF87-8189A482554F}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{F27BD863-43EE-468F-8620-6772174CFC1E}.Debug|.NET.ActiveCfg = Debug|Any CPU
+		{F27BD863-43EE-468F-8620-6772174CFC1E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F27BD863-43EE-468F-8620-6772174CFC1E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F27BD863-43EE-468F-8620-6772174CFC1E}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{F27BD863-43EE-468F-8620-6772174CFC1E}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{F27BD863-43EE-468F-8620-6772174CFC1E}.Release|.NET.ActiveCfg = Release|Any CPU
+		{F27BD863-43EE-468F-8620-6772174CFC1E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F27BD863-43EE-468F-8620-6772174CFC1E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F27BD863-43EE-468F-8620-6772174CFC1E}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{F27BD863-43EE-468F-8620-6772174CFC1E}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{882B04BB-6A05-4979-8015-14E8F1FEA2D0}.Debug|.NET.ActiveCfg = Debug|Any CPU
+		{882B04BB-6A05-4979-8015-14E8F1FEA2D0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{882B04BB-6A05-4979-8015-14E8F1FEA2D0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{882B04BB-6A05-4979-8015-14E8F1FEA2D0}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{882B04BB-6A05-4979-8015-14E8F1FEA2D0}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{882B04BB-6A05-4979-8015-14E8F1FEA2D0}.Release|.NET.ActiveCfg = Release|Any CPU
+		{882B04BB-6A05-4979-8015-14E8F1FEA2D0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{882B04BB-6A05-4979-8015-14E8F1FEA2D0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{882B04BB-6A05-4979-8015-14E8F1FEA2D0}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{882B04BB-6A05-4979-8015-14E8F1FEA2D0}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{12C5B705-CDFF-4745-88D2-E5EF740868A4}.Debug|.NET.ActiveCfg = Debug|Any CPU
+		{12C5B705-CDFF-4745-88D2-E5EF740868A4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{12C5B705-CDFF-4745-88D2-E5EF740868A4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{12C5B705-CDFF-4745-88D2-E5EF740868A4}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{12C5B705-CDFF-4745-88D2-E5EF740868A4}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{12C5B705-CDFF-4745-88D2-E5EF740868A4}.Release|.NET.ActiveCfg = Release|Any CPU
+		{12C5B705-CDFF-4745-88D2-E5EF740868A4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{12C5B705-CDFF-4745-88D2-E5EF740868A4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{12C5B705-CDFF-4745-88D2-E5EF740868A4}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{12C5B705-CDFF-4745-88D2-E5EF740868A4}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{A5592A9D-568A-47FD-BA9A-CB1839744B9A} = {7A54D666-A304-4826-BB01-7602629B6D79}
+		{C9D57B01-FA61-4874-8C84-BC4CCE55E72D} = {7A54D666-A304-4826-BB01-7602629B6D79}
+		{FCFF81A6-10BC-4D23-AF87-8189A482554F} = {7A54D666-A304-4826-BB01-7602629B6D79}
+		{882B04BB-6A05-4979-8015-14E8F1FEA2D0} = {7A54D666-A304-4826-BB01-7602629B6D79}
+		{12C5B705-CDFF-4745-88D2-E5EF740868A4} = {7A54D666-A304-4826-BB01-7602629B6D79}
+		{D70DC67A-0212-45ED-9E29-20B5E816807B} = {6EFB8094-BB01-4007-8462-E0ED28F7D576}
+		{25FE1B45-42A4-475C-AD05-EE62A70F9D7A} = {6EFB8094-BB01-4007-8462-E0ED28F7D576}
+		{F8707C6D-0FEE-42E4-8E93-20BC6EC9409F} = {6EFB8094-BB01-4007-8462-E0ED28F7D576}
+		{7ADB4B26-A22B-4F5E-BB41-9A4691582253} = {6EFB8094-BB01-4007-8462-E0ED28F7D576}
+		{F27BD863-43EE-468F-8620-6772174CFC1E} = {6EFB8094-BB01-4007-8462-E0ED28F7D576}
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 11
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = http://dnbtfs:8080/
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = DnB.Shany.BusinessRules.Validation\\DnB.Shany.BusinessRules.Validation.rulep
+		SccProjectTopLevelParentUniqueName1 = DnB.Shany.BusinessRulesBase.sln
+		SccProjectName1 = DnB.Shany.BusinessRules.Validation
+		SccLocalPath1 = DnB.Shany.BusinessRules.Validation
+		SccProjectUniqueName2 = DnB.Shany.BusinessRules.ValidationLogic\\DnB.Shany.BusinessRules.ValidationLogic.csproj
+		SccProjectTopLevelParentUniqueName2 = DnB.Shany.BusinessRulesBase.sln
+		SccProjectName2 = DnB.Shany.BusinessRules.ValidationLogic
+		SccLocalPath2 = DnB.Shany.BusinessRules.ValidationLogic
+		SccProjectUniqueName3 = ..\\DnB.Shany.QueueManager\\DnB.Shany.QueueManager.BusinessEntities\\DnB.Shany.QueueManager.BusinessEntities.csproj
+		SccProjectTopLevelParentUniqueName3 = DnB.Shany.BusinessRulesBase.sln
+		SccProjectName3 = ../DnB.Shany.QueueManager/DnB.Shany.QueueManager.BusinessEntities
+		SccLocalPath3 = ..\\DnB.Shany.QueueManager\\DnB.Shany.QueueManager.BusinessEntities
+		SccProjectUniqueName4 = ..\\Dnb.Shany.Core\\DnB.Shany.Core.BusinessEntities\\DnB.Shany.Core.BusinessEntities.csproj
+		SccProjectTopLevelParentUniqueName4 = DnB.Shany.BusinessRulesBase.sln
+		SccProjectName4 = ../Dnb.Shany.Core/DnB.Shany.Core.BusinessEntities
+		SccLocalPath4 = ..\\Dnb.Shany.Core\\DnB.Shany.Core.BusinessEntities
+		SccProjectUniqueName5 = ..\\Dnb.Shany.Core\\Dnb.Shany.Application.BusinessEntities\\DnB.Shany.Application.BusinessEntities.csproj
+		SccProjectTopLevelParentUniqueName5 = DnB.Shany.BusinessRulesBase.sln
+		SccProjectName5 = ../Dnb.Shany.Core/Dnb.Shany.Application.BusinessEntities
+		SccLocalPath5 = ..\\Dnb.Shany.Core\\Dnb.Shany.Application.BusinessEntities
+		SccProjectUniqueName6 = DnB.Shany.BusinessRules.Entities\\DnB.Shany.BusinessRules.Entities.csproj
+		SccProjectTopLevelParentUniqueName6 = DnB.Shany.BusinessRulesBase.sln
+		SccProjectName6 = DnB.Shany.BusinessRules.Entities
+		SccLocalPath6 = DnB.Shany.BusinessRules.Entities
+		SccProjectUniqueName7 = DnB.Shany.BusinessRules.Bom.Validation\\DnB.Shany.BusinessRules.Bom.Validation.csproj
+		SccProjectTopLevelParentUniqueName7 = DnB.Shany.BusinessRulesBase.sln
+		SccProjectName7 = DnB.Shany.BusinessRules.Bom.Validation
+		SccLocalPath7 = DnB.Shany.BusinessRules.Bom.Validation
+		SccProjectUniqueName8 = ..\\DnB.Shany.Import\\DnB.Shany.Import.BusinessEntities\\DnB.Shany.Import.BusinessEntities.csproj
+		SccProjectTopLevelParentUniqueName8 = DnB.Shany.BusinessRulesBase.sln
+		SccProjectName8 = ../DnB.Shany.Import/DnB.Shany.Import.BusinessEntities
+		SccLocalPath8 = ..\\DnB.Shany.Import\\DnB.Shany.Import.BusinessEntities
+		SccProjectUniqueName9 = ..\\Dnb.Shany.Core\\DnB.Shany.Core.Metadata\\DnB.Shany.Core.Metadata.csproj
+		SccProjectTopLevelParentUniqueName9 = DnB.Shany.BusinessRulesBase.sln
+		SccProjectName9 = ../Dnb.Shany.Core/DnB.Shany.Core.Metadata
+		SccLocalPath9 = ..\\Dnb.Shany.Core\\DnB.Shany.Core.Metadata
+		SccProjectUniqueName10 = ..\\Dnb.Shany.Core\\DnB.Shany.Data.Extentions\\DnB.Shany.Data.Extentions.csproj
+		SccProjectTopLevelParentUniqueName10 = DnB.Shany.BusinessRulesBase.sln
+		SccProjectName10 = ../Dnb.Shany.Core/DnB.Shany.Data.Extentions
+		SccLocalPath10 = ..\\Dnb.Shany.Core\\DnB.Shany.Data.Extentions
+	EndGlobalSection
+EndGlobal

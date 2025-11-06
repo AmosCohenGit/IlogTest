@@ -1,0 +1,2214 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.RulesMaxCredit.MaxCredit</brprop:Package>
+    <brprop:LastModificationAuthor>adiy</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2012-07-29T10:32:17.5542276Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2010-12-13T16:49:09.821238Z</brprop:CreationDate>
+    <brprop:Author>RanE</brprop:Author>
+    <brprop:Name>SpecialMaxCreditText</brprop:Name>
+    <brprop:Uuid>f9ab8a6c-5e06-40ee-95b8-cce66b55d594</brprop:Uuid>
+    <Locale xmlns="http://schemas.ilog.com/Rules/1.1/Properties">en_US</Locale>
+  </Properties>
+  <Body>
+    <Properties>
+      <Property Name="Check.Gap">false</Property>
+      <Property Name="Check.Overlap">false</Property>
+    </Properties>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company score is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company is company type defined is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C12">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company score is final rank defined is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C14">
+          <ExpressionDefinition>
+            <Text><![CDATA[(the company is is branch is <a boolean>
+and the company is branch type defined is <a boolean>
+and (the branch type of the company is the PickList Key for entityType "Company" and field "BranchType" when the Value of the field is <a string>)is <a boolean>
+) is true]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C9">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the score status of the company is the PickList Key for entityType "Company" and field "ScoreStatus" when the Value of the field is <a string>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C19">
+          <ExpressionDefinition>
+            <Text><![CDATA[the company score is sic4 activity type defined is true and the sic4 activity type of the company score is between <min> and <max>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C10">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company type of the company is the PickList Key for entityType "Company" and field "CompanyType" when the Value of the field is <a string>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company is company sub type defined is true and the company sub type of the company is one of <objects>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C18">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company is company sub type defined is true and the company sub type of the company is not the PickList Key for entityType "Company" and field "CompanySubType" when the Value of the field is "ישות" is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C15">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company is trade in stock market defined is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C7">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company is trade in stock market defined is true and the trade in stock market of the company is the PickList Key for entityType "Company" and field "TradeInStockMarket" when the Value of the field is "כן" is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C13">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company is inquiry status defined is true and the inquiry status of the company is one of { the PickList Key for entityType "Company" and field "InquiryStatus" when the Value of the field is "פעילה תחת מפרק" , the PickList Key for entityType "Company" and field "InquiryStatus" when the Value of the field is "פעילה בכינוס נכסים"} is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C5">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[(the company score is final rank defined is true and the final rank of the company score is  <an object>) is  <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C16">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company score is auto rank defined is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C11">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company score is auto rank defined is true and the auto rank of the company score is the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "4" is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C6">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the main status of the company is one of <objects>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C17">
+          <ExpressionDefinition>
+            <Text><![CDATA[the company is inquiry status defined is true and the inquiry status of the company is one of { the PickList Key for entityType "Company" and field "InquiryStatus" when the Value of the field is "לא פעיל"} is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C8">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company is guardian status defined is true and the guardian status of the company is one of <objects>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A3">
+          <ExpressionDefinition>
+            <Text><![CDATA[set Teststr to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the is special entity of the after of the max credit before after entity pair to <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the is bad staus of the after of the max credit before after entity pair to <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A6">
+          <ExpressionDefinition>
+            <Text><![CDATA[SetNewTemplate (  NewsItemCreationParameters , <a string> )]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C1">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C12">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C14">
+                        <Condition>
+                          <Expression></Expression>
+                          <Partition DefId="C9">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA["לא פעיל"]]></Param>
+                              </Expression>
+                              <Partition DefId="C10">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA["חברה"]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C4">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[{the PickList Key for entityType "Company" and field "CompanySubType" when the Value of the field is "חברה ציבורית",the PickList Key for entityType "Company" and field "CompanySubType" when the Value of the field is "חברה פרטית" }]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C15">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C7">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[false]]></Param>
+                                              </Expression>
+                                              <Partition DefId="C5">
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "NQ"]]></Param>
+                                                    <Param><![CDATA[false]]></Param>
+                                                  </Expression>
+                                                  <ActionSet>
+                                                    <Action DefId="A3">
+                                                      <Expression>
+                                                        <Param><![CDATA["1"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A1">
+                                                      <Expression>
+                                                        <Param><![CDATA[true]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A2">
+                                                      <Expression>
+                                                        <Param><![CDATA[false]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A6">
+                                                      <Expression>
+                                                        <Param><![CDATA["CashORguaranteesCompanyType"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                  </ActionSet>
+                                                </Condition>
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "NQ"]]></Param>
+                                                    <Param><![CDATA[true]]></Param>
+                                                  </Expression>
+                                                  <Partition DefId="C6">
+                                                    <Condition>
+                                                      <Expression />
+                                                      <Partition DefId="C17">
+                                                        <Condition>
+                                                          <Expression>
+                                                            <Param><![CDATA[true]]></Param>
+                                                          </Expression>
+                                                          <ActionSet>
+                                                            <Action DefId="A3">
+                                                              <Expression>
+                                                                <Param><![CDATA["54"]]></Param>
+                                                              </Expression>
+                                                            </Action>
+                                                            <Action DefId="A1">
+                                                              <Expression>
+                                                                <Param><![CDATA[true]]></Param>
+                                                              </Expression>
+                                                            </Action>
+                                                            <Action DefId="A2">
+                                                              <Expression>
+                                                                <Param><![CDATA[false]]></Param>
+                                                              </Expression>
+                                                            </Action>
+                                                            <Action DefId="A6">
+                                                              <Expression>
+                                                                <Param><![CDATA["NonCommercialInquiryStatus"]]></Param>
+                                                              </Expression>
+                                                            </Action>
+                                                          </ActionSet>
+                                                        </Condition>
+                                                        <Condition>
+                                                          <Expression />
+                                                          <Partition DefId="C8">
+                                                            <Condition>
+                                                              <Expression>
+                                                                <Param><![CDATA[{the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בפירוק" , the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בכינוס נכסים" }]]></Param>
+                                                              </Expression>
+                                                              <ActionSet>
+                                                                <Action DefId="A3">
+                                                                  <Expression>
+                                                                    <Param><![CDATA["41"]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                                <Action DefId="A1">
+                                                                  <Expression>
+                                                                    <Param><![CDATA[true]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                                <Action DefId="A2">
+                                                                  <Expression>
+                                                                    <Param><![CDATA[false]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                                <Action DefId="A6">
+                                                                  <Expression>
+                                                                    <Param><![CDATA["NonCommercialGuardianStatus"]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                              </ActionSet>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                      </Partition>
+                                                    </Condition>
+                                                    <Condition>
+                                                      <Expression />
+                                                      <ActionSet>
+                                                        <Action DefId="A3">
+                                                          <Expression>
+                                                            <Param><![CDATA["2"]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A1">
+                                                          <Expression>
+                                                            <Param><![CDATA[true]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A2">
+                                                          <Expression>
+                                                            <Param><![CDATA[false]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A6">
+                                                          <Expression>
+                                                            <Param><![CDATA["NonCommercialCompanyType"]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                      </ActionSet>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <Partition DefId="C5">
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "NQ"]]></Param>
+                                                    <Param><![CDATA[false]]></Param>
+                                                  </Expression>
+                                                  <ActionSet>
+                                                    <Action DefId="A3">
+                                                      <Expression>
+                                                        <Param><![CDATA["4"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A1">
+                                                      <Expression>
+                                                        <Param><![CDATA[true]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A2">
+                                                      <Expression>
+                                                        <Param><![CDATA[false]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A6">
+                                                      <Expression>
+                                                        <Param><![CDATA["CashORguaranteesCompanyType"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                  </ActionSet>
+                                                </Condition>
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "NQ"]]></Param>
+                                                    <Param><![CDATA[true]]></Param>
+                                                  </Expression>
+                                                  <Partition DefId="C6">
+                                                    <Condition>
+                                                      <Expression />
+                                                      <Partition DefId="C17">
+                                                        <Condition>
+                                                          <Expression>
+                                                            <Param><![CDATA[true]]></Param>
+                                                          </Expression>
+                                                          <ActionSet>
+                                                            <Action DefId="A3">
+                                                              <Expression>
+                                                                <Param><![CDATA["55"]]></Param>
+                                                              </Expression>
+                                                            </Action>
+                                                            <Action DefId="A1">
+                                                              <Expression>
+                                                                <Param><![CDATA[true]]></Param>
+                                                              </Expression>
+                                                            </Action>
+                                                            <Action DefId="A2">
+                                                              <Expression>
+                                                                <Param><![CDATA[false]]></Param>
+                                                              </Expression>
+                                                            </Action>
+                                                            <Action DefId="A6">
+                                                              <Expression>
+                                                                <Param><![CDATA["NonCommercialInquiryStatus"]]></Param>
+                                                              </Expression>
+                                                            </Action>
+                                                          </ActionSet>
+                                                        </Condition>
+                                                        <Condition>
+                                                          <Expression />
+                                                          <Partition DefId="C8">
+                                                            <Condition>
+                                                              <Expression>
+                                                                <Param><![CDATA[{the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בפירוק" , the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בכינוס נכסים" }]]></Param>
+                                                              </Expression>
+                                                              <ActionSet>
+                                                                <Action DefId="A3">
+                                                                  <Expression>
+                                                                    <Param><![CDATA["42"]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                                <Action DefId="A1">
+                                                                  <Expression>
+                                                                    <Param><![CDATA[true]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                                <Action DefId="A2">
+                                                                  <Expression>
+                                                                    <Param><![CDATA[false]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                                <Action DefId="A6">
+                                                                  <Expression>
+                                                                    <Param><![CDATA["NonCommercialGuardianStatus"]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                              </ActionSet>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                      </Partition>
+                                                    </Condition>
+                                                    <Condition>
+                                                      <Expression />
+                                                      <Partition DefId="C8">
+                                                        <Condition>
+                                                          <Expression />
+                                                          <ActionSet>
+                                                            <Action DefId="A3">
+                                                              <Expression>
+                                                                <Param><![CDATA["5"]]></Param>
+                                                              </Expression>
+                                                            </Action>
+                                                            <Action DefId="A1">
+                                                              <Expression>
+                                                                <Param><![CDATA[true]]></Param>
+                                                              </Expression>
+                                                            </Action>
+                                                            <Action DefId="A2">
+                                                              <Expression>
+                                                                <Param><![CDATA[false]]></Param>
+                                                              </Expression>
+                                                            </Action>
+                                                            <Action DefId="A6">
+                                                              <Expression>
+                                                                <Param><![CDATA["NonCommercialCompanyType"]]></Param>
+                                                              </Expression>
+                                                            </Action>
+                                                          </ActionSet>
+                                                        </Condition>
+                                                      </Partition>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C5">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "NQ"]]></Param>
+                                                <Param><![CDATA[false]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A3">
+                                                  <Expression>
+                                                    <Param><![CDATA["46"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA[true]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA[false]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A6">
+                                                  <Expression>
+                                                    <Param><![CDATA["CashORguaranteesCompanyType"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "NQ"]]></Param>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <Partition DefId="C17">
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[true]]></Param>
+                                                  </Expression>
+                                                  <ActionSet>
+                                                    <Action DefId="A3">
+                                                      <Expression>
+                                                        <Param><![CDATA["56"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A1">
+                                                      <Expression>
+                                                        <Param><![CDATA[true]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A2">
+                                                      <Expression>
+                                                        <Param><![CDATA[false]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A6">
+                                                      <Expression>
+                                                        <Param><![CDATA["NonCommercialInquiryStatus"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                  </ActionSet>
+                                                </Condition>
+                                                <Condition>
+                                                  <Expression />
+                                                  <Partition DefId="C8">
+                                                    <Condition>
+                                                      <Expression>
+                                                        <Param><![CDATA[{the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בפירוק" , the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בכינוס נכסים" }]]></Param>
+                                                      </Expression>
+                                                      <ActionSet>
+                                                        <Action DefId="A3">
+                                                          <Expression>
+                                                            <Param><![CDATA["47"]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A1">
+                                                          <Expression>
+                                                            <Param><![CDATA[true]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A2">
+                                                          <Expression>
+                                                            <Param><![CDATA[false]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A6">
+                                                          <Expression>
+                                                            <Param><![CDATA["NonCommercialGuardianStatus"]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                      </ActionSet>
+                                                    </Condition>
+                                                    <Condition>
+                                                      <Expression />
+                                                      <ActionSet>
+                                                        <Action DefId="A3">
+                                                          <Expression>
+                                                            <Param><![CDATA["48"]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A1">
+                                                          <Expression>
+                                                            <Param><![CDATA[true]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A2">
+                                                          <Expression>
+                                                            <Param><![CDATA[false]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A6">
+                                                          <Expression>
+                                                            <Param><![CDATA["NonCommercialCompanyType"]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                      </ActionSet>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA["שותפות"]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C4">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[{ the PickList Key for entityType "Company" and field "CompanySubType" when the Value of the field is "שותפות כללית" , the PickList Key for entityType "Company" and field "CompanySubType" when the Value of the field is "שותפות רשומה",the PickList Key for entityType "Company" and field "CompanySubType" when the Value of the field is "שותפות מוגבלת" }]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C5">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "NQ"]]></Param>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C6">
+                                            <Condition>
+                                              <Expression />
+                                              <Partition DefId="C17">
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[true]]></Param>
+                                                  </Expression>
+                                                  <ActionSet>
+                                                    <Action DefId="A3">
+                                                      <Expression>
+                                                        <Param><![CDATA["57"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A1">
+                                                      <Expression>
+                                                        <Param><![CDATA[true]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A2">
+                                                      <Expression>
+                                                        <Param><![CDATA[false]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A6">
+                                                      <Expression>
+                                                        <Param><![CDATA["NonCommercialInquiryStatus"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                  </ActionSet>
+                                                </Condition>
+                                                <Condition>
+                                                  <Expression />
+                                                  <Partition DefId="C8">
+                                                    <Condition>
+                                                      <Expression>
+                                                        <Param><![CDATA[{the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בפירוק" , the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בכינוס נכסים" }]]></Param>
+                                                      </Expression>
+                                                      <ActionSet>
+                                                        <Action DefId="A3">
+                                                          <Expression>
+                                                            <Param><![CDATA["43"]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A1">
+                                                          <Expression>
+                                                            <Param><![CDATA[true]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A2">
+                                                          <Expression>
+                                                            <Param><![CDATA[false]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A6">
+                                                          <Expression>
+                                                            <Param><![CDATA["NonCommercialGuardianStatus"]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                      </ActionSet>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                            <Condition>
+                                              <Expression />
+                                              <ActionSet>
+                                                <Action DefId="A3">
+                                                  <Expression>
+                                                    <Param><![CDATA["8"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA[true]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA[false]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A6">
+                                                  <Expression>
+                                                    <Param><![CDATA["NonCommercialCompanyType"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "NQ"]]></Param>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A3">
+                                              <Expression>
+                                                <Param><![CDATA["9"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA[false]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A6">
+                                              <Expression>
+                                                <Param><![CDATA["CashORguaranteesCompanyType"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA["אגודה"]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C4">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[{the PickList Key for entityType "Company" and field "CompanySubType" when the Value of the field is "אגודה שיתופית" }]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C5">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "NQ"]]></Param>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C6">
+                                            <Condition>
+                                              <Expression />
+                                              <Partition DefId="C17">
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[true]]></Param>
+                                                  </Expression>
+                                                  <ActionSet>
+                                                    <Action DefId="A3">
+                                                      <Expression>
+                                                        <Param><![CDATA["58"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A1">
+                                                      <Expression>
+                                                        <Param><![CDATA[true]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A2">
+                                                      <Expression>
+                                                        <Param><![CDATA[false]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A6">
+                                                      <Expression>
+                                                        <Param><![CDATA["NonCommercialInquiryStatus"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                  </ActionSet>
+                                                </Condition>
+                                                <Condition>
+                                                  <Expression />
+                                                  <Partition DefId="C8">
+                                                    <Condition>
+                                                      <Expression>
+                                                        <Param><![CDATA[{the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בפירוק" , the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בכינוס נכסים" }]]></Param>
+                                                      </Expression>
+                                                      <ActionSet>
+                                                        <Action DefId="A3">
+                                                          <Expression>
+                                                            <Param><![CDATA["44"]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A1">
+                                                          <Expression>
+                                                            <Param><![CDATA[true]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A2">
+                                                          <Expression>
+                                                            <Param><![CDATA[false]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A6">
+                                                          <Expression>
+                                                            <Param><![CDATA["NonCommercialGuardianStatus"]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                      </ActionSet>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                            <Condition>
+                                              <Expression />
+                                              <ActionSet>
+                                                <Action DefId="A3">
+                                                  <Expression>
+                                                    <Param><![CDATA["11"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA[true]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA[false]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A6">
+                                                  <Expression>
+                                                    <Param><![CDATA["NonCommercialCompanyType"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "NQ"]]></Param>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A3">
+                                              <Expression>
+                                                <Param><![CDATA["12"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA[false]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A6">
+                                              <Expression>
+                                                <Param><![CDATA["CashORguaranteesCompanyType"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA["עמותה"]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C5">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "NQ"]]></Param>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C6">
+                                        <Condition>
+                                          <Expression />
+                                          <Partition DefId="C17">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A3">
+                                                  <Expression>
+                                                    <Param><![CDATA["59"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA[true]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA[false]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A6">
+                                                  <Expression>
+                                                    <Param><![CDATA["NonCommercialInquiryStatus"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                            <Condition>
+                                              <Expression />
+                                              <Partition DefId="C8">
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[{the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בפירוק" , the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בכינוס נכסים" }]]></Param>
+                                                  </Expression>
+                                                  <ActionSet>
+                                                    <Action DefId="A3">
+                                                      <Expression>
+                                                        <Param><![CDATA["45"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A1">
+                                                      <Expression>
+                                                        <Param><![CDATA[true]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A2">
+                                                      <Expression>
+                                                        <Param><![CDATA[false]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A6">
+                                                      <Expression>
+                                                        <Param><![CDATA["NonCommercialGuardianStatus"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                  </ActionSet>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression />
+                                          <ActionSet>
+                                            <Action DefId="A3">
+                                              <Expression>
+                                                <Param><![CDATA["14"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA[false]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A6">
+                                              <Expression>
+                                                <Param><![CDATA["NonCommercialCompanyType"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "NQ"]]></Param>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <ActionSet>
+                                        <Action DefId="A3">
+                                          <Expression>
+                                            <Param><![CDATA["15"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                        <Action DefId="A1">
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                        </Action>
+                                        <Action DefId="A2">
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                        </Action>
+                                        <Action DefId="A6">
+                                          <Expression>
+                                            <Param><![CDATA["CashORguaranteesCompanyType"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                            <Condition>
+                              <Expression />
+                              <Partition DefId="C19">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[1500]]></Param>
+                                    <Param><![CDATA[1699]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A3">
+                                      <Expression>
+                                        <Param><![CDATA["70"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                    <Action DefId="A1">
+                                      <Expression></Expression>
+                                    </Action>
+                                    <Action DefId="A2">
+                                      <Expression></Expression>
+                                    </Action>
+                                    <Action DefId="A6">
+                                      <Expression>
+                                        <Param><![CDATA["NotClassifiedForMaxCredit"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param />
+                                    <Param />
+                                  </Expression>
+                                  <Partition DefId="C10">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA["חברה"]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C4">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[{the PickList Key for entityType "Company" and field "CompanySubType" when the Value of the field is "חברה ציבורית",the PickList Key for entityType "Company" and field "CompanySubType" when the Value of the field is "חברה פרטית"}]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C15">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <Partition DefId="C7">
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[false]]></Param>
+                                                  </Expression>
+                                                  <Partition DefId="C13">
+                                                    <Condition>
+                                                      <Expression>
+                                                        <Param><![CDATA[true]]></Param>
+                                                      </Expression>
+                                                      <ActionSet>
+                                                        <Action DefId="A3">
+                                                          <Expression>
+                                                            <Param><![CDATA["34"]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A6">
+                                                          <Expression>
+                                                            <Param><![CDATA["CashORguaranteesCompanyType"]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                      </ActionSet>
+                                                    </Condition>
+                                                    <Condition>
+                                                      <Expression />
+                                                      <Partition DefId="C5">
+                                                        <Condition>
+                                                          <Expression>
+                                                            <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "NQ"]]></Param>
+                                                            <Param><![CDATA[true]]></Param>
+                                                          </Expression>
+                                                          <Partition DefId="C6">
+                                                            <Condition>
+                                                              <Expression>
+                                                                <Param><![CDATA[{ the PickList Key for entityType "Company" and field "MainStatus" when the Value of the field is "בכניסה למחיקה" , the PickList Key for entityType "Company" and field "MainStatus" when the Value of the field is "בתהליכי מחיקה" }]]></Param>
+                                                              </Expression>
+                                                              <ActionSet>
+                                                                <Action DefId="A3">
+                                                                  <Expression>
+                                                                    <Param><![CDATA["16"]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                                <Action DefId="A1">
+                                                                  <Expression>
+                                                                    <Param><![CDATA[true]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                                <Action DefId="A2">
+                                                                  <Expression>
+                                                                    <Param><![CDATA[true]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                                <Action DefId="A6">
+                                                                  <Expression>
+                                                                    <Param><![CDATA["NonCommercialCompanyType"]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                              </ActionSet>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                        <Condition>
+                                                          <Expression />
+                                                          <Partition DefId="C8">
+                                                            <Condition>
+                                                              <Expression>
+                                                                <Param><![CDATA[{ the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בפירוק" , the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בכינוס נכסים" }]]></Param>
+                                                              </Expression>
+                                                              <ActionSet>
+                                                                <Action DefId="A3">
+                                                                  <Expression>
+                                                                    <Param><![CDATA["17"]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                                <Action DefId="A1">
+                                                                  <Expression>
+                                                                    <Param><![CDATA[true]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                                <Action DefId="A2">
+                                                                  <Expression>
+                                                                    <Param><![CDATA[true]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                                <Action DefId="A6">
+                                                                  <Expression>
+                                                                    <Param><![CDATA["CashORguaranteesCompanyType"]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                              </ActionSet>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                      </Partition>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[true]]></Param>
+                                                  </Expression>
+                                                  <Partition DefId="C13">
+                                                    <Condition>
+                                                      <Expression>
+                                                        <Param><![CDATA[true]]></Param>
+                                                      </Expression>
+                                                      <ActionSet>
+                                                        <Action DefId="A3">
+                                                          <Expression>
+                                                            <Param><![CDATA["35"]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A6">
+                                                          <Expression>
+                                                            <Param><![CDATA["CashORguaranteesCompanyType"]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                      </ActionSet>
+                                                    </Condition>
+                                                    <Condition>
+                                                      <Expression />
+                                                      <Partition DefId="C5">
+                                                        <Condition>
+                                                          <Expression>
+                                                            <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "NQ"]]></Param>
+                                                            <Param><![CDATA[true]]></Param>
+                                                          </Expression>
+                                                          <Partition DefId="C6">
+                                                            <Condition>
+                                                              <Expression>
+                                                                <Param><![CDATA[{ the PickList Key for entityType "Company" and field "MainStatus" when the Value of the field is "בכניסה למחיקה" , the PickList Key for entityType "Company" and field "MainStatus" when the Value of the field is "בתהליכי מחיקה"}]]></Param>
+                                                              </Expression>
+                                                              <ActionSet>
+                                                                <Action DefId="A3">
+                                                                  <Expression>
+                                                                    <Param><![CDATA["18"]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                                <Action DefId="A1">
+                                                                  <Expression>
+                                                                    <Param><![CDATA[true]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                                <Action DefId="A2">
+                                                                  <Expression>
+                                                                    <Param><![CDATA[true]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                                <Action DefId="A6">
+                                                                  <Expression>
+                                                                    <Param><![CDATA["NonCommercialCompanyType"]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                              </ActionSet>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                        <Condition>
+                                                          <Expression />
+                                                          <Partition DefId="C8">
+                                                            <Condition>
+                                                              <Expression>
+                                                                <Param><![CDATA[{ the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בפירוק" , the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בכינוס נכסים" }]]></Param>
+                                                              </Expression>
+                                                              <ActionSet>
+                                                                <Action DefId="A3">
+                                                                  <Expression>
+                                                                    <Param><![CDATA["19"]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                                <Action DefId="A1">
+                                                                  <Expression>
+                                                                    <Param><![CDATA[true]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                                <Action DefId="A2">
+                                                                  <Expression>
+                                                                    <Param><![CDATA[true]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                                <Action DefId="A6">
+                                                                  <Expression>
+                                                                    <Param><![CDATA["CashORguaranteesCompanyType"]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                              </ActionSet>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                      </Partition>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[false]]></Param>
+                                              </Expression>
+                                              <Partition DefId="C13">
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[true]]></Param>
+                                                  </Expression>
+                                                  <ActionSet>
+                                                    <Action DefId="A3">
+                                                      <Expression>
+                                                        <Param><![CDATA["49"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A6">
+                                                      <Expression>
+                                                        <Param><![CDATA["CashORguaranteesCompanyType"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                  </ActionSet>
+                                                </Condition>
+                                                <Condition>
+                                                  <Expression />
+                                                  <Partition DefId="C5">
+                                                    <Condition>
+                                                      <Expression>
+                                                        <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "NQ"]]></Param>
+                                                        <Param><![CDATA[true]]></Param>
+                                                      </Expression>
+                                                      <Partition DefId="C6">
+                                                        <Condition>
+                                                          <Expression>
+                                                            <Param><![CDATA[{ the PickList Key for entityType "Company" and field "MainStatus" when the Value of the field is "בכניסה למחיקה" , the PickList Key for entityType "Company" and field "MainStatus" when the Value of the field is "בתהליכי מחיקה" }]]></Param>
+                                                          </Expression>
+                                                          <ActionSet>
+                                                            <Action DefId="A3">
+                                                              <Expression>
+                                                                <Param><![CDATA["50"]]></Param>
+                                                              </Expression>
+                                                            </Action>
+                                                            <Action DefId="A1">
+                                                              <Expression>
+                                                                <Param><![CDATA[true]]></Param>
+                                                              </Expression>
+                                                            </Action>
+                                                            <Action DefId="A2">
+                                                              <Expression>
+                                                                <Param><![CDATA[true]]></Param>
+                                                              </Expression>
+                                                            </Action>
+                                                            <Action DefId="A6">
+                                                              <Expression>
+                                                                <Param><![CDATA["NonCommercialCompanyType"]]></Param>
+                                                              </Expression>
+                                                            </Action>
+                                                          </ActionSet>
+                                                        </Condition>
+                                                      </Partition>
+                                                    </Condition>
+                                                    <Condition>
+                                                      <Expression></Expression>
+                                                      <Partition DefId="C8">
+                                                        <Condition>
+                                                          <Expression>
+                                                            <Param><![CDATA[{ the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בפירוק" , the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בכינוס נכסים" }]]></Param>
+                                                          </Expression>
+                                                          <ActionSet>
+                                                            <Action DefId="A3">
+                                                              <Expression>
+                                                                <Param><![CDATA["51"]]></Param>
+                                                              </Expression>
+                                                            </Action>
+                                                            <Action DefId="A1">
+                                                              <Expression>
+                                                                <Param><![CDATA[true]]></Param>
+                                                              </Expression>
+                                                            </Action>
+                                                            <Action DefId="A2">
+                                                              <Expression>
+                                                                <Param><![CDATA[true]]></Param>
+                                                              </Expression>
+                                                            </Action>
+                                                            <Action DefId="A6">
+                                                              <Expression>
+                                                                <Param><![CDATA["CashORguaranteesCompanyType"]]></Param>
+                                                              </Expression>
+                                                            </Action>
+                                                          </ActionSet>
+                                                        </Condition>
+                                                      </Partition>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA["שותפות"]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C4">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[{ the PickList Key for entityType "Company" and field "CompanySubType" when the Value of the field is "שותפות כללית" , the PickList Key for entityType "Company" and field "CompanySubType" when the Value of the field is "שותפות רשומה",the PickList Key for entityType "Company" and field "CompanySubType" when the Value of the field is "שותפות מוגבלת" }]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C13">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A3">
+                                                  <Expression>
+                                                    <Param><![CDATA["36"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A6">
+                                                  <Expression>
+                                                    <Param><![CDATA["CashORguaranteesCompanyType"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                            <Condition>
+                                              <Expression />
+                                              <Partition DefId="C5">
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "NQ"]]></Param>
+                                                    <Param><![CDATA[true]]></Param>
+                                                  </Expression>
+                                                  <Partition DefId="C6">
+                                                    <Condition>
+                                                      <Expression>
+                                                        <Param><![CDATA[{ the PickList Key for entityType "Company" and field "MainStatus" when the Value of the field is "בכניסה למחיקה" , the PickList Key for entityType "Company" and field "MainStatus" when the Value of the field is "בתהליכי מחיקה"}]]></Param>
+                                                      </Expression>
+                                                      <ActionSet>
+                                                        <Action DefId="A3">
+                                                          <Expression>
+                                                            <Param><![CDATA["20"]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A1">
+                                                          <Expression>
+                                                            <Param><![CDATA[true]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A2">
+                                                          <Expression>
+                                                            <Param><![CDATA[true]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A6">
+                                                          <Expression>
+                                                            <Param><![CDATA["NonCommercialCompanyType"]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                      </ActionSet>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                                <Condition>
+                                                  <Expression />
+                                                  <Partition DefId="C8">
+                                                    <Condition>
+                                                      <Expression>
+                                                        <Param><![CDATA[{ the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בפירוק" , the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בכינוס נכסים" }]]></Param>
+                                                      </Expression>
+                                                      <ActionSet>
+                                                        <Action DefId="A3">
+                                                          <Expression>
+                                                            <Param><![CDATA["21"]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A1">
+                                                          <Expression>
+                                                            <Param><![CDATA[true]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A2">
+                                                          <Expression>
+                                                            <Param><![CDATA[true]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A6">
+                                                          <Expression>
+                                                            <Param><![CDATA["CashORguaranteesCompanyType"]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                      </ActionSet>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA["אגודה"]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C4">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[{the PickList Key for entityType "Company" and field "CompanySubType" when the Value of the field is "אגודה שיתופית" }]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C13">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A3">
+                                                  <Expression>
+                                                    <Param><![CDATA["37"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A6">
+                                                  <Expression>
+                                                    <Param><![CDATA["CashORguaranteesCompanyType"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                            <Condition>
+                                              <Expression />
+                                              <Partition DefId="C5">
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "NQ"]]></Param>
+                                                    <Param><![CDATA[true]]></Param>
+                                                  </Expression>
+                                                  <Partition DefId="C6">
+                                                    <Condition>
+                                                      <Expression>
+                                                        <Param><![CDATA[{ the PickList Key for entityType "Company" and field "MainStatus" when the Value of the field is "בכניסה למחיקה" , the PickList Key for entityType "Company" and field "MainStatus" when the Value of the field is "בתהליכי מחיקה"}]]></Param>
+                                                      </Expression>
+                                                      <ActionSet>
+                                                        <Action DefId="A3">
+                                                          <Expression>
+                                                            <Param><![CDATA["22"]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A1">
+                                                          <Expression>
+                                                            <Param><![CDATA[true]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A2">
+                                                          <Expression>
+                                                            <Param><![CDATA[true]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A6">
+                                                          <Expression>
+                                                            <Param><![CDATA["NonCommercialCompanyType"]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                      </ActionSet>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                                <Condition>
+                                                  <Expression />
+                                                  <Partition DefId="C8">
+                                                    <Condition>
+                                                      <Expression>
+                                                        <Param><![CDATA[{ the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בפירוק" , the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בכינוס נכסים" }]]></Param>
+                                                      </Expression>
+                                                      <ActionSet>
+                                                        <Action DefId="A3">
+                                                          <Expression>
+                                                            <Param><![CDATA["23"]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A1">
+                                                          <Expression>
+                                                            <Param><![CDATA[true]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A2">
+                                                          <Expression>
+                                                            <Param><![CDATA[true]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A6">
+                                                          <Expression>
+                                                            <Param><![CDATA["CashORguaranteesCompanyType"]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                      </ActionSet>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA["עמותה"]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C13">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A3">
+                                              <Expression>
+                                                <Param><![CDATA["38"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A6">
+                                              <Expression>
+                                                <Param><![CDATA["CashORguaranteesCompanyType"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression />
+                                          <Partition DefId="C5">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "NQ"]]></Param>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <Partition DefId="C6">
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[{ the PickList Key for entityType "Company" and field "MainStatus" when the Value of the field is "בכניסה למחיקה" , the PickList Key for entityType "Company" and field "MainStatus" when the Value of the field is "בתהליכי מחיקה"}]]></Param>
+                                                  </Expression>
+                                                  <ActionSet>
+                                                    <Action DefId="A3">
+                                                      <Expression>
+                                                        <Param><![CDATA["24"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A1">
+                                                      <Expression>
+                                                        <Param><![CDATA[true]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A2">
+                                                      <Expression>
+                                                        <Param><![CDATA[true]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A6">
+                                                      <Expression>
+                                                        <Param><![CDATA["NonCommercialCompanyType"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                  </ActionSet>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                            <Condition>
+                                              <Expression />
+                                              <Partition DefId="C8">
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[{ the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בפירוק" , the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בכינוס נכסים" }]]></Param>
+                                                  </Expression>
+                                                  <ActionSet>
+                                                    <Action DefId="A3">
+                                                      <Expression>
+                                                        <Param><![CDATA["25"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A1">
+                                                      <Expression>
+                                                        <Param><![CDATA[true]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A2">
+                                                      <Expression>
+                                                        <Param><![CDATA[true]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A6">
+                                                      <Expression>
+                                                        <Param><![CDATA["CashORguaranteesCompanyType"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                  </ActionSet>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA["ישות"]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C4">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[{ the PickList Key for entityType "Company" and field "CompanySubType" when the Value of the field is "מפעל" , the PickList Key for entityType "Company" and field "CompanySubType" when the Value of the field is "מלון",the PickList Key for entityType "Company" and field "CompanySubType" when the Value of the field is "אגף" }]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C13">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A3">
+                                                  <Expression>
+                                                    <Param><![CDATA["39"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A6">
+                                                  <Expression>
+                                                    <Param><![CDATA["CashORguaranteesCompanyType"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                            <Condition>
+                                              <Expression />
+                                              <Partition DefId="C5">
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "NA"]]></Param>
+                                                    <Param><![CDATA[true]]></Param>
+                                                  </Expression>
+                                                  <ActionSet>
+                                                    <Action DefId="A3">
+                                                      <Expression>
+                                                        <Param><![CDATA["27"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A1">
+                                                      <Expression>
+                                                        <Param><![CDATA[true]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A2">
+                                                      <Expression>
+                                                        <Param><![CDATA[false]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A6">
+                                                      <Expression>
+                                                        <Param><![CDATA["NotAnIndependentLegalEntity"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                  </ActionSet>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[{ the PickList Key for entityType "Company" and field "CompanySubType" when the Value of the field is "מוסד ממשלתי" , the PickList Key for entityType "Company" and field "CompanySubType" when the Value of the field is "מוסד ציבורי" }]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C13">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A3">
+                                                  <Expression>
+                                                    <Param><![CDATA["40"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A6">
+                                                  <Expression>
+                                                    <Param><![CDATA["CashORguaranteesCompanyType"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                            <Condition>
+                                              <Expression />
+                                              <Partition DefId="C5">
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is  "NA"]]></Param>
+                                                    <Param><![CDATA[true]]></Param>
+                                                  </Expression>
+                                                  <ActionSet>
+                                                    <Action DefId="A3">
+                                                      <Expression>
+                                                        <Param><![CDATA["29"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A1">
+                                                      <Expression>
+                                                        <Param><![CDATA[true]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A2">
+                                                      <Expression>
+                                                        <Param><![CDATA[false]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A6">
+                                                      <Expression>
+                                                        <Param><![CDATA["NotClassifiedForMaxCredit"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                  </ActionSet>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression />
+                                          <Partition DefId="C18">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <Partition DefId="C5">
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is  "NA"]]></Param>
+                                                    <Param><![CDATA[true]]></Param>
+                                                  </Expression>
+                                                  <ActionSet>
+                                                    <Action DefId="A3">
+                                                      <Expression>
+                                                        <Param><![CDATA["54"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A1">
+                                                      <Expression>
+                                                        <Param><![CDATA[true]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A2">
+                                                      <Expression>
+                                                        <Param><![CDATA[false]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A6">
+                                                      <Expression>
+                                                        <Param><![CDATA["NotClassifiedForMaxCredit"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                  </ActionSet>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression />
+                                      <Partition DefId="C5">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is  "NB"]]></Param>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A3">
+                                              <Expression>
+                                                <Param><![CDATA["30"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA[false]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A6">
+                                              <Expression>
+                                                <Param><![CDATA["NewEntity"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is  "4"]]></Param>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C16">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[false]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A3">
+                                                  <Expression>
+                                                    <Param><![CDATA["52"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA[true]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA[false]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A6">
+                                                  <Expression>
+                                                    <Param><![CDATA["Rank4orAutomaticRule4"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "4"]]></Param>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C16">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <Partition DefId="C11">
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[false]]></Param>
+                                                  </Expression>
+                                                  <ActionSet>
+                                                    <Action DefId="A3">
+                                                      <Expression>
+                                                        <Param><![CDATA["31"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A1">
+                                                      <Expression>
+                                                        <Param><![CDATA[true]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A2">
+                                                      <Expression>
+                                                        <Param><![CDATA[false]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A6">
+                                                      <Expression>
+                                                        <Param><![CDATA["Rank4orAutomaticRule4"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                  </ActionSet>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "4"]]></Param>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C16">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <Partition DefId="C11">
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[true]]></Param>
+                                                  </Expression>
+                                                  <ActionSet>
+                                                    <Action DefId="A3">
+                                                      <Expression>
+                                                        <Param><![CDATA["32"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A1">
+                                                      <Expression>
+                                                        <Param><![CDATA[true]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A2">
+                                                      <Expression>
+                                                        <Param><![CDATA[false]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A6">
+                                                      <Expression>
+                                                        <Param><![CDATA["Rank4orAutomaticRule4"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                  </ActionSet>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression />
+                                          <ActionSet>
+                                            <Action DefId="A3">
+                                              <Expression>
+                                                <Param><![CDATA["33"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA[false]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA[false]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A6">
+                                              <Expression>
+                                                <Param><![CDATA["RecommendedCreditLine"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                            <Param><![CDATA[true]]></Param>
+                            <Param><![CDATA["סניף רשת"]]></Param>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <Partition DefId="C9">
+                            <Condition>
+                              <Expression />
+                              <Partition DefId="C19">
+                                <Condition>
+                                  <Expression />
+                                  <Partition DefId="C10">
+                                    <Condition>
+                                      <Expression></Expression>
+                                      <Partition DefId="C4">
+                                        <Condition>
+                                          <Expression></Expression>
+                                          <Partition DefId="C18">
+                                            <Condition>
+                                              <Expression></Expression>
+                                              <ActionSet>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA[true]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA[false]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A6">
+                                                  <Expression>
+                                                    <Param><![CDATA["NotClassifiedForMaxCredit"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <Partition DefId="C14">
+                        <Condition>
+                          <Expression />
+                          <ActionSet />
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="/0/0/0/0/0/0/0/0/0/0/0#Comment"><![CDATA[<>NQ]]></Data>
+      <Data Name="/0/0/0/0/0/0/0/0/0/0/1#Comment"><![CDATA[NQ]]></Data>
+      <Data Name="/0/0/0/0/0/0/0/0/0/1/0#Comment"><![CDATA[<>NQ]]></Data>
+      <Data Name="/0/0/0/0/0/0/0/0/0/1/1#Comment"><![CDATA[NQ]]></Data>
+      <Data Name="/0/0/0/0/0/0/0/0/1/0#Comment"><![CDATA[<>NQ]]></Data>
+      <Data Name="/0/0/0/0/0/0/0/0/1/1#Comment"><![CDATA[NQ]]></Data>
+      <Data Name="/0/0/0/0/0/0/1/0/0#Comment"><![CDATA[NQ]]></Data>
+      <Data Name="/0/0/0/0/0/0/1/0/1#Comment"><![CDATA[<>NQ]]></Data>
+      <Data Name="/0/0/0/0/0/0/2/0/0#Comment"><![CDATA[NQ]]></Data>
+      <Data Name="/0/0/0/0/0/0/2/0/1#Comment"><![CDATA[<>NQ]]></Data>
+      <Data Name="/0/0/0/0/0/0/3/0#Comment"><![CDATA[NQ]]></Data>
+      <Data Name="/0/0/0/0/0/0/3/1#Comment"><![CDATA[<>NQ]]></Data>
+      <Data Name="/0/0/0/0/0/1/1/0/0/0/0/1/0#Comment"><![CDATA[NQ]]></Data>
+      <Data Name="/0/0/0/0/0/1/1/0/0/0/1/1/0#Comment"><![CDATA[NQ]]></Data>
+      <Data Name="/0/0/0/0/0/1/1/0/0/1/1/0#Comment"><![CDATA[NQ]]></Data>
+      <Data Name="/0/0/0/0/0/1/1/1/0/1/0#Comment"><![CDATA[NQ]]></Data>
+      <Data Name="/0/0/0/0/0/1/1/2/0/1/0#Comment"><![CDATA[NQ]]></Data>
+      <Data Name="/0/0/0/0/0/1/1/3/1/0#Comment"><![CDATA[NQ]]></Data>
+      <Data Name="/0/0/0/0/0/1/1/4/0/1/0#Comment"><![CDATA[NA]]></Data>
+      <Data Name="/0/0/0/0/0/1/1/4/1/1/0#Comment"><![CDATA[NA]]></Data>
+      <Data Name="/0/0/0/0/0/1/1/4/2/0/0#Comment"><![CDATA[NA]]></Data>
+      <Data Name="/0/0/0/0/0/1/1/5/0#Comment"><![CDATA[NB]]></Data>
+      <Data Name="/0/0/0/0/0/1/1/5/1#Comment"><![CDATA[4]]></Data>
+      <Data Name="/0/0/0/0/0/1/1/5/2#Comment"><![CDATA[4]]></Data>
+      <Data Name="/0/0/0/0/0/1/1/5/3#Comment"><![CDATA[4]]></Data>
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[קבע כישות מיוחדת]]></Data>
+      <Data Name="Definitions(A1)#TextAlign">Center</Data>
+      <Data Name="Definitions(A1)#Width">113</Data>
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[קבע כישות בסטטוס רע]]></Data>
+      <Data Name="Definitions(A2)#TextAlign">Center</Data>
+      <Data Name="Definitions(A2)#Width">131</Data>
+      <Data Name="Definitions(A3)#HeaderText"><![CDATA[Test string]]></Data>
+      <Data Name="Definitions(A3)#TextAlign">Center</Data>
+      <Data Name="Definitions(A3)#Width">72</Data>
+      <Data Name="Definitions(A6)#HeaderText"><![CDATA[קבע תבנית למשפט]]></Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[ישות חברה קיימת]]></Data>
+      <Data Name="Definitions(C1)#TextAlign">Center</Data>
+      <Data Name="Definitions(C1)#Width">99</Data>
+      <Data Name="Definitions(C10)#HeaderText"><![CDATA[החברה במעמד מסוג ]]></Data>
+      <Data Name="Definitions(C10)#TextAlign">Center</Data>
+      <Data Name="Definitions(C10)#Width">121</Data>
+      <Data Name="Definitions(C11)#HeaderText"><![CDATA[דירוג אוט' 4]]></Data>
+      <Data Name="Definitions(C11)#TextAlign">Center</Data>
+      <Data Name="Definitions(C11)#Width">101</Data>
+      <Data Name="Definitions(C12)#HeaderText"><![CDATA[מוגדר דירוג סופי לחברה]]></Data>
+      <Data Name="Definitions(C12)#TextAlign">Center</Data>
+      <Data Name="Definitions(C12)#Width">131</Data>
+      <Data Name="Definitions(C13)#HeaderText"><![CDATA[סטטוס פעילות]]></Data>
+      <Data Name="Definitions(C13)#TextAlign">Center</Data>
+      <Data Name="Definitions(C14)#HeaderText"><![CDATA[האם סניף]]></Data>
+      <Data Name="Definitions(C14)#TextAlign">Center</Data>
+      <Data Name="Definitions(C14)#Width">147</Data>
+      <Data Name="Definitions(C14)[0]#HeaderText"><![CDATA[a boolean]]></Data>
+      <Data Name="Definitions(C14)[1]#HeaderText"><![CDATA[a boolean]]></Data>
+      <Data Name="Definitions(C14)[2]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(C14)[3]#HeaderText"><![CDATA[a boolean]]></Data>
+      <Data Name="Definitions(C15)#HeaderText"><![CDATA[מוגדר סחירות בורסה]]></Data>
+      <Data Name="Definitions(C15)#TextAlign">Center</Data>
+      <Data Name="Definitions(C15)#Width">116</Data>
+      <Data Name="Definitions(C16)#HeaderText"><![CDATA[דירוג אוט מוגדר]]></Data>
+      <Data Name="Definitions(C16)#TextAlign">Center</Data>
+      <Data Name="Definitions(C16)#Width">99</Data>
+      <Data Name="Definitions(C17)#HeaderText"><![CDATA[סטטוס פעילות לא פעיל]]></Data>
+      <Data Name="Definitions(C17)#TextAlign">Center</Data>
+      <Data Name="Definitions(C18)#HeaderText"><![CDATA[החברה אינה מתת סוג ישות]]></Data>
+      <Data Name="Definitions(C18)#TextAlign">Center</Data>
+      <Data Name="Definitions(C19)[0]#HeaderText"><![CDATA[min]]></Data>
+      <Data Name="Definitions(C19)[1]#HeaderText"><![CDATA[max]]></Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[ישות סקור קיימת]]></Data>
+      <Data Name="Definitions(C2)#TextAlign">Center</Data>
+      <Data Name="Definitions(C2)#Width">101</Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[מעמד חוקי מוגדר]]></Data>
+      <Data Name="Definitions(C3)#TextAlign">Center</Data>
+      <Data Name="Definitions(C3)#Width">97</Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[החברה מתת סוג]]></Data>
+      <Data Name="Definitions(C5)#HeaderText"><![CDATA[NA\NB\NQ\4 דירוג סופי]]></Data>
+      <Data Name="Definitions(C5)#TextAlign">Center</Data>
+      <Data Name="Definitions(C5)[0]#HeaderText"><![CDATA[דירוג]]></Data>
+      <Data Name="Definitions(C5)[1]#HeaderText"><![CDATA[תקין]]></Data>
+      <Data Name="Definitions(C6)#HeaderText"><![CDATA[סטטוס ראשי]]></Data>
+      <Data Name="Definitions(C7)#HeaderText"><![CDATA[?חברה נסחרת בבורסה]]></Data>
+      <Data Name="Definitions(C7)#TextAlign">Center</Data>
+      <Data Name="Definitions(C8)#HeaderText"><![CDATA[סטטוס אפוטרופוס]]></Data>
+      <Data Name="Definitions(C9)#HeaderText"><![CDATA[סטטוס סקור]]></Data>
+      <Data Name="Definitions(C9)#TextAlign">Center</Data>
+      <Data Name="Definitions(C9)#Width">94</Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

@@ -1,0 +1,266 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">e0d07a76-ce29-4bac-b691-5c26da09eaed</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.SpecialConditions</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">NegNewsItem</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-04-11T13:37:02.9858635Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-04-10T15:27:28.1210492Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- (the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" 			and field  "CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType 					"CompanyScoreStatistics" and  field "CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" })
+		- the news item essential type neg2 years count of the company score statistics is more than 0
+		- ((the company score statistics is news item essential type pos2 years count defined is false) or (the company score statistics is news item essential 			type pos2 years count defined is true and  the news item essential type pos2 years count of the company score statistics is 0))
+		- (the grade of the after of the company score before after entity pair is more than 52)
+then 
+set the grade of the after of the company score before after entity pair to 52;
+set the final grade of the after of the company score before after entity pair to 52;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">f03fc89d-e1b1-4ffd-b10f-c06d7507e2a2</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.SpecialConditions</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">PosNewsItems</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-04-11T13:37:02.9858635Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-04-10T15:41:48.0510492Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- (the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" and field 				"CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType "CompanyScoreStatistics" and 				field "CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" })
+		- the news item essential type neg2 years count of the company score statistics is  0
+		- (the company score statistics is news item essential type pos2 years count defined is true and  the news item essential type pos2 years count of the 
+			company score statistics is more than 0)
+		- (the grade of the after of the company score before after entity pair is less than (the avarage grade for sic of the company score statistics + 4))
+then 
+set the grade of the after of the company score before after entity pair to (the avarage grade for sic of the company score statistics + 4);
+set the final grade of the after of the company score before after entity pair to (the avarage grade for sic of the company score statistics + 4);]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">7459313e-fbc3-40f9-84d7-2a0d1b4172ea</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.SpecialConditions</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">BankAccountExists</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-04-11T13:37:02.9868635Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-04-10T15:45:01.8160492Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- (the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" and field 				"CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType "CompanyScoreStatistics" and 				field "CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" })
+		
+		- (the company bank account exists count of the company score statistics is more than 0)
+
+		- (the grade of the after of the company score before after entity pair is more than (the avarage grade for sic of the company score statistics + 2))
+then 
+set the grade of the after of the company score before after entity pair to (the avarage grade for sic of the company score statistics + 2);
+set the final grade of the after of the company score before after entity pair to (the avarage grade for sic of the company score statistics + 2);]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">d4167161-f53c-41d7-a93c-a2ed823c3efa</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.SpecialConditions</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">EmployeeStatisticsExists</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-04-11T13:37:02.9868635Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-04-10T15:50:52.1284492Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- (the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" and field 				"CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType "CompanyScoreStatistics" and 				field "CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" })
+		
+		- ((the company score statistics is current employee amount defined is true) and (the current employee amount of the company score statistics is 0))
+
+		- (the grade of the after of the company score before after entity pair is more than (the avarage grade for sic of the company score statistics + 5))
+then 
+set the grade of the after of the company score before after entity pair to (the avarage grade for sic of the company score statistics + 5);
+set the final grade of the after of the company score before after entity pair to (the avarage grade for sic of the company score statistics + 5);]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">5b4d6062-7529-4374-a623-98cd00090310</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.SpecialConditions</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">SupplierReports</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-04-11T13:37:02.9878635Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-04-11T11:50:47.6588635Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- (the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" 			and field "CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType 						"CompanyScoreStatistics" and field "CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" })
+
+		- ((the company score statistics is supplier reports count defined is false) or (the company score statistics is supplier reports 				count defined is true ) and (the supplier reports count of the company score statistics is more than 0))
+		
+		- the news item essential type neg2 years count of the company score statistics is more than 1
+
+		- (the grade of the after of the company score before after entity pair is more than (the avarage grade for sic of the company score 
+			statistics + 5))
+then 
+set the grade of the after of the company score before after entity pair to (the avarage grade for sic of the company score statistics + 5);
+set the final grade of the after of the company score before after entity pair to (the avarage grade for sic of the company score statistics + 5);]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">03af3d42-e1c3-4739-95c0-6aaacab81d60</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.SpecialConditions</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">Turnovers</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-04-11T13:37:02.9878635Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-04-11T12:55:43.5398635Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- (the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" 			and field "CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType 						"CompanyScoreStatistics" and field "CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" })
+
+		- (the turnover count of the company score statistics is more than 0)
+		
+		- the news item essential type neg2 years count of the company score statistics is more than 1
+
+		- (the grade of the after of the company score before after entity pair is more than 62),
+then 
+set the grade of the after of the company score before after entity pair to 62;
+set the final grade of the after of the company score before after entity pair to 62;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">4f27561a-89c6-4c9f-83df-5bcd81702076</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.SpecialConditions</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">EquityTotal</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-04-11T13:37:03.0018635Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-04-11T12:59:53.9178635Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- (the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" 			and field "CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType 						"CompanyScoreStatistics" and field "CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" })
+
+		- (the equity total of the company score statistics is less than 0)
+		
+		- (the grade of the after of the company score before after entity pair is more than 52),
+then 
+set the grade of the after of the company score before after entity pair to 52;
+set the final grade of the after of the company score before after entity pair to 52;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">d6b8cd30-8254-4c1a-8a80-7928f13c0f62</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.SpecialConditions</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">HonHozer</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-04-11T13:37:03.0018635Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-04-11T13:03:41.9128635Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- (the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" 			and field "CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType 						"CompanyScoreStatistics" and field "CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" })
+
+		- ((the company score statistics is hon hozer defined is true) and (the hon hozer of the company score statistics is more than 60))
+		
+		- (the grade of the after of the company score before after entity pair is more than 60),
+then 
+set the grade of the after of the company score before after entity pair to 60;
+set the final grade of the after of the company score before after entity pair to 60;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">04a744e2-82b8-4e8e-80ac-6efdc403bed0</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.SpecialConditions</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">Mismus</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-04-12T11:03:15.1886071Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-04-11T14:15:16.6654344Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the before of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- (the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" 			and field "CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType 						"CompanyScoreStatistics" and field "CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" })
+
+		- the before of the company score before after entity pair is economist grade defined is true
+		- the before of the company score before after entity pair is new grade date defined is true
+		- the economist grade of the before of the company score before after entity pair is more than 0
+
+		- (Mismus(BeforeCompanyScore= the before of the company score before after entity pair, AfterCompanyScore= the after of the 				company score before after entity pair, CompanyScoreStatistics = the company score statistics) is true)
+	,
+then 
+set the final grade of the after of the company score before after entity pair to the mismus grade of the company score statistics;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">65dd8413-4c21-4917-9fe6-c5a82710753d</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.SpecialConditions</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">SpecialGradeConditions</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-04-12T11:03:15.1896071Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-04-11T14:41:03.1398227Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the before of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- (the company legal status of the company score statistics is not one of { the PickList Key for entityType 				   
+			"CompanyScoreStatistics" and field "CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList 
+				Key for entityType 	"CompanyScoreStatistics" and field "CompanyLegalStatus" when the Value of the field is 
+				"סיווג לא רלוונטי" })
+
+
+		- the before of the company score before after entity pair is economist grade defined is true
+		- the before of the company score before after entity pair is new grade date defined is true
+
+		- the economist grade of the before of the company score before after entity pair is more than 0
+			,
+then 
+set the final grade of the after of the company score before after entity pair to FinalGrade(BeforeCompanyScore= the before of the company score before after entity pair, AfterCompanyScore= the after of the company score before after entity pair);]]></Body>
+  </Rule>
+</Rules>

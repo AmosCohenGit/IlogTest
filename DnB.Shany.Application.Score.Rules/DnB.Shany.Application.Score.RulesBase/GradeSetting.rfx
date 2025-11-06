@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Ruleflow xmlns="http://schemas.ilog.com/Rules/7.0/Ruleflow">
+  <Properties>
+    <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">3c4e0274-8327-4497-861c-0e27ac85a654</Uuid>
+    <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase</Package>
+    <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">GradeSetting</Name>
+    <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+    <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T16:50:04.9662598Z</LastModificationDate>
+    <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-17T09:01:09.5421769Z</CreationDate>
+    <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+  </Properties>
+  <Body>
+    <TaskList>
+      <StartTask Identifier="StartTask" />
+      <StopTask Identifier="StopTask" />
+      <RuleTask Identifier="Grade Setting Task">
+        <RuleList>
+          <Package Name="DnB.Shany.Application.Score.RulesBase.Seniority" />
+          <Package Name="DnB.Shany.Application.Score.RulesBase.EmployeesStatistics" />
+          <Package Name="DnB.Shany.Application.Score.RulesBase.BankAccountLimitation" />
+          <Package Name="DnB.Shany.Application.Score.RulesBase.Company" />
+          <Package Name="DnB.Shany.Application.Score.RulesBase.CompanySic" />
+          <Package Name="DnB.Shany.Application.Score.RulesBase.DelayAndAccuracyReport" />
+          <Package Name="DnB.Shany.Application.Score.RulesBase.PurchaseBehavior" />
+          <Package Name="DnB.Shany.Application.Score.RulesBase.Rate" />
+        </RuleList>
+      </RuleTask>
+    </TaskList>
+    <NodeList>
+      <TaskNode Task="StartTask" Identifier="startTaskNode1" />
+      <TaskNode Task="StopTask" Identifier="stopTaskNode1" />
+      <TaskNode Task="Grade Setting Task" Identifier="GradeSettingTask" />
+    </NodeList>
+    <TransitionList>
+      <Transition Identifier="transition1" Source="startTaskNode1" Target="GradeSettingTask" />
+      <Transition Identifier="transition2" Source="GradeSettingTask" Target="stopTaskNode1" />
+    </TransitionList>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="GradeSettingTask#Rectangle">-32,80,110,63.58691</Data>
+      <Data Name="GradeSettingTask#TaskAnchors">{{boundsAnchor2;0,0;Top};{boundsAnchor3;0,0;Bottom}}</Data>
+      <Data Name="GradeSettingTask#TaskName"><![CDATA[Grade Setting Task]]></Data>
+      <Data Name="GradeSettingTask#ZOrder">4</Data>
+      <Data Name="startTaskNode1#Rectangle">8,8,32,32</Data>
+      <Data Name="startTaskNode1#TaskAnchors">{{boundsAnchor1;0,0;Bottom}}</Data>
+      <Data Name="startTaskNode1#ZOrder">0</Data>
+      <Data Name="stopTaskNode1#Rectangle">8,168,32,32</Data>
+      <Data Name="stopTaskNode1#TaskAnchors">{{boundsAnchor4;0,0;Top}}</Data>
+      <Data Name="stopTaskNode1#ZOrder">1</Data>
+      <Data Name="transition1#EndAnchorName"><![CDATA[boundsAnchor2]]></Data>
+      <Data Name="transition1#LinkPoints">{24.00555,41.00285;23.01093,79.00687}</Data>
+      <Data Name="transition1#LinkShapeType">Free</Data>
+      <Data Name="transition1#StartAnchorName"><![CDATA[boundsAnchor1]]></Data>
+      <Data Name="transition1#ZOrder">2</Data>
+      <Data Name="transition2#EndAnchorName"><![CDATA[boundsAnchor4]]></Data>
+      <Data Name="transition2#LinkPoints">{23.01093,144.594;24,168}</Data>
+      <Data Name="transition2#LinkShapeType">Free</Data>
+      <Data Name="transition2#StartAnchorName"><![CDATA[boundsAnchor3]]></Data>
+      <Data Name="transition2#ZOrder">3</Data>
+    </ResourceSet>
+  </Resources>
+</Ruleflow>

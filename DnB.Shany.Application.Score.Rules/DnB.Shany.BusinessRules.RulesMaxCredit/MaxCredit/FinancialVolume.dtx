@@ -1,0 +1,509 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.RulesMaxCredit.MaxCredit</brprop:Package>
+    <brprop:LastModificationAuthor>user</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2023-06-13T13:36:49.0326597Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2013-02-25T15:28:23.4208Z</brprop:CreationDate>
+    <brprop:Author>administrator</brprop:Author>
+    <brprop:Name>FinancialVolume</brprop:Name>
+    <brprop:Uuid>16bc7cb0-90c8-4aca-8027-1871838eb470</brprop:Uuid>
+    <Locale xmlns="http://schemas.ilog.com/Rules/1.1/Properties">en_US</Locale>
+  </Properties>
+  <Body>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company score is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C7">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company score statistics is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C6">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company score is final rank defined is true is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C5">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the final rank  of the company score is one of { the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "1", the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "2", the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "3", the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "4"} is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company score statistics is equity total defined is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[(the equity total of the company score statistics)*1000 is  <an object> ]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[(the equity total of the company score statistics)*1000 is  <an object> ]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the financial volume of the company score to the PickList Key for entityType "CompanyScore" and field "FinancialVolume"  when the Value of the field is <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C1">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C7">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C6">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression />
+                          <Partition DefId="C2">
+                            <Condition>
+                              <Expression />
+                              <Partition DefId="C3">
+                                <Condition>
+                                  <Expression />
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression />
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <Partition DefId="C2">
+                            <Condition>
+                              <Expression>
+                                <Text><![CDATA[( the equity total of the company score statistics ) * 1000 is more than <a number>]]></Text>
+                                <Param><![CDATA[( 5000000 ) * 4]]></Param>
+                              </Expression>
+                              <Partition DefId="C3">
+                                <Condition>
+                                  <Expression />
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA["5A"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Text><![CDATA[( the equity total of the company score statistics ) * 1000 is more than <a number>]]></Text>
+                                <Param><![CDATA[( 2000000 ) * 4]]></Param>
+                              </Expression>
+                              <Partition DefId="C3">
+                                <Condition>
+                                  <Expression>
+                                    <Text><![CDATA[( the equity total of the company score statistics ) * 1000 is less than <a number>]]></Text>
+                                    <Param><![CDATA[( 5000001 ) * 4]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA["4A"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Text><![CDATA[( the equity total of the company score statistics ) * 1000 is more than <a number>]]></Text>
+                                <Param><![CDATA[( 1000000 ) * 4]]></Param>
+                              </Expression>
+                              <Partition DefId="C3">
+                                <Condition>
+                                  <Expression>
+                                    <Text><![CDATA[( the equity total of the company score statistics ) * 1000 is less than <a number>]]></Text>
+                                    <Param><![CDATA[( 2000001 ) * 4]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA["3A"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Text><![CDATA[( the equity total of the company score statistics ) * 1000 is more than <a number>]]></Text>
+                                <Param><![CDATA[( 500000 ) * 4]]></Param>
+                              </Expression>
+                              <Partition DefId="C3">
+                                <Condition>
+                                  <Expression>
+                                    <Text><![CDATA[( the equity total of the company score statistics ) * 1000 is less than <a number>]]></Text>
+                                    <Param><![CDATA[( 1000001 ) * 4]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA["2A"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Text><![CDATA[( the equity total of the company score statistics ) * 1000 is more than <a number>]]></Text>
+                                <Param><![CDATA[( 250000 ) * 4]]></Param>
+                              </Expression>
+                              <Partition DefId="C3">
+                                <Condition>
+                                  <Expression>
+                                    <Text><![CDATA[( the equity total of the company score statistics ) * 1000 is less than <a number>]]></Text>
+                                    <Param><![CDATA[( 500001 ) * 4]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA["1A"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Text><![CDATA[( the equity total of the company score statistics ) * 1000 is more than <a number>]]></Text>
+                                <Param><![CDATA[( 100000 ) * 4]]></Param>
+                              </Expression>
+                              <Partition DefId="C3">
+                                <Condition>
+                                  <Expression>
+                                    <Text><![CDATA[( the equity total of the company score statistics ) * 1000 is less than <a number>]]></Text>
+                                    <Param><![CDATA[( 250001 ) * 4]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA["A"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Text><![CDATA[( the equity total of the company score statistics ) * 1000 is more than <a number>]]></Text>
+                                <Param><![CDATA[( 50000 ) * 4]]></Param>
+                              </Expression>
+                              <Partition DefId="C3">
+                                <Condition>
+                                  <Expression>
+                                    <Text><![CDATA[( the equity total of the company score statistics ) * 1000 is less than <a number>]]></Text>
+                                    <Param><![CDATA[( 100001 ) * 4]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA["B"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Text><![CDATA[( the equity total of the company score statistics ) * 1000 is more than <a number>]]></Text>
+                                <Param><![CDATA[( 25000 ) * 4]]></Param>
+                              </Expression>
+                              <Partition DefId="C3">
+                                <Condition>
+                                  <Expression>
+                                    <Text><![CDATA[( the equity total of the company score statistics ) * 1000 is less than <a number>]]></Text>
+                                    <Param><![CDATA[( 50001 ) * 4]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA["C"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Text><![CDATA[( the equity total of the company score statistics ) * 1000 is more than <a number>]]></Text>
+                                <Param><![CDATA[( 10000 ) * 4]]></Param>
+                              </Expression>
+                              <Partition DefId="C3">
+                                <Condition>
+                                  <Expression>
+                                    <Text><![CDATA[( the equity total of the company score statistics ) * 1000 is less than <a number>]]></Text>
+                                    <Param><![CDATA[( 25001 ) * 4]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA["D"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Text><![CDATA[( the equity total of the company score statistics ) * 1000 is more than <a number>]]></Text>
+                                <Param><![CDATA[( 5000 ) * 4]]></Param>
+                              </Expression>
+                              <Partition DefId="C3">
+                                <Condition>
+                                  <Expression>
+                                    <Text><![CDATA[( the equity total of the company score statistics ) * 1000 is less than <a number>]]></Text>
+                                    <Param><![CDATA[( 10001 ) * 4]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA["E"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Text><![CDATA[( the equity total of the company score statistics ) * 1000 is more than <a number>]]></Text>
+                                <Param><![CDATA[( 2500 ) * 4]]></Param>
+                              </Expression>
+                              <Partition DefId="C3">
+                                <Condition>
+                                  <Expression>
+                                    <Text><![CDATA[( the equity total of the company score statistics ) * 1000 is less than <a number>]]></Text>
+                                    <Param><![CDATA[( 5001 ) * 4]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA["F"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Text><![CDATA[( the equity total of the company score statistics ) * 1000 is more than <a number>]]></Text>
+                                <Param><![CDATA[0]]></Param>
+                              </Expression>
+                              <Partition DefId="C3">
+                                <Condition>
+                                  <Expression>
+                                    <Text><![CDATA[( the equity total of the company score statistics ) * 1000 is less than <a number>]]></Text>
+                                    <Param><![CDATA[( 2501 ) * 4]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA["G"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[0]]></Param>
+                              </Expression>
+                              <Partition DefId="C3">
+                                <Condition>
+                                  <Expression />
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA["O"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Text><![CDATA[<a number> is less than <a number>]]></Text>
+                                <Param><![CDATA[0]]></Param>
+                              </Expression>
+                              <Partition DefId="C3">
+                                <Condition>
+                                  <Expression />
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA["N"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C2">
+                            <Condition>
+                              <Expression />
+                              <Partition DefId="C3">
+                                <Condition>
+                                  <Expression />
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA["O"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression />
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression />
+                          <Partition DefId="C2">
+                            <Condition>
+                              <Expression />
+                              <Partition DefId="C3">
+                                <Condition>
+                                  <Expression />
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression />
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[Financial Volume]]></Data>
+      <Data Name="Definitions(A1)#Width">97</Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[Company Score Exists]]></Data>
+      <Data Name="Definitions(C1)#Width">132</Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[Strength >]]></Data>
+      <Data Name="Definitions(C2)#Width">128</Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[Strength <]]></Data>
+      <Data Name="Definitions(C3)#Width">100</Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[Equity Total Defined ]]></Data>
+      <Data Name="Definitions(C4)#Width">123</Data>
+      <Data Name="Definitions(C5)#HeaderText"><![CDATA[FinalRank 1-4]]></Data>
+      <Data Name="Definitions(C5)#Width">91</Data>
+      <Data Name="Definitions(C6)#HeaderText"><![CDATA[FinalRank exists]]></Data>
+      <Data Name="Definitions(C6)#Width">105</Data>
+      <Data Name="Definitions(C7)#HeaderText"><![CDATA[ScoreStatistics Exists]]></Data>
+      <Data Name="Definitions(C7)#Width">113</Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

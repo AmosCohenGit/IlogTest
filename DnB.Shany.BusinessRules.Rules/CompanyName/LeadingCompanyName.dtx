@@ -1,0 +1,2090 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.Rules.CompanyName</brprop:Package>
+    <brprop:LastModificationAuthor>adiy</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2011-01-09T16:56:48.8511556Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2010-03-11T13:46:21.913538Z</brprop:CreationDate>
+    <brprop:Author>omerm</brprop:Author>
+    <brprop:Name>LeadingCompanyName</brprop:Name>
+    <brprop:Uuid>9fb97dfa-040b-47c2-a698-52c4425831ab</brprop:Uuid>
+    <Locale xmlns="http://schemas.ilog.com/Rules/1.1/Properties">en_US</Locale>
+  </Properties>
+  <Body>
+    <Properties>
+      <Property Name="Check.Gap">false</Property>
+    </Properties>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company name main of the after of the company before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[is company the after of the company before after entity pair contains company name of type the PickList Key for entityType "CompanyName" and field "Type" when the Value of the field is "פורמאלי" then prioritize as <a number> is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C5">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[is company the after of the company before after entity pair contains company name of dnbsource the PickList Key for entityType "CompanyName" and field "DnBSource" when the Value of the field is "מתפעל" and category the PickList Key for entityType "CompanyName" and field "Category" when the Value of the field is "שם מסחרי מוביל" then prioritize as <a number> is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[is company the after of the company before after entity pair contains company name of item origin <an item origin> then prioritize as <a number> is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C6">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[is company the after of the company before after entity pair contains company name of item origin <an item origin> then prioritize as <a number> is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C7">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[is company the after of the company before after entity pair contains company name of item origin <an item origin> then prioritize as <a number> is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C8">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[is company the after of the company before after entity pair contains company name of item origin <an item origin> then prioritize as <a number> is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C9">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[is company the after of the company before after entity pair contains company name high priority up to date is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C10">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[is company the after of the company before after entity pair contains company name low priority up to date is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set company the after of the company before after entity pair company name main according priority <a number>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[set Teststr to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C1">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <ActionSet>
+                <Action DefId="A1">
+                  <Expression>
+                    <Param><![CDATA[1]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A2">
+                  <Expression>
+                    <Param><![CDATA["1"]]></Param>
+                  </Expression>
+                </Action>
+              </ActionSet>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[2]]></Param>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA[2]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["2"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[2]]></Param>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[3]]></Param>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[ItemOrigin_AmutotKablanim]]></Param>
+                            <Param><![CDATA[4]]></Param>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[ItemOrigin_Apotropus]]></Param>
+                                <Param><![CDATA[5]]></Param>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[ItemOrigin_Traid]]></Param>
+                                    <Param><![CDATA[6]]></Param>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C8">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[ItemOrigin_File]]></Param>
+                                        <Param><![CDATA[7]]></Param>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <ActionSet>
+                                        <Action DefId="A1">
+                                          <Expression>
+                                            <Param><![CDATA[3]]></Param>
+                                          </Expression>
+                                        </Action>
+                                        <Action DefId="A2">
+                                          <Expression>
+                                            <Param><![CDATA["3"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[2]]></Param>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[3]]></Param>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[ItemOrigin_AmutotKablanim]]></Param>
+                            <Param><![CDATA[4]]></Param>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <Partition DefId="C9">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <ActionSet>
+                                <Action DefId="A1">
+                                  <Expression>
+                                    <Param><![CDATA[3]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A2">
+                                  <Expression>
+                                    <Param><![CDATA["4"]]></Param>
+                                  </Expression>
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[2]]></Param>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[3]]></Param>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[ItemOrigin_AmutotKablanim]]></Param>
+                            <Param><![CDATA[4]]></Param>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <Partition DefId="C9">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <Partition DefId="C10">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[4]]></Param>
+                                      </Expression>
+                                    </Action>
+                                    <Action DefId="A2">
+                                      <Expression>
+                                        <Param><![CDATA["5"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[2]]></Param>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[3]]></Param>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[ItemOrigin_AmutotKablanim]]></Param>
+                            <Param><![CDATA[4]]></Param>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <Partition DefId="C9">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <Partition DefId="C10">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[3]]></Param>
+                                      </Expression>
+                                    </Action>
+                                    <Action DefId="A2">
+                                      <Expression>
+                                        <Param><![CDATA["6"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[2]]></Param>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[3]]></Param>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[ItemOrigin_AmutotKablanim]]></Param>
+                            <Param><![CDATA[4]]></Param>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[ItemOrigin_Apotropus]]></Param>
+                                <Param><![CDATA[5]]></Param>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C9">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[3]]></Param>
+                                      </Expression>
+                                    </Action>
+                                    <Action DefId="A2">
+                                      <Expression>
+                                        <Param><![CDATA["7"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[2]]></Param>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[3]]></Param>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[ItemOrigin_AmutotKablanim]]></Param>
+                            <Param><![CDATA[4]]></Param>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[ItemOrigin_Apotropus]]></Param>
+                                <Param><![CDATA[5]]></Param>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C9">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C10">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <ActionSet>
+                                        <Action DefId="A1">
+                                          <Expression>
+                                            <Param><![CDATA[5]]></Param>
+                                          </Expression>
+                                        </Action>
+                                        <Action DefId="A2">
+                                          <Expression>
+                                            <Param><![CDATA["8"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[2]]></Param>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[3]]></Param>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[ItemOrigin_AmutotKablanim]]></Param>
+                            <Param><![CDATA[4]]></Param>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[ItemOrigin_Apotropus]]></Param>
+                                <Param><![CDATA[5]]></Param>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C9">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C10">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <ActionSet>
+                                        <Action DefId="A2">
+                                          <Expression>
+                                            <Param><![CDATA["9"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[2]]></Param>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[3]]></Param>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[ItemOrigin_AmutotKablanim]]></Param>
+                            <Param><![CDATA[4]]></Param>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[ItemOrigin_Apotropus]]></Param>
+                                <Param><![CDATA[5]]></Param>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[ItemOrigin_Traid]]></Param>
+                                    <Param><![CDATA[6]]></Param>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C9">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <ActionSet>
+                                        <Action DefId="A1">
+                                          <Expression>
+                                            <Param><![CDATA[3]]></Param>
+                                          </Expression>
+                                        </Action>
+                                        <Action DefId="A2">
+                                          <Expression>
+                                            <Param><![CDATA["10"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[2]]></Param>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[3]]></Param>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[ItemOrigin_AmutotKablanim]]></Param>
+                            <Param><![CDATA[4]]></Param>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[ItemOrigin_Apotropus]]></Param>
+                                <Param><![CDATA[5]]></Param>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[ItemOrigin_Traid]]></Param>
+                                    <Param><![CDATA[6]]></Param>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C9">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C10">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA[3]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["11"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[2]]></Param>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[3]]></Param>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[ItemOrigin_AmutotKablanim]]></Param>
+                            <Param><![CDATA[4]]></Param>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[ItemOrigin_Apotropus]]></Param>
+                                <Param><![CDATA[5]]></Param>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[ItemOrigin_Traid]]></Param>
+                                    <Param><![CDATA[6]]></Param>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C9">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C10">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["12"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[2]]></Param>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[3]]></Param>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[ItemOrigin_AmutotKablanim]]></Param>
+                            <Param><![CDATA[4]]></Param>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[ItemOrigin_Apotropus]]></Param>
+                                <Param><![CDATA[5]]></Param>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[ItemOrigin_Traid]]></Param>
+                                    <Param><![CDATA[6]]></Param>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C8">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[ItemOrigin_File]]></Param>
+                                        <Param><![CDATA[7]]></Param>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C9">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA[3]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["13"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[2]]></Param>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[3]]></Param>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[ItemOrigin_AmutotKablanim]]></Param>
+                            <Param><![CDATA[4]]></Param>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[ItemOrigin_Apotropus]]></Param>
+                                <Param><![CDATA[5]]></Param>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[ItemOrigin_Traid]]></Param>
+                                    <Param><![CDATA[6]]></Param>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C8">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[ItemOrigin_File]]></Param>
+                                        <Param><![CDATA[7]]></Param>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C9">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C10">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA[3]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["14"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[2]]></Param>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[3]]></Param>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[ItemOrigin_AmutotKablanim]]></Param>
+                            <Param><![CDATA[4]]></Param>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[ItemOrigin_Apotropus]]></Param>
+                                <Param><![CDATA[5]]></Param>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[ItemOrigin_Traid]]></Param>
+                                    <Param><![CDATA[6]]></Param>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C8">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[ItemOrigin_File]]></Param>
+                                        <Param><![CDATA[7]]></Param>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C9">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C10">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[false]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["15"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[2]]></Param>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[3]]></Param>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[ItemOrigin_AmutotKablanim]]></Param>
+                            <Param><![CDATA[4]]></Param>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[ItemOrigin_Apotropus]]></Param>
+                                <Param><![CDATA[5]]></Param>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[ItemOrigin_Traid]]></Param>
+                                    <Param><![CDATA[6]]></Param>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[4]]></Param>
+                                      </Expression>
+                                    </Action>
+                                    <Action DefId="A2">
+                                      <Expression>
+                                        <Param><![CDATA["16"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[2]]></Param>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[3]]></Param>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[ItemOrigin_AmutotKablanim]]></Param>
+                            <Param><![CDATA[4]]></Param>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[ItemOrigin_Apotropus]]></Param>
+                                <Param><![CDATA[5]]></Param>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[ItemOrigin_Traid]]></Param>
+                                    <Param><![CDATA[6]]></Param>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C9">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <ActionSet>
+                                        <Action DefId="A1">
+                                          <Expression>
+                                            <Param><![CDATA[4]]></Param>
+                                          </Expression>
+                                        </Action>
+                                        <Action DefId="A2">
+                                          <Expression>
+                                            <Param><![CDATA["17"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[2]]></Param>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[3]]></Param>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[ItemOrigin_AmutotKablanim]]></Param>
+                            <Param><![CDATA[4]]></Param>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[ItemOrigin_Apotropus]]></Param>
+                                <Param><![CDATA[5]]></Param>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[ItemOrigin_Traid]]></Param>
+                                    <Param><![CDATA[6]]></Param>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C9">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C10">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA[-1]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["18"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[2]]></Param>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[3]]></Param>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[ItemOrigin_AmutotKablanim]]></Param>
+                            <Param><![CDATA[4]]></Param>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[ItemOrigin_Apotropus]]></Param>
+                                <Param><![CDATA[5]]></Param>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[ItemOrigin_Traid]]></Param>
+                                    <Param><![CDATA[6]]></Param>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C9">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C10">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param />
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["19"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[2]]></Param>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[3]]></Param>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[ItemOrigin_AmutotKablanim]]></Param>
+                            <Param><![CDATA[4]]></Param>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[ItemOrigin_Apotropus]]></Param>
+                                <Param><![CDATA[5]]></Param>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[ItemOrigin_Traid]]></Param>
+                                    <Param><![CDATA[6]]></Param>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[5]]></Param>
+                                      </Expression>
+                                    </Action>
+                                    <Action DefId="A2">
+                                      <Expression>
+                                        <Param><![CDATA["20"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[2]]></Param>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[3]]></Param>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[ItemOrigin_AmutotKablanim]]></Param>
+                            <Param><![CDATA[4]]></Param>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[ItemOrigin_Apotropus]]></Param>
+                                <Param><![CDATA[5]]></Param>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[ItemOrigin_Traid]]></Param>
+                                    <Param><![CDATA[6]]></Param>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C9">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <ActionSet>
+                                        <Action DefId="A1">
+                                          <Expression>
+                                            <Param><![CDATA[5]]></Param>
+                                          </Expression>
+                                        </Action>
+                                        <Action DefId="A2">
+                                          <Expression>
+                                            <Param><![CDATA["21"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[2]]></Param>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[3]]></Param>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[ItemOrigin_AmutotKablanim]]></Param>
+                            <Param><![CDATA[4]]></Param>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[ItemOrigin_Apotropus]]></Param>
+                                <Param><![CDATA[5]]></Param>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[ItemOrigin_Traid]]></Param>
+                                    <Param><![CDATA[6]]></Param>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C9">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C10">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA[6]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["22"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[2]]></Param>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[3]]></Param>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[ItemOrigin_AmutotKablanim]]></Param>
+                            <Param><![CDATA[4]]></Param>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[ItemOrigin_Apotropus]]></Param>
+                                <Param><![CDATA[5]]></Param>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[ItemOrigin_Traid]]></Param>
+                                    <Param><![CDATA[6]]></Param>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C9">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C10">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["23"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[2]]></Param>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[3]]></Param>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[ItemOrigin_AmutotKablanim]]></Param>
+                            <Param><![CDATA[4]]></Param>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[ItemOrigin_Apotropus]]></Param>
+                                <Param><![CDATA[5]]></Param>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[ItemOrigin_Traid]]></Param>
+                                    <Param><![CDATA[6]]></Param>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C8">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[ItemOrigin_File]]></Param>
+                                        <Param><![CDATA[7]]></Param>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <ActionSet>
+                                        <Action DefId="A2">
+                                          <Expression>
+                                            <Param><![CDATA["24"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[2]]></Param>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[3]]></Param>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[ItemOrigin_AmutotKablanim]]></Param>
+                            <Param><![CDATA[4]]></Param>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[ItemOrigin_Apotropus]]></Param>
+                                <Param><![CDATA[5]]></Param>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[ItemOrigin_Traid]]></Param>
+                                    <Param><![CDATA[6]]></Param>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C8">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[ItemOrigin_File]]></Param>
+                                        <Param><![CDATA[7]]></Param>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C9">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C10">
+                                            <Condition>
+                                              <Expression />
+                                              <ActionSet>
+                                                <Action DefId="A1">
+                                                  <Expression />
+                                                </Action>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["25"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[2]]></Param>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[3]]></Param>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[ItemOrigin_AmutotKablanim]]></Param>
+                            <Param><![CDATA[4]]></Param>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[ItemOrigin_Apotropus]]></Param>
+                                <Param><![CDATA[5]]></Param>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[ItemOrigin_Traid]]></Param>
+                                    <Param><![CDATA[6]]></Param>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C8">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[ItemOrigin_File]]></Param>
+                                        <Param><![CDATA[7]]></Param>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C9">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C10">
+                                            <Condition>
+                                              <Expression />
+                                              <ActionSet>
+                                                <Action DefId="A1">
+                                                  <Expression />
+                                                </Action>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["26"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[2]]></Param>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[3]]></Param>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[ItemOrigin_AmutotKablanim]]></Param>
+                            <Param><![CDATA[4]]></Param>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[ItemOrigin_Apotropus]]></Param>
+                                <Param><![CDATA[5]]></Param>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[ItemOrigin_Traid]]></Param>
+                                    <Param><![CDATA[6]]></Param>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C8">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[ItemOrigin_File]]></Param>
+                                        <Param><![CDATA[7]]></Param>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C9">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C10">
+                                            <Condition>
+                                              <Expression />
+                                              <ActionSet>
+                                                <Action DefId="A1">
+                                                  <Expression />
+                                                </Action>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["27"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[Set company main]]></Data>
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[Test]]></Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[Company is not null]]></Data>
+      <Data Name="Definitions(C10)#HeaderText"><![CDATA[Lower priority is up to date]]></Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[Company name main exists]]></Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[Formal name exists]]></Data>
+      <Data Name="Definitions(C3)[0]#HeaderText"><![CDATA[Priority]]></Data>
+      <Data Name="Definitions(C3)[1]#HeaderText"><![CDATA[Exists]]></Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[Amutot / Kablanim name exists]]></Data>
+      <Data Name="Definitions(C4)#Width">386</Data>
+      <Data Name="Definitions(C4)[0]#HeaderText"><![CDATA[Item origin]]></Data>
+      <Data Name="Definitions(C4)[1]#HeaderText"><![CDATA[Priority]]></Data>
+      <Data Name="Definitions(C4)[2]#HeaderText"><![CDATA[Exists]]></Data>
+      <Data Name="Definitions(C5)#HeaderText"><![CDATA[Operator main production exists]]></Data>
+      <Data Name="Definitions(C5)[0]#HeaderText"><![CDATA[Priority]]></Data>
+      <Data Name="Definitions(C5)[1]#HeaderText"><![CDATA[Exists]]></Data>
+      <Data Name="Definitions(C6)#HeaderText"><![CDATA[Apotropus name exists]]></Data>
+      <Data Name="Definitions(C6)#Width">232</Data>
+      <Data Name="Definitions(C6)[0]#HeaderText"><![CDATA[Item origin]]></Data>
+      <Data Name="Definitions(C6)[1]#HeaderText"><![CDATA[Priority]]></Data>
+      <Data Name="Definitions(C6)[2]#HeaderText"><![CDATA[Exists]]></Data>
+      <Data Name="Definitions(C7)#HeaderText"><![CDATA[Traid name exists]]></Data>
+      <Data Name="Definitions(C7)[0]#HeaderText"><![CDATA[Item origin]]></Data>
+      <Data Name="Definitions(C7)[1]#HeaderText"><![CDATA[Priority]]></Data>
+      <Data Name="Definitions(C7)[2]#HeaderText"><![CDATA[Exists]]></Data>
+      <Data Name="Definitions(C8)#HeaderText"><![CDATA[File name exists]]></Data>
+      <Data Name="Definitions(C8)[0]#HeaderText"><![CDATA[Item origin]]></Data>
+      <Data Name="Definitions(C8)[1]#HeaderText"><![CDATA[Priority]]></Data>
+      <Data Name="Definitions(C8)[2]#HeaderText"><![CDATA[Exists]]></Data>
+      <Data Name="Definitions(C9)#HeaderText"><![CDATA[High priority is up tp date]]></Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

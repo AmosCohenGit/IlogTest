@@ -1,0 +1,315 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.Score.RulesBase.RatingCommentary.Seniority</brprop:Package>
+    <brprop:LastModificationAuthor>adiy</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2012-11-18T09:11:14.4579684Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2011-06-02T07:09:40.2951901Z</brprop:CreationDate>
+    <brprop:Author>adiy</brprop:Author>
+    <brprop:Name>CompanySeniority</brprop:Name>
+    <brprop:Uuid>d647144f-5f9e-4e7f-880b-3ccd1d87934c</brprop:Uuid>
+  </Properties>
+  <Body>
+    <Properties>
+      <Property Name="Check.Gap">false</Property>
+      <Property Name="Check.Overlap">false</Property>
+    </Properties>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company score statistics is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company is is score relevant defined is true and the company is is score relevant is true is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company score before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C7">
+          <ExpressionDefinition>
+            <Text><![CDATA[((the company is establish year defined is true and the establish year of the company is less than Year Today) or (the company is establish year defined is  false)) is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C5">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company score before after entity pair is final rank defined is true is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C6">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the final rank of the after of the company score before after entity pair is  <an object>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C8">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company score before after entity pair is company seniority defined is true is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C9">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company seniority of the after of the company score before after entity pair is  <an object> ]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the news item template name of NewsItemCreationParameters to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A3">
+          <ExpressionDefinition>
+            <Text><![CDATA[AddRatingCommentary( the company, the after of the company score before after entity pair, MergeText(NewsItemCreationParameters , <a boolean> , <a boolean> , <a string> ) , <a number> , ShanyScoreRatingCommentary , <a string> )]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C1">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C4">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C7">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <Partition DefId="C5">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C6">
+                                <Condition>
+                                  <Expression>
+                                    <Text><![CDATA[<an object> is one of <objects>]]></Text>
+                                    <Param><![CDATA[{ the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "1" , the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "2" , the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "3" }]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C8">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C9">
+                                        <Condition>
+                                          <Expression>
+                                            <Text><![CDATA[<a number> is more than <a number>]]></Text>
+                                            <Param><![CDATA[119]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["NewsItemsTemplate_RatingCommentary14"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A3">
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                                <Param><![CDATA[true]]></Param>
+                                                <Param><![CDATA["Seniority"]]></Param>
+                                                <Param><![CDATA[1.1]]></Param>
+                                                <Param><![CDATA["NewsItemsTemplate_RatingCommentary14"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Text><![CDATA[<a number> is between <a number> and <a number>]]></Text>
+                                            <Param><![CDATA[97]]></Param>
+                                            <Param><![CDATA[119]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["NewsItemsTemplate_RatingCommentary15"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A3">
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                                <Param><![CDATA[true]]></Param>
+                                                <Param><![CDATA["Seniority"]]></Param>
+                                                <Param><![CDATA[1.2]]></Param>
+                                                <Param><![CDATA["NewsItemsTemplate_RatingCommentary15"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Text><![CDATA[<an object> is not one of <objects>]]></Text>
+                                    <Param><![CDATA[{ the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "1" , the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "NQ" , the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "NA" }]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C8">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C9">
+                                        <Condition>
+                                          <Expression>
+                                            <Text><![CDATA[<a number> is between <a number> and <a number>]]></Text>
+                                            <Param><![CDATA[37]]></Param>
+                                            <Param><![CDATA[96]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["NewsItemsTemplate_RatingCommentary16"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A3">
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                                <Param><![CDATA[true]]></Param>
+                                                <Param><![CDATA["Seniority"]]></Param>
+                                                <Param><![CDATA[1.3]]></Param>
+                                                <Param><![CDATA["NewsItemsTemplate_RatingCommentary16"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Text><![CDATA[<an object> is one of <objects>]]></Text>
+                                    <Param><![CDATA[{ the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "4" , the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "3" }]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C8">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C9">
+                                        <Condition>
+                                          <Expression>
+                                            <Text><![CDATA[<a number> is less than <a number>]]></Text>
+                                            <Param><![CDATA[37]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["NewsItemsTemplate_RatingCommentary17"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A3">
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                                <Param><![CDATA[true]]></Param>
+                                                <Param><![CDATA["Seniority"]]></Param>
+                                                <Param><![CDATA[1.4]]></Param>
+                                                <Param><![CDATA["NewsItemsTemplate_RatingCommentary17"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[set news item template name ]]></Data>
+      <Data Name="Definitions(A1)#Width">241</Data>
+      <Data Name="Definitions(A3)#HeaderText"><![CDATA[AddRatingCommentary OpenField]]></Data>
+      <Data Name="Definitions(A3)#Width">272</Data>
+      <Data Name="Definitions(A3)[0]#HeaderText"><![CDATA[a boolean]]></Data>
+      <Data Name="Definitions(A3)[1]#HeaderText"><![CDATA[a boolean]]></Data>
+      <Data Name="Definitions(A3)[2]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A3)[3]#HeaderText"><![CDATA[a number]]></Data>
+      <Data Name="Definitions(A3)[4]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[company exists]]></Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[score statistics  exists]]></Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[is score relevant]]></Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[company score exists]]></Data>
+      <Data Name="Definitions(C5)#HeaderText"><![CDATA[final rank defined ]]></Data>
+      <Data Name="Definitions(C6)#HeaderText"><![CDATA[final rank ]]></Data>
+      <Data Name="Definitions(C6)#Width">114</Data>
+      <Data Name="Definitions(C7)#HeaderText"><![CDATA[EstablishYear]]></Data>
+      <Data Name="Definitions(C8)#HeaderText"><![CDATA[company seniority defined]]></Data>
+      <Data Name="Definitions(C9)#HeaderText"><![CDATA[company seniority in Months]]></Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

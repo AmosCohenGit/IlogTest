@@ -1,0 +1,1415 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.Score.RulesBase.SpecialGradeConditions</brprop:Package>
+    <brprop:LastModificationAuthor>user</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2023-06-13T13:34:49.7353269Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2011-09-15T15:57:21.0344092Z</brprop:CreationDate>
+    <brprop:Author>adiy</brprop:Author>
+    <brprop:Name>SpecialGradeToPoints</brprop:Name>
+    <brprop:Uuid>de943a5c-e5c9-4ae1-bc03-fd37b929dab7</brprop:Uuid>
+    <Locale xmlns="http://schemas.ilog.com/Rules/1.1/Properties">en_US</Locale>
+  </Properties>
+  <Body>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company is is score relevant defined is true and  the company is is score relevant is true is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company score before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C5">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company legal status of the company score statistics is not one of <objects>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C7">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company score before after entity pair is auto rank defined is false or (the after of the company score before after entity pair is auto rank defined is true
+and the auto rank of the after of the company score before after entity pair is not one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NQ", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NA", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "NB", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "MD", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "4"}) is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C6">
+          <Properties>
+            <Property Name="Check.Overlap">false</Property>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company score before after entity pair is final grade defined is true is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the final grade of the after of the company score before after entity pair is <a number>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the final score of the after of the company score before after entity pair to <a number>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the final grade of the after of the company score before after entity pair to <a number>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C1">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[{ the PickList Key for entityType "CompanyScoreStatistics" and field "CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית" }]]></Param>
+                      </Expression>
+                      <Partition DefId="C7">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C4">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[1]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1058]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[2]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1102]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[3]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1131]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[4]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1148]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[5]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1163]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[6]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1177]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[7]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1188]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[8]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1194]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[9]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1201]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[10]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1210]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[11]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1216]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[12]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1222]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[13]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1228]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[14]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1232]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[15]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1234]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[16]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1239]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[17]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1243]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[18]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1247]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[19]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1251]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[20]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1255]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[21]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1257]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[22]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1261]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[23]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1264]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[24]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1267]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[25]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1270]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[26]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1273]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[27]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1276]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[28]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1278]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[29]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1281]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[30]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1284]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[31]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1286]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[32]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1289]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[33]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1291]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[34]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1294]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[35]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1296]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[36]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1298]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[37]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1300]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[38]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1302]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[39]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1304]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[40]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1306]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[41]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1309]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[42]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1311]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[43]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1313]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[44]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1315]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[45]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1317]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[46]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1319]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[47]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1321]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[48]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1323]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[49]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1325]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[50]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1327]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[51]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1329]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[52]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1331]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[53]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1333]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[54]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1334]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[55]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1336]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[56]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1338]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[57]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1340]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[58]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1342]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[59]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1344]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[60]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1346]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[61]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1348]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[62]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1349]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[63]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1351]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[64]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1353]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[65]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1355]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[66]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1357]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[67]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1359]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[68]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1361]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[69]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1364]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[70]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1366]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[71]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1369]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[72]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1372]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[73]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1375]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[74]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1378]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[75]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1381]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[76]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1384]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[77]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1387]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[78]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1391]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[79]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1393]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[80]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1397]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[81]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1400]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[82]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1403]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[83]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1407]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[84]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1411]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[85]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1415]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[86]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1419]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[87]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1424]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[88]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1428]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[89]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1434]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[90]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1440]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[91]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1446]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[92]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1453]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[93]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1462]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[94]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1471]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[95]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1483]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[96]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1491]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[97]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1505]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[98]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1519]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[99]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[1543]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[-1]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[0]]></Param>
+                                      </Expression>
+                                    </Action>
+                                    <Action DefId="A2">
+                                      <Expression>
+                                        <Param><![CDATA[0]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[-2]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[0]]></Param>
+                                      </Expression>
+                                    </Action>
+                                    <Action DefId="A2">
+                                      <Expression>
+                                        <Param><![CDATA[0]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Otherwise />
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression />
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression />
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Otherwise />
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression />
+                      <ActionSet>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA[0]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A2">
+                          <Expression>
+                            <Param><![CDATA[0]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[FinalPoints]]></Data>
+      <Data Name="Definitions(A1)#Width">88</Data>
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[set the final grade ]]></Data>
+      <Data Name="Definitions(A2)#Width">122</Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[company exists]]></Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[is score relevant ]]></Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[CompanyScore Exists]]></Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[grade]]></Data>
+      <Data Name="Definitions(C4)#Width">69</Data>
+      <Data Name="Definitions(C5)#HeaderText"><![CDATA[legal status -> not to calculate score]]></Data>
+      <Data Name="Definitions(C6)#HeaderText"><![CDATA[final grade defined ]]></Data>
+      <Data Name="Definitions(C7)#HeaderText"><![CDATA[AutoRank not exists]]></Data>
+      <Data Name="Definitions(C7)#Width">71</Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

@@ -1,0 +1,468 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.RulesAccounts.Accounts</brprop:Package>
+    <brprop:LastModificationAuthor>Administrator</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2021-06-06T16:05:22.9126733Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2010-08-03T11:13:20.6380788Z</brprop:CreationDate>
+    <brprop:Author>adiy</brprop:Author>
+    <brprop:Name>CompanyBankAccountProcess</brprop:Name>
+    <brprop:Uuid>6cb053fc-ffec-44fa-b01a-d33e69069cff</brprop:Uuid>
+    <Locale xmlns="http://schemas.ilog.com/Rules/1.1/Properties">en_US</Locale>
+  </Properties>
+  <Body>
+    <Properties>
+      <Property Name="Check.Gap">false</Property>
+      <Property Name="Check.Overlap">false</Property>
+    </Properties>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[ the bank account is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C10">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the bank account limitation history is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C15">
+          <ExpressionDefinition>
+            <Text><![CDATA[the bank account limitation history is deleted is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C16">
+          <ExpressionDefinition>
+            <Text><![CDATA[the status of the bank account limitation history is not 5 is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C5">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the bank account is account limitation end date defined is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C6">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company bank account before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the account limitation end date of the bank account limitation history is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C13">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the  company  is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C14">
+          <ExpressionDefinition>
+            <Text><![CDATA[the company bank account is account status defined is true is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C11">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the account status of the after of the company bank account before after entity pair is not the PickList Key for entityType "CompanyBankAccount" and field "AccountStatus" when the Value of the field is "מבוטל" is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C12">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the primary status of the company is not the PickList Key for entityType "Company" and field "PrimaryStatus" when the Value of the field is "לא פעיל" is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the reliabilty of the after of the company bank account before after entity pair is the PickList Key for entityType "CompanyBankAccount" and field "Reliabilty" when the Value of the field is <a string>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C8">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the account limitation end date of the bank account limitation history is after or the same as Today is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company of NewsItemCreationParameters is establish year defined is true is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C9">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[Year ( the account limitation end date of the bank account ) is at least the establish year of the company of NewsItemCreationParameters is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C7">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the data source of the bank account validation history is not one of {the PickList Key for entityType "BankAccountValidationHistory" and field "DataSource" when the Value of the field is "ספק מידע" , the PickList Key for entityType "BankAccountValidationHistory" and field "DataSource" when the Value of the field is "ספק מידע שאינו מנוי"} is  <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set Teststr to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A5">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the account limitation end date of the bank account to <a date>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[Send the news item received in 'NewsItemCreationParameters' with the Template Name <a string> ,Title : <a string> +  the PickList Value for the company of 'NewsItemCreationParameters'  and field "CompanyType", Status : <a status> , Item Origin : <an item origin> , Summary : <a string> +  the PickList Value for the company of 'NewsItemCreationParameters'  and field "CompanyType" , Essential : <an essential> ,Essential Type <an essential type> , Article summary : <a string> To Destination <a destination> , Relate it to the company of 'NewsItemCreationParameters']]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A6">
+          <ExpressionDefinition>
+            <Text><![CDATA[Send the news item received in 'NewsItemCreationParameters' with the Template Name <a string> ,Title : <a string> + the name of the company of 'NewsItemCreationParameters' , Status : <a status> , Item Origin : <an item origin> , Summary : <a string> , Essential : <an essential> ,Essential Type <an essential type> , Article summary : <a string> To Destination <a destination> , Relate it to the company of 'NewsItemCreationParameters']]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C1">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C10">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C15">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C16">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C5">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C4">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C13">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C11">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C12">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <Partition DefId="C3">
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA["מהימנות נמוכה"]]></Param>
+                                                  </Expression>
+                                                  <Partition DefId="C8">
+                                                    <Condition>
+                                                      <Expression>
+                                                        <Param><![CDATA[false]]></Param>
+                                                      </Expression>
+                                                      <Partition DefId="C2">
+                                                        <Condition>
+                                                          <Expression>
+                                                            <Param><![CDATA[true]]></Param>
+                                                          </Expression>
+                                                          <Partition DefId="C9">
+                                                            <Condition>
+                                                              <Expression>
+                                                                <Param><![CDATA[true]]></Param>
+                                                              </Expression>
+                                                              <ActionSet>
+                                                                <Action DefId="A1">
+                                                                  <Expression>
+                                                                    <Param><![CDATA["1"]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                                <Action DefId="A6">
+                                                                  <Expression />
+                                                                </Action>
+                                                              </ActionSet>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                      </Partition>
+                                                    </Condition>
+                                                    <Condition>
+                                                      <Expression>
+                                                        <Param><![CDATA[true]]></Param>
+                                                      </Expression>
+                                                      <Partition DefId="C7">
+                                                        <Condition>
+                                                          <Expression>
+                                                            <Param><![CDATA[false]]></Param>
+                                                          </Expression>
+                                                          <ActionSet>
+                                                            <Action DefId="A1">
+                                                              <Expression>
+                                                                <Param><![CDATA["2"]]></Param>
+                                                              </Expression>
+                                                            </Action>
+                                                            <Action DefId="A5">
+                                                              <Expression />
+                                                            </Action>
+                                                            <Action DefId="A6">
+                                                              <Expression />
+                                                            </Action>
+                                                          </ActionSet>
+                                                        </Condition>
+                                                        <Condition>
+                                                          <Expression>
+                                                            <Param><![CDATA[true]]></Param>
+                                                          </Expression>
+                                                          <ActionSet>
+                                                            <Action DefId="A1">
+                                                              <Expression>
+                                                                <Param><![CDATA["3"]]></Param>
+                                                              </Expression>
+                                                            </Action>
+                                                            <Action DefId="A5">
+                                                              <Expression>
+                                                                <Param><![CDATA[the account limitation end date of the bank account limitation history]]></Param>
+                                                              </Expression>
+                                                            </Action>
+                                                            <Action DefId="A6">
+                                                              <Expression />
+                                                            </Action>
+                                                          </ActionSet>
+                                                        </Condition>
+                                                      </Partition>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA["מהימנות ודאית"]]></Param>
+                                                  </Expression>
+                                                  <Partition DefId="C8">
+                                                    <Condition>
+                                                      <Expression>
+                                                        <Param><![CDATA[false]]></Param>
+                                                      </Expression>
+                                                      <Partition DefId="C2">
+                                                        <Condition>
+                                                          <Expression>
+                                                            <Param><![CDATA[true]]></Param>
+                                                          </Expression>
+                                                          <Partition DefId="C9">
+                                                            <Condition>
+                                                              <Expression>
+                                                                <Param><![CDATA[true]]></Param>
+                                                              </Expression>
+                                                              <ActionSet>
+                                                                <Action DefId="A1">
+                                                                  <Expression>
+                                                                    <Param><![CDATA["4"]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                                <Action DefId="A2">
+                                                                  <Expression>
+                                                                    <Param><![CDATA["NewsItemTemplate_AccoutLimitationChangeReliabilty"]]></Param>
+                                                                    <Param><![CDATA["הגבלה ישנה לחשבון של "]]></Param>
+                                                                    <Param><![CDATA[Status_Auto]]></Param>
+                                                                    <Param><![CDATA[ItemOrigin_RobotBankIsrael]]></Param>
+                                                                    <Param><![CDATA[""]]></Param>
+                                                                    <Param><![CDATA[Essential_VeryEssential]]></Param>
+                                                                    <Param><![CDATA[EssentialType_Negative]]></Param>
+                                                                    <Param><![CDATA[""]]></Param>
+                                                                    <Param><![CDATA[Destination_External]]></Param>
+                                                                  </Expression>
+                                                                </Action>
+                                                                <Action DefId="A6">
+                                                                  <Expression>
+                                                                    <Param />
+                                                                    <Param />
+                                                                    <Param />
+                                                                    <Param />
+                                                                    <Param />
+                                                                    <Param />
+                                                                    <Param />
+                                                                    <Param />
+                                                                    <Param />
+                                                                  </Expression>
+                                                                </Action>
+                                                              </ActionSet>
+                                                            </Condition>
+                                                          </Partition>
+                                                        </Condition>
+                                                      </Partition>
+                                                    </Condition>
+                                                    <Condition>
+                                                      <Expression>
+                                                        <Param><![CDATA[true]]></Param>
+                                                      </Expression>
+                                                      <ActionSet>
+                                                        <Action DefId="A1">
+                                                          <Expression>
+                                                            <Param><![CDATA["5"]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A5">
+                                                          <Expression>
+                                                            <Param><![CDATA[the account limitation end date of the bank account limitation history]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                        <Action DefId="A6">
+                                                          <Expression>
+                                                            <Param><![CDATA["NewsItemTemplate_AccoutLimitationCreationHighReliabilty"]]></Param>
+                                                            <Param><![CDATA["חשבון מוגבל של "]]></Param>
+                                                            <Param><![CDATA[Status_Auto]]></Param>
+                                                            <Param><![CDATA[ItemOrigin_RobotBankIsrael]]></Param>
+                                                            <Param><![CDATA[""]]></Param>
+                                                            <Param><![CDATA[Essential_VeryEssential]]></Param>
+                                                            <Param><![CDATA[EssentialType_Negative]]></Param>
+                                                            <Param><![CDATA[""]]></Param>
+                                                            <Param><![CDATA[Destination_External]]></Param>
+                                                          </Expression>
+                                                        </Action>
+                                                      </ActionSet>
+                                                    </Condition>
+                                                  </Partition>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#ForeColor">#ff000000</Data>
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[Teststr]]></Data>
+      <Data Name="Definitions(A1)#Width">75</Data>
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[Create News Item For Chagne Reliability]]></Data>
+      <Data Name="Definitions(A2)#Width">643</Data>
+      <Data Name="Definitions(A2)[0]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A2)[1]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A2)[2]#HeaderText"><![CDATA[a status]]></Data>
+      <Data Name="Definitions(A2)[3]#HeaderText"><![CDATA[an item origin]]></Data>
+      <Data Name="Definitions(A2)[4]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A2)[5]#HeaderText"><![CDATA[an essential]]></Data>
+      <Data Name="Definitions(A2)[6]#HeaderText"><![CDATA[an essential type]]></Data>
+      <Data Name="Definitions(A2)[7]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A2)[8]#HeaderText"><![CDATA[a destination]]></Data>
+      <Data Name="Definitions(A5)#HeaderText"><![CDATA[Update End Limitation Date]]></Data>
+      <Data Name="Definitions(A5)#Width">366</Data>
+      <Data Name="Definitions(A6)#HeaderText"><![CDATA[Create News]]></Data>
+      <Data Name="Definitions(A6)#Width">806</Data>
+      <Data Name="Definitions(A6)[0]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A6)[1]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A6)[2]#HeaderText"><![CDATA[a status]]></Data>
+      <Data Name="Definitions(A6)[3]#HeaderText"><![CDATA[an item origin]]></Data>
+      <Data Name="Definitions(A6)[4]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A6)[5]#HeaderText"><![CDATA[an essential]]></Data>
+      <Data Name="Definitions(A6)[6]#HeaderText"><![CDATA[an essential type]]></Data>
+      <Data Name="Definitions(A6)[7]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A6)[8]#HeaderText"><![CDATA[a destination]]></Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[BankAccount Entity Exists]]></Data>
+      <Data Name="Definitions(C10)#HeaderText"><![CDATA[Bank account limitation history Entity Exisst]]></Data>
+      <Data Name="Definitions(C11)#HeaderText"><![CDATA[Company bank account Status   Not deleted]]></Data>
+      <Data Name="Definitions(C12)#HeaderText"><![CDATA[Company status deleted]]></Data>
+      <Data Name="Definitions(C13)#HeaderText"><![CDATA[Company not null]]></Data>
+      <Data Name="Definitions(C14)#HeaderText"><![CDATA[account status defined ]]></Data>
+      <Data Name="Definitions(C15)#HeaderText"><![CDATA[Bank account limitation history Entity is not deleted]]></Data>
+      <Data Name="Definitions(C16)#HeaderText"><![CDATA[Status Is not Bitul Agbala]]></Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[establish year defined]]></Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[Reliabilty]]></Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[BankAccountLimitationHistoryEndDateExist]]></Data>
+      <Data Name="Definitions(C5)#HeaderText"><![CDATA[BankAccountLimitation Exists (fror bank account)]]></Data>
+      <Data Name="Definitions(C6)#HeaderText"><![CDATA[CompanyBankAccount Exists]]></Data>
+      <Data Name="Definitions(C7)#HeaderText"><![CDATA[Check Validation History Source]]></Data>
+      <Data Name="Definitions(C8)#HeaderText"><![CDATA[UpToDate Limitation]]></Data>
+      <Data Name="Definitions(C9)#HeaderText"><![CDATA[End Limitation After Company Creation Date]]></Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

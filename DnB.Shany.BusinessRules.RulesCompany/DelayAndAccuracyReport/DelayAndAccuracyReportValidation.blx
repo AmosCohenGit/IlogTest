@@ -1,0 +1,91 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">4059ed8c-0026-4ff9-b9d6-dc6926a2f33b</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.RulesCompany.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">TradistAllowReportsDelays</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">omerm</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-10-27T10:33:53.4952448Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-12T13:22:52.9228051Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">omerm</Author>
+    </Properties>
+    <Body><![CDATA[if all of the following conditions are true :
+-the after of the company before after entity pair is not null
+-the company management of the after of the company before after entity pair is not null
+-the company management of the after of the company before after entity pair is tradist allow reports delays is true ,
+
+then Add ValidationRequest to ShanyValidationResult with Key "TradistAllowReportsDelays"  DebugMsg "חברה מתלוננת על דיווחים" FriendlyMsg "חברה מתלוננת על דיווחים" Priority 1;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">c5ea7a16-adc7-4b70-9bce-068d22acf5a9</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.RulesCompany.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CompanyTradeRelation_Status_SuspectReturned</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">omerm</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-13T09:37:37.0445153Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-13T07:04:13.0801499Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">omerm</Author>
+    </Properties>
+    <Body><![CDATA[if all of the following conditions are true :
+- the company trade relations is not null
+- the company trade relations is status defined
+- the status of the company trade relations is the PickList Key for entityType "CompanyTradeRelations" and field "Status" when the Value of the field is "חשוד כממוחזר",
+
+then Add ValidationRequest to ShanyValidationResult with Key "CompanyTradeRelation_Status_SuspectReturned" DebugMsg "קשר חשוד כממוחזר" FriendlyMsg "קשר חשוד כממוחזר" Priority 1;
+]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">1adcb9a8-719f-4f05-80da-4dd75956d951</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.RulesCompany.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CompanyScoreRank</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">omerm</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-12-14T09:48:19.1908413Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-13T07:20:45.3197477Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">omerm</Author>
+    </Properties>
+    <Body><![CDATA[
+if all of the following conditions are true :
+- the company score is not null
+- the company score is dnb rank defined
+- (the dnb rank of the company score is the PickList Key for entityType "CompanyScore" and field "DnBRank" when the Value of the field is "1" or the dnb rank of the company score is the PickList Key for entityType "CompanyScore" and field "DnBRank" when the Value of the field is "2"),
+
+then Add ValidationRequest to ShanyValidationResult with Key "CompanyScoreRank" DebugMsg "פיגור לחברה בדירוג גבוה" FriendlyMsg "פיגור לחברה בדירוג גבוה" Priority 1;
+]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">419d801e-bf77-45b1-9eba-8f61f830cea9</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.RulesCompany.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">SupplierReportsDelayCountInTheLastYear</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">omerm</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-14T08:53:03.0295156Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-13T08:22:58.7427299Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">omerm</Author>
+    </Properties>
+    <Body><![CDATA[if all of the following conditions are true :
+- the company score is not null
+- the company score statistics of the company score is not null
+- the supplier reports delay count of the company score statistics of the company score is 0,
+
+then Add ValidationRequest to ShanyValidationResult with Key "SupplierReportsDelayCountInTheLastYear" DebugMsg "חברה אשר לא פיגרה בתקופה האחרונה" FriendlyMsg "חברה אשר לא פיגרה בתקופה האחרונה" Priority 1;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">8ef017cf-5774-4a4e-85e8-2a6e6f8a522e</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.RulesCompany.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">SupplierReportsAccuracyCountInTheLastYear</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">omerm</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-14T08:53:03.0295156Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-13T08:35:57.1985677Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">omerm</Author>
+    </Properties>
+    <Body><![CDATA[if all of the following conditions are true :
+- the company score is not null
+- the company score statistics of the company score is not null
+- the supplier reports accuracy count of the company score statistics of the company score  + the supplier reports usually accuracy count of the company score statistics of the company score  is more than 2
+
+then Add ValidationRequest to ShanyValidationResult with Key "SupplierReportsAccuracyCountInTheLastYear" DebugMsg "חברה אשר דייקה בתקופה האחרונה" FriendlyMsg "חברה אשר דייקה בתקופה האחרונה" Priority 1;]]></Body>
+  </Rule>
+</Rules>

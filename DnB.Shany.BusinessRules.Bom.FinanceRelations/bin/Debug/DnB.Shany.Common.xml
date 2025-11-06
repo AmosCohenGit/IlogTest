@@ -1,0 +1,313 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>DnB.Shany.Common</name>
+    </assembly>
+    <members>
+        <member name="T:DnB.Shany.Common.Cache">
+            <summary>
+            Caches data
+            </summary>
+        </member>
+        <member name="M:DnB.Shany.Common.Cache.GetDefaultCache">
+            <summary>
+            Returns the default cahce
+            </summary>
+            <returns>the dfault cache</returns>
+        </member>
+        <member name="M:DnB.Shany.Common.Cache.Insert(System.String,System.Object,System.TimeSpan)">
+            <summary>
+            Inserts an item to cache for an absolute period time 
+            </summary>
+            <param name="key">object key</param>
+            <param name="val">object value</param>
+        </member>
+        <member name="M:DnB.Shany.Common.Cache.InsertNeverExpired(System.String,System.Object)">
+            <summary>
+            Inserts an item to cache for an absolute period time 
+            </summary>
+            <param name="key">object key</param>
+            <param name="val">object value</param>
+        </member>
+        <member name="M:DnB.Shany.Common.Cache.InsertSlidng(System.String,System.Object,System.TimeSpan)">
+            <summary>
+            Inserts an item to cache for a sliding period time 
+            </summary>
+            <param name="key">object key</param>
+            <param name="val">object value</param>
+        </member>
+        <member name="M:DnB.Shany.Common.Cache.Insert(System.String,System.Object,System.DateTime)">
+            <summary>
+            Inserts an item to cache to expire in an absolute time
+            </summary>
+            <param name="key">object key</param>
+            <param name="val">object value</param>
+            <param name="dt">When to expire</param>
+        </member>
+        <member name="M:DnB.Shany.Common.Cache.Remove(System.String)">
+            <summary>
+            Removes Item cache by key
+            </summary>
+            <param name="key">key of item</param>
+        </member>
+        <member name="M:DnB.Shany.Common.Cache.Flush">
+            <summary>
+            Flushes Cache
+            </summary>
+        </member>
+        <member name="M:DnB.Shany.Common.Cache.Contains(System.String)">
+            <summary>
+            Check, whether key exsits in the cache
+            </summary>
+            <param name="key">string, the key to check</param>
+            <returns>bool</returns>
+        </member>
+        <member name="P:DnB.Shany.Common.Cache.Item(System.String)">
+            <summary>
+            Get object from chache
+            </summary>
+            <param name="key">object key</param>
+            <returns>oobject value</returns>
+        </member>
+        <member name="M:DnB.Shany.Common.CommonExtensionMethods.ToShanyString(System.DateTime)">
+            <summary>
+            Return the DateTime as string in fix pattern dd/MM/yyyy HH:mm:ss
+            </summary>
+            <param name="dt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DnB.Shany.Common.CommonExtensionMethods.ToShortShanyString(System.DateTime)">
+            <summary>
+            Return the DateTime as string in fix pattern dd/MM/yyyy HH:mm:ss
+            </summary>
+            <param name="dt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DnB.Shany.Common.CommonExtensionMethods.GetShanyStringFormat(System.DateTime)">
+            <summary>
+            Return the DateTime  pattern dd/MM/yyyy HH:mm:ss
+            </summary>
+            <param name="dt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DnB.Shany.Common.CommonExtensionMethods.GetShortShanyStringFormat(System.DateTime)">
+            <summary>
+            Return the DateTime  pattern dd/MM/yyyy HH:mm:ss
+            </summary>
+            <param name="dt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DnB.Shany.Common.CommonExtensionMethods.GetShanyCulture(System.DateTime)">
+            <summary>
+            Return ShanyCulture HE-IL
+            </summary>
+            <param name="dt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DnB.Shany.Common.CommonExtensionMethods.GetShanyCultureInfo">
+            <summary>
+            Return ShanyCulture HE-IL
+            </summary>
+            <param name="dt"></param>
+            <returns></returns>
+        </member>
+        <member name="T:DnB.Shany.Common.CultureUtils">
+            <summary>
+            Culture Utils
+            </summary>
+        </member>
+        <member name="M:DnB.Shany.Common.CultureUtils.RunWithConfiguredCulture">
+            <summary>
+            Runs current thread with a configured culture
+            </summary>
+        </member>
+        <member name="T:DnB.Shany.Common.Errors">
+            <summary>
+              A strongly-typed resource class, for looking up localized strings, etc.
+            </summary>
+        </member>
+        <member name="P:DnB.Shany.Common.Errors.ResourceManager">
+            <summary>
+              Returns the cached ResourceManager instance used by this class.
+            </summary>
+        </member>
+        <member name="P:DnB.Shany.Common.Errors.Culture">
+            <summary>
+              Overrides the current thread's CurrentUICulture property for all
+              resource lookups using this strongly typed resource class.
+            </summary>
+        </member>
+        <member name="P:DnB.Shany.Common.Errors.Error_0201001">
+            <summary>
+              Looks up a localized string similar to Exception.
+            </summary>
+        </member>
+        <member name="P:DnB.Shany.Common.Errors.Error_0204001">
+            <summary>
+              Looks up a localized string similar to Error writing log.
+            </summary>
+        </member>
+        <member name="T:DnB.Shany.Common.IService">
+            <summary>
+            Service Interface  to be defined for context
+            Each Service in the context must implement this interface
+            </summary>
+        </member>
+        <member name="T:DnB.Shany.Common.Tasks.TaskStatus">
+            <summary>
+            Tasks statuses
+            </summary>
+        </member>
+        <member name="T:DnB.Shany.Common.Tasks.ITask">
+            <summary>
+            Interfaces for creating tasks to be run for schedule service
+            </summary>
+        </member>
+        <member name="P:DnB.Shany.Common.Tasks.ITask.LastExecuteTime">
+            <summary>
+            When the Task last excecuted
+            </summary>
+        </member>
+        <member name="P:DnB.Shany.Common.Tasks.ITask.Frequency">
+            <summary>
+            Task Frequency
+            </summary>
+        </member>
+        <member name="P:DnB.Shany.Common.Tasks.ITask.StartDate">
+            <summary>
+            When to start the task
+            </summary>
+        </member>
+        <member name="P:DnB.Shany.Common.Tasks.ITask.NextExecuteTime">
+            <summary>
+            Next time the task is due to run
+            </summary>
+        </member>
+        <member name="P:DnB.Shany.Common.Tasks.ITask.Status">
+            <summary>
+            Task status
+            </summary>
+        </member>
+        <member name="P:DnB.Shany.Common.Tasks.ITask.LastError">
+            <summary>
+            Last error in task
+            </summary>
+        </member>
+        <member name="P:DnB.Shany.Common.Tasks.ITask.ID">
+            <summary>
+            Task ID
+            </summary>
+        </member>
+        <member name="T:DnB.Shany.Common.Logger">
+            <summary>
+            Logs information to a destindation by a configuration file
+            </summary>
+        </member>
+        <member name="M:DnB.Shany.Common.Logger.Log(System.String,System.Int32,DnB.Shany.Common.Logger.LogCategories,DnB.Shany.Common.Logger.LogPriority,DnB.Shany.Common.Logger.LogSeverity)">
+            <summary>
+            Logs an event log to data source as set in configuration files
+            </summary>
+            <param name="message">message of the event</param>
+            <param name="eventID">ID of event</param>
+            <param name="category">event category</param>
+            <param name="priority">event priority for filtering</param>
+            <param name="severity">event severit - error, information...</param>		
+        </member>
+        <member name="M:DnB.Shany.Common.Logger.Log(System.String,System.Int32,DnB.Shany.Common.Logger.LogCategories,System.Exception,System.Collections.Generic.List{System.Collections.Generic.KeyValuePair{System.String,System.Object}})">
+            <summary>
+            Write Exception to log
+            </summary>
+            <param name="message">message of the event</param>
+            <param name="eventID">ID of event</param>
+            <param name="category">event category</param>        		
+            <param name="ex">Exception</param>	
+        </member>
+        <member name="M:DnB.Shany.Common.Logger.Log(System.String,System.Int32,DnB.Shany.Common.Logger.LogCategories,DnB.Shany.Common.Logger.LogPriority,DnB.Shany.Common.Logger.LogSeverity,System.String)">
+            <summary>
+            Logs an event log to data source as set in configuration files
+            </summary>
+            <param name="message">message of the event</param>
+            <param name="eventID">ID of event</param>
+            <param name="category">event category</param>
+            <param name="priority">event priority for filtering</param>
+            <param name="severity">event severit - error, information...</param>
+            <param name="description">Description of meesage</param>		
+        </member>
+        <member name="M:DnB.Shany.Common.Logger.Log(System.String,System.Int32,DnB.Shany.Common.Logger.LogCategories,DnB.Shany.Common.Logger.LogPriority,DnB.Shany.Common.Logger.LogSeverity,System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>
+            Logs an event log to data source as set in configuration files
+            </summary>
+            <param name="message">message of the event</param>
+            <param name="eventID">ID of event</param>
+            <param name="category">event category</param>
+            <param name="priority">event priority for filtering</param>
+            <param name="severity">event severit - error, information...</param>
+            <param name="extendedProperties">more info on the event</param>
+        </member>
+        <member name="T:DnB.Shany.Common.Logger.LogCategories">
+            <summary>
+            Logger categories
+            </summary>
+        </member>
+        <member name="T:DnB.Shany.Common.Logger.LogPriority">
+            <summary>
+            Priority of log
+            </summary>
+        </member>
+        <member name="F:DnB.Shany.Common.Logger.LogPriority.High">
+            <summary>
+            Use for exceptions, goes with LogSeverity.Error 
+            </summary>
+        </member>
+        <member name="F:DnB.Shany.Common.Logger.LogPriority.Normal">
+            <summary>
+            Use for General , goes with LogSeverity.Warning 
+            </summary>
+        </member>
+        <member name="F:DnB.Shany.Common.Logger.LogPriority.Information">
+            <summary>
+            Use for Information, goes with LogSeverity.Information 
+            </summary>
+        </member>
+        <member name="F:DnB.Shany.Common.Logger.LogPriority.InformationVerbose">
+            <summary>
+            Use for Information Who Write To Log In The Beginning And In The End Of The Function
+            goes with LogSeverity.Information 
+            </summary>
+        </member>
+        <member name="T:DnB.Shany.Common.Logger.LogSeverity">
+            <summary>
+            Severity of log
+            </summary>
+        </member>
+        <member name="T:DnB.Shany.Common.ShanyException">
+            <summary>
+            General exception for all exception that will be in the system
+            </summary>
+        </member>
+        <member name="M:DnB.Shany.Common.ShanyException.#ctor(System.String,System.String)">
+            <summary>
+            Exception with message constructor
+            </summary>
+            <param name="message">the message to insert to the calling application(friendly error message)</param>
+        </member>
+        <member name="M:DnB.Shany.Common.ShanyException.#ctor(System.String,System.String,System.Exception)">
+            <summary>
+            Exception with message constructor and innerException
+            </summary>
+            <param name="friendlyMessage">frienly user message</param>
+            <param name="debugMessage">debug message</param>
+            <param name="innerException">inner exception</param>
+        </member>
+        <member name="P:DnB.Shany.Common.ShanyException.FriendlyMessage">
+            <summary>
+            Message that will show to the user
+            </summary>       
+        </member>
+        <member name="P:DnB.Shany.Common.ShanyException.DebugMessage">
+            <summary>
+            Message for internal use only
+            </summary>   
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,833 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.RulesEshkol.Eshkol</brprop:Package>
+    <brprop:LastModificationAuthor>adiy</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2011-05-29T11:51:46.6671941Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2010-04-26T07:52:19.8129044Z</brprop:CreationDate>
+    <brprop:Author>rane</brprop:Author>
+    <brprop:Name>Policy</brprop:Name>
+    <brprop:Uuid>2171ec4d-fd27-41e2-80c8-0276cf64787e</brprop:Uuid>
+    <Locale xmlns="http://schemas.ilog.com/Rules/1.1/Properties">en_US</Locale>
+  </Properties>
+  <Body>
+    <Properties>
+      <Property Name="Check.Gap">false</Property>
+      <Property Name="Check.Overlap">false</Property>
+    </Properties>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the before of the project before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the project before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[<an object> is not null is true]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C5">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[<an object> is true]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[<an object> is not <an object>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A10">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the project phase of the before of the project before after entity pair  to  <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A9">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the project name of the before of the project before after entity pair  to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A8">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the city of the before of the project before after entity pair to <a city>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A7">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the project location of the before of the project before after entity pair  to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A6">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the structure type of the before of the project before after entity pair  to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A5">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the buildings of the before of the project before after entity pair to <a number>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A4">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the square meter of the before of the project before after entity pair to <a number>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A3">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the stories of the before of the project before after entity pair to <a number>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the residential units of the before of the project before after entity pair to <a number>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A11">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the value changed of the before of the project before after entity pair to <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set Teststr to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C1">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression />
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression />
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[the project phase of the before of the project before after entity pair]]></Param>
+                            <Param><![CDATA[the project phase of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A10">
+                              <Expression>
+                                <Param><![CDATA[the project phase of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A9">
+                              <Expression>
+                                <Param><![CDATA[the project name of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A8">
+                              <Expression />
+                            </Action>
+                            <Action DefId="A7">
+                              <Expression>
+                                <Param><![CDATA[the project location of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A6">
+                              <Expression>
+                                <Param><![CDATA[the structure type of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[the buildings of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA[the square meter of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA[the stories of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[the residential units of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A11">
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["1"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[the project name of the after of the project before after entity pair]]></Param>
+                  </Expression>
+                  <Partition DefId="C4">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[the project name of the before of the project before after entity pair]]></Param>
+                        <Param><![CDATA[the project name of the after of the project before after entity pair]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A10">
+                          <Expression>
+                            <Param><![CDATA[the project phase of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A9">
+                          <Expression>
+                            <Param><![CDATA[the project name of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A8">
+                          <Expression />
+                        </Action>
+                        <Action DefId="A7">
+                          <Expression>
+                            <Param><![CDATA[the project location of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A6">
+                          <Expression>
+                            <Param><![CDATA[the structure type of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A5">
+                          <Expression>
+                            <Param><![CDATA[the buildings of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A4">
+                          <Expression>
+                            <Param><![CDATA[the square meter of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A3">
+                          <Expression>
+                            <Param><![CDATA[the stories of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A2">
+                          <Expression>
+                            <Param><![CDATA[the residential units of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A11">
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA["2"]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                  </Partition>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[the city of the after of the project before after entity pair]]></Param>
+                  </Expression>
+                  <Partition DefId="C4">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[the city of the before of the project before after entity pair]]></Param>
+                        <Param><![CDATA[the city of the after of the project before after entity pair]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A10">
+                          <Expression>
+                            <Param><![CDATA[the project phase of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A9">
+                          <Expression>
+                            <Param><![CDATA[the project name of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A8">
+                          <Expression />
+                        </Action>
+                        <Action DefId="A7">
+                          <Expression>
+                            <Param><![CDATA[the project location of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A6">
+                          <Expression>
+                            <Param><![CDATA[the structure type of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A5">
+                          <Expression>
+                            <Param><![CDATA[the buildings of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A4">
+                          <Expression>
+                            <Param><![CDATA[the square meter of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A3">
+                          <Expression>
+                            <Param><![CDATA[the stories of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A2">
+                          <Expression>
+                            <Param><![CDATA[the residential units of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A11">
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA["3"]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                  </Partition>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[the project location of the after of the project before after entity pair]]></Param>
+                  </Expression>
+                  <Partition DefId="C4">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[the project location of the before of the project before after entity pair]]></Param>
+                        <Param><![CDATA[the project location of the after of the project before after entity pair]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A10">
+                          <Expression>
+                            <Param><![CDATA[the project phase of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A9">
+                          <Expression>
+                            <Param><![CDATA[the project name of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A8">
+                          <Expression />
+                        </Action>
+                        <Action DefId="A7">
+                          <Expression>
+                            <Param><![CDATA[the project location of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A6">
+                          <Expression>
+                            <Param><![CDATA[the structure type of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A5">
+                          <Expression>
+                            <Param><![CDATA[the buildings of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A4">
+                          <Expression>
+                            <Param><![CDATA[the square meter of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A3">
+                          <Expression>
+                            <Param><![CDATA[the stories of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A2">
+                          <Expression>
+                            <Param><![CDATA[the residential units of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A11">
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA["4"]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                  </Partition>
+                </Condition>
+                <Condition>
+                  <Expression />
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression />
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[the structure type of the before of the project before after entity pair]]></Param>
+                            <Param><![CDATA[the structure type of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A10">
+                              <Expression>
+                                <Param><![CDATA[the project phase of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A9">
+                              <Expression>
+                                <Param><![CDATA[the project name of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A8">
+                              <Expression />
+                            </Action>
+                            <Action DefId="A7">
+                              <Expression>
+                                <Param><![CDATA[the project location of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A6">
+                              <Expression>
+                                <Param><![CDATA[the structure type of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[the buildings of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA[the square meter of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA[the stories of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[the residential units of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A11">
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["5"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+                <Condition>
+                  <Expression />
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[the after of the project before after entity pair is buildings defined]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[the buildings of the before of the project before after entity pair]]></Param>
+                            <Param><![CDATA[the buildings of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A10">
+                              <Expression>
+                                <Param><![CDATA[the project phase of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A9">
+                              <Expression>
+                                <Param><![CDATA[the project name of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A8">
+                              <Expression />
+                            </Action>
+                            <Action DefId="A7">
+                              <Expression>
+                                <Param><![CDATA[the project location of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A6">
+                              <Expression>
+                                <Param><![CDATA[the structure type of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[the buildings of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA[the square meter of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA[the stories of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[the residential units of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A11">
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["6"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+                <Condition>
+                  <Expression />
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[the after of the project before after entity pair is square meter defined]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[the square meter of the before of the project before after entity pair]]></Param>
+                            <Param><![CDATA[the square meter of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A10">
+                              <Expression>
+                                <Param><![CDATA[the project phase of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A9">
+                              <Expression>
+                                <Param><![CDATA[the project name of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A8">
+                              <Expression />
+                            </Action>
+                            <Action DefId="A7">
+                              <Expression>
+                                <Param><![CDATA[the project location of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A6">
+                              <Expression>
+                                <Param><![CDATA[the structure type of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[the buildings of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA[the square meter of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA[the stories of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[the residential units of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A11">
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["7"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+                <Condition>
+                  <Expression />
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[the after of the project before after entity pair is stories defined]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[the stories of the before of the project before after entity pair]]></Param>
+                            <Param><![CDATA[the stories of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A10">
+                              <Expression>
+                                <Param><![CDATA[the project phase of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A9">
+                              <Expression>
+                                <Param><![CDATA[the project name of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A8">
+                              <Expression />
+                            </Action>
+                            <Action DefId="A7">
+                              <Expression>
+                                <Param><![CDATA[the project location of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A6">
+                              <Expression>
+                                <Param><![CDATA[the structure type of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[the buildings of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA[the square meter of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA[the stories of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[the residential units of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A11">
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["8"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+                <Condition>
+                  <Expression />
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[the after of the project before after entity pair is residential units defined]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[the residential units of the before of the project before after entity pair]]></Param>
+                            <Param><![CDATA[the residential units of the after of the project before after entity pair]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A10">
+                              <Expression>
+                                <Param><![CDATA[the project phase of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A9">
+                              <Expression>
+                                <Param><![CDATA[the project name of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A8">
+                              <Expression />
+                            </Action>
+                            <Action DefId="A7">
+                              <Expression>
+                                <Param><![CDATA[the project location of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A6">
+                              <Expression>
+                                <Param><![CDATA[the structure type of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA[the buildings of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA[the square meter of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA[the stories of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[the residential units of the after of the project before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A11">
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["9"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+                <Condition>
+                  <Expression />
+                  <Partition DefId="C4">
+                    <Condition>
+                      <Expression />
+                      <ActionSet>
+                        <Action DefId="A11">
+                          <Expression>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA["10"]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[Test str]]></Data>
+      <Data Name="Definitions(A1)#TextAlign">Center</Data>
+      <Data Name="Definitions(A1)#Width">137</Data>
+      <Data Name="Definitions(A10)#HeaderText"><![CDATA[Set project phase]]></Data>
+      <Data Name="Definitions(A11)#HeaderText"><![CDATA[ האם השתנתה ישות]]></Data>
+      <Data Name="Definitions(A11)#TextAlign">Center</Data>
+      <Data Name="Definitions(A11)#Width">85</Data>
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[Set residential units]]></Data>
+      <Data Name="Definitions(A3)#HeaderText"><![CDATA[Set stories]]></Data>
+      <Data Name="Definitions(A4)#HeaderText"><![CDATA[Set square meter]]></Data>
+      <Data Name="Definitions(A5)#HeaderText"><![CDATA[Set buildings]]></Data>
+      <Data Name="Definitions(A6)#HeaderText"><![CDATA[Set structure type]]></Data>
+      <Data Name="Definitions(A7)#HeaderText"><![CDATA[Set project  location]]></Data>
+      <Data Name="Definitions(A8)#HeaderText"><![CDATA[Set city]]></Data>
+      <Data Name="Definitions(A9)#HeaderText"><![CDATA[Set project name]]></Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[ישות מבסיס נתונים קיימת]]></Data>
+      <Data Name="Definitions(C1)#TextAlign">Center</Data>
+      <Data Name="Definitions(C1)#Width">151</Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[ישות מרובוט קיימת]]></Data>
+      <Data Name="Definitions(C2)#TextAlign">Center</Data>
+      <Data Name="Definitions(C2)#Width">118</Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[בדוק שישות קיימת]]></Data>
+      <Data Name="Definitions(C3)#Width">251</Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[בדוק שינויים]]></Data>
+      <Data Name="Definitions(C4)#Width">304</Data>
+      <Data Name="Definitions(C4)[0]#HeaderText"><![CDATA[an object]]></Data>
+      <Data Name="Definitions(C4)[1]#HeaderText"><![CDATA[an object]]></Data>
+      <Data Name="Definitions(C5)#HeaderText"><![CDATA[בדוק שישות קיימת]]></Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

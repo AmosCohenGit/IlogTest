@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">3f8081cd-9cf3-4600-8552-789cfa9e8417</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.ExtraCalculation</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">UpdateCompanyScore</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-08-16T13:23:10.1074882Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-04-06T11:55:55.5771201Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- (the company legal status of the company score statistics is not one of { the PickList Key for entityType 
+			"CompanyScoreStatistics" and field "CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the 
+			PickList Key for entityType "CompanyScoreStatistics" and field "CompanyLegalStatus" when the Value of the field is 
+			"סיווג לא רלוונטי" })
+then
+set the connected companies seniority of the after of the company score before after entity pair to  the child seniority of the company score statistics;
+set the current assete current liabilities ratio of the after of the company score before after entity pair to the current ratio of the company score statistics;
+
+set the banking loans total assets ratio of the after of the company score before after entity pair to the leverage of the company score statistics;
+
+set the cash deposits total assets ratio of the after of the company score before after entity pair to the liquidity of the company score statistics;
+
+set the net profit of the after of the company score before after entity pair to the revah naki of the company score statistics;
+
+set the operative profitability of the after of the company score before after entity pair to the revah tifuli of the company score statistics;
+
+set the abroad acquisition percent of the after of the company score before after entity pair to the purchase behavior percent count of the company score statistics;
+
+set the accurate report payment percent of the after of the company score before after entity pair to the supplier reports accuracy count of the company score statistics;
+
+set the banking loans total assets ratio of the after of the company score before after entity pair to the leverage of the company score statistics;
+
+set the cash deposits total assets ratio of the after of the company score before after entity pair to the liquidity of the company score statistics;
+
+set the company attachments count of the after of the company score before after entity pair to the collateral attachments not limitaed count of the company score statistics;
+
+set the company seniority of the after of the company score before after entity pair to the company seniority of the company score statistics;
+
+set the employee statistics ratio of the after of the company score before after entity pair to the employee statistics ratio of the company score statistics;
+
+set the employees count of the after of the company score before after entity pair to the current employee amount of the company score statistics;
+
+set the final score of the after of the company score before after entity pair to the score of the after of the company score before after entity pair;
+
+set the limited accounts count of the after of the company score before after entity pair to the bank account limited count of the company score statistics;
+
+set the managers seniority of the after of the company score before after entity pair to the company contact position avg seniority of the company score statistics;
+
+set the negative supplier reports count of the after of the company score before after entity pair to the supplier reports bads count of the company score statistics;
+
+set the supplier reports count of the after of the company score before after entity pair to the supplier reports count of the company score statistics;
+
+set the delayed report payment percent of the after of the company score before after entity pair to the supplier reports delay count of the company score statistics;
+
+set the positive supplier reports count of the after of the company score before after entity pair to the supplier reports good trade relation count of the company score statistics;
+
+set the parent company employees count of the after of the company score before after entity pair to the parent company employee amount of the company score statistics;
+
+set the operative profitability of the after of the company score before after entity pair to the revah tifuli of the company score statistics;
+
+set the news item expending activities count of the after of the company score before after entity pair to  the news item summary B1 year count of the company score statistics;
+
+set the news item negative count of the after of the company score before after entity pair to the news item essential type neg2 years count of the company score statistics;
+
+set the news item positive count of the after of the company score before after entity pair to the news item essential type pos2 years count of the company score statistics;
+
+set the severe limitation count of the after of the company score before after entity pair to the severe limitation count of the company score statistics;
+
+set the sic4 activity type of the after of the company score before after entity pair to the sic code4 digits of the company score statistics;
+
+set the total balance years count of the after of the company score before after entity pair to the company balance count of the company score statistics;
+
+set the connected companies seniority of the after of the company score before after entity pair to the parent seniority of the company score statistics;
+
+set the current assete current liabilities ratio of the after of the company score before after entity pair to the current ratio of the company score statistics;
+
+set the last year company attachments count of the after of the company score before after entity pair to the collateral attachments1 years count of the company score statistics;
+
+set the legal entity type of the after of the company score before after entity pair to the company legal status of the company score statistics;
+
+set the sales forecast of the after of the company score before after entity pair to the forecast calculated sum of the company score statistics;
+
+
+
+
+]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">9241c8ec-82db-4dac-8c0a-94f022796391</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.ExtraCalculation</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">ExtraCalculations</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-09-05T13:07:41.5548235Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-08-08T16:46:27.1521076Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- (the company legal status of the company score statistics is not one of { the PickList Key for entityType 
+			"CompanyScoreStatistics" and field "CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the 
+			PickList Key for entityType "CompanyScoreStatistics" and field "CompanyLegalStatus" when the Value of the field is 
+			"סיווג לא רלוונטי" })
+		- the after of the company score before after entity pair is dnb rank defined is true
+then 
+
+set the final rank of the after of the company score before after entity pair to the dnb rank of the after of the company score before after entity pair;
+
+
+]]></Body>
+  </Rule>
+</Rules>

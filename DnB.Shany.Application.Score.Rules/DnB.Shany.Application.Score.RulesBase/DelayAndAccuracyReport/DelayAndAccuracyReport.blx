@@ -1,0 +1,148 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">d1379e19-ea7b-45fe-9f35-048792929d95</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DelayAndAccuracyReport</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T16:46:12.271606Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-23T18:28:21.0183822Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- ((the company score statistics is supplier reports count defined is true and  
+            the supplier reports count of the company score statistics is less than 1) 
+          or 
+			(the company score statistics is supplier reports count defined is false))
+then 
+AddGradeToCompany ( SectionKey= "DelayAndAccuracyReport" , Company= the company , CompanyScore=  the company score , NewGrade= 110 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">e661df4e-5798-487c-b786-0855caafc200</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DelayAndAccuracyReport2</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T16:46:12.271606Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T16:27:14.3438479Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- the supplier reports bads count of the company score statistics is 0
+then 
+AddGradeToCompany ( SectionKey= "DelayAndAccuracyReport" , Company= the company , CompanyScore=  the company score , NewGrade= 52 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">5cbd7beb-6ca7-403f-bc5f-75be354ca549</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DelayAndAccuracyReport3</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T16:46:12.271606Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T16:27:42.8794186Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- the supplier reports good trade relation count of the company score statistics is more than 0
+then 
+AddGradeToCompany ( SectionKey= "DelayAndAccuracyReport" , Company= the company , CompanyScore=  the company score , NewGrade= 12 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">c1fe0a2e-86cf-45e8-beff-1f2d84dc0661</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DelayAndAccuracyReport4</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T16:46:12.271606Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T16:30:39.0679423Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- the company score statistics is supplier reports count defined is true   
+		- the supplier reports count of the company score statistics is less than 1
+		- the supplier reports accuracy count of the company score statistics is more than 0
+		- (the supplier reports accuracy count of the company score statistics /  the supplier reports count of the company score statistics) * 100 is     
+          more than 60
+then 
+AddGradeToCompany ( SectionKey= "DelayAndAccuracyReport" , Company= the company , CompanyScore=  the company score , NewGrade= 6 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">55376ecf-0e98-4b18-a4da-bda72535213b</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DelayAndAccuracyReport5</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T16:46:12.2766061Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T16:42:50.7125749Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- the company score statistics is supplier reports count defined is true   
+		- the supplier reports count of the company score statistics is less than 1
+		- the supplier reports delay count of the company score statistics is more than 0
+		- (the supplier reports delay count of the company score statistics /  the supplier reports count of the company score statistics) * 100 is     
+          less than 15
+then 
+AddGradeToCompany ( SectionKey= "DelayAndAccuracyReport" , Company= the company , CompanyScore=  the company score , NewGrade= 75 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">23cc8041-02aa-4822-ae78-d48db117f4e6</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DelayAndAccuracyReport6</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T16:46:12.2766061Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T16:43:00.7927765Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- the company score statistics is supplier reports count defined is true   
+		- the supplier reports count of the company score statistics is less than 1
+		- the supplier reports delay count of the company score statistics is more than 0
+		- (the supplier reports delay count of the company score statistics /  the supplier reports count of the company score statistics) * 100 is     
+          more than 15 and at most 25
+then 
+AddGradeToCompany ( SectionKey= "DelayAndAccuracyReport" , Company= the company , CompanyScore=  the company score , NewGrade= 46 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">cb341c86-c212-4e75-8edf-cf5a7efba5e2</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DelayAndAccuracyReport7</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T16:46:12.2766061Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T16:43:18.9881404Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- the company score statistics is supplier reports count defined is true   
+		- the supplier reports count of the company score statistics is less than 1
+		- the supplier reports delay count of the company score statistics is more than 0
+		- (the supplier reports delay count of the company score statistics /  the supplier reports count of the company score statistics) * 100 is     
+          more than 25 and at most 75
+then 
+AddGradeToCompany ( SectionKey= "DelayAndAccuracyReport" , Company= the company , CompanyScore=  the company score , NewGrade= 38 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;]]></Body>
+  </Rule>
+</Rules>

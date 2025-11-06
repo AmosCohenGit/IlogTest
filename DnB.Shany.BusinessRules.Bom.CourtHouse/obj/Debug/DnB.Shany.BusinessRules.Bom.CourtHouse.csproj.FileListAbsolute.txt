@@ -1,0 +1,8 @@
+C:\DevProjects\Shany\Shany-BackOffice_1_159_1\VS-2008\DnB.Shany.BusinessRules\DnB.Shany.BusinessRules.Bom.CourtHouse\obj\Debug\ResolveAssemblyReference.cache
+C:\DevProjects\Shany\Shany-BackOffice_1_159_1\VS-2008\DnB.Shany.BusinessRules\DnB.Shany.BusinessRules.Bom.CourtHouse\obj\Debug\DnB.Shany.BusinessRules.Bom.CourtHouse.Errors.resources
+C:\DevProjects\Shany\Shany-BackOffice_1_159_1\VS-2008\DnB.Shany.BusinessRules\DnB.Shany.BusinessRules.Bom.CourtHouse\obj\Debug\DnB.Shany.BusinessRules.Bom.CourtHouse.FriednlyMessages.resources
+C:\DevProjects\Shany\Shany-BackOffice_1_159_1\VS-2008\DnB.Shany.BusinessRules\DnB.Shany.BusinessRules.Bom.CourtHouse\obj\Debug\DnB.Shany.BusinessRules.Bom.CourtHouse.csproj.GenerateResource.Cache
+C:\DevProjects\Shany\Main\VS-2008\DnB.Shany.BusinessRules\DnB.Shany.BusinessRules.Bom.CourtHouse\obj\Debug\ResolveAssemblyReference.cache
+C:\DevProjects\Shany\Main\VS-2008\DnB.Shany.BusinessRules\DnB.Shany.BusinessRules.Bom.CourtHouse\obj\Debug\DnB.Shany.BusinessRules.Bom.CourtHouse.Errors.resources
+C:\DevProjects\Shany\Main\VS-2008\DnB.Shany.BusinessRules\DnB.Shany.BusinessRules.Bom.CourtHouse\obj\Debug\DnB.Shany.BusinessRules.Bom.CourtHouse.FriednlyMessages.resources
+C:\DevProjects\Shany\Main\VS-2008\DnB.Shany.BusinessRules\DnB.Shany.BusinessRules.Bom.CourtHouse\obj\Debug\DnB.Shany.BusinessRules.Bom.CourtHouse.csproj.GenerateResource.Cache

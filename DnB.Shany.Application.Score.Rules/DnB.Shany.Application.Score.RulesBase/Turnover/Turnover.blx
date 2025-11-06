@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">afec0f66-7a74-4b40-bb8b-fc32e4898ea7</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.Turnover</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">Turnover</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-29T12:39:53.3226354Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T17:28:48.972739Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- the company score statistics is turnover tax years defined is true
+/*		- the company score statistics is f*/
+then 
+AddGradeToCompany ( SectionKey= "PurchaseBehavior" , Company= the company , CompanyScore=  the company score , NewGrade= 15 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;
+]]></Body>
+  </Rule>
+</Rules>

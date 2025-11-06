@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">3cb67553-963b-4f03-ab9d-f178d6999395</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.SpecialGradeConditions</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">IquiryStatus</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-11-01T17:43:20.3322537Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-03-28T17:20:06.9625306Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">motie</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- (the company legal status of the company score statistics is not one of { the PickList Key for entityType 
+			"CompanyScoreStatistics" and field "CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the 
+			PickList Key for entityType "CompanyScoreStatistics" and field "CompanyLegalStatus" when the Value of the field is 
+			"סיווג לא רלוונטי" })
+		- the company is inquiry status defined is true 
+		- the inquiry status of the company is the PickList Key for entityType "Company" and field "InquiryStatus" 
+			when the Value of the field is "חשוד כלא פעיל"
+		- the after of the company score before after entity pair is grade defined is true
+		- the grade of the after of the company score before after entity pair is more than 17
+then 
+AddExtraCalculationToScoreStatistics ( sectionKey = "DnB.Shany.BusinessRules.Score.RulesBase.ExtraCalculation.InquiryStatus" , GradeBeforeExtraCalculation = the final grade of the after of the company score before after entity pair,GradeAfterExtraCalculation = 17  , Company = the company , CompanyScore = the after of the company score before after entity pair, CompanyScoreStatistics = the company  score statistics, ShanyScoreExtraCalculationsResult =   ShanyScoreExtraCalculationsResult);
+set the final grade of the after of the company score before after entity pair to 17;]]></Body>
+  </Rule>
+</Rules>

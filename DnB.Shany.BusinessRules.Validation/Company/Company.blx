@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">8bc5c1b9-d586-46d1-90bc-0164d86e5f29</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Validation.Company</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">Company 1</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-04-22T10:52:45.7719317Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-03-03T16:22:16.9553535Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[
+if
+	all of the following conditions are true :
+- the after of the company before after entity pair is not null 
+- the after of the company before after entity pair is establish date defined is true and the after of the company before after entity pair is start activity date defined is true 
+-the establish date of the after of the company before after entity pair is after  the start activity date of the after of the company before after entity pair is  true,
+
+then Add ValidationRequest to pShanyValidationResult with Key "EstablishDateBiggerStartActivityDate" DebugMsg "שים לב! תאריך היסוד של החברה מאוחר לתאריך התחלת הפעילות, האם הינך בטוח?" FriendlyMsg "שים לב! תאריך היסוד של החברה מאוחר לתאריך התחלת הפעילות, האם הינך בטוח?" Priority 1;
+]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">85cf3c4b-192a-4248-adbd-8dc28d0f6eb0</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Validation.Company</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">Company 2</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-04-22T10:52:45.7749317Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-03-03T16:22:57.2393815Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if all of the following conditions are true :
+- the after of the company before after entity pair is not null 
+-the after of the company before after entity pair is establish date defined is false or the after of the company before after entity pair is start activity date defined is false
+
+-(the after of the company before after entity pair is establish year defined is true and the after of the company before after entity pair is start activity year defined is true) and the establish year of the after of the company before after entity pair is more than the start activity year of the after of the company before after entity pair is true,
+
+then Add ValidationRequest to pShanyValidationResult with Key "EstablishYearBiggerStartActivityYear" DebugMsg "שים לב! שנת היסוד של החברה מאוחרת לשנת התחלת הפעילות, האם הינך בטוח?" FriendlyMsg "שים לב! שנת היסוד של החברה מאוחרת לשנת התחלת הפעילות, האם הינך בטוח?" Priority 2;]]></Body>
+  </Rule>
+</Rules>

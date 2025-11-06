@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">9c72990a-8b91-41e5-b87c-f2e32ecc828b</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">B1</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-16T19:52:36.3771769Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-16T19:42:43.5071769Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if "12" contains "1"
+then 
+	 AddGradeToCompany ( SectionKey= "Finance" , Company= the company , CompanyScore= the company score , NewGrade= 193 , ShanyScoreGradeResult=  ShanyScoreGradeResult );]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">7e557ebe-142d-4161-855d-139a411e7d60</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">B2</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-16T20:25:33.9721769Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-16T20:24:23.5021769Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if "12" contains "1"
+then 
+	 AddGradeToCompany ( SectionKey= "Finance" , Company= the company , CompanyScore= the company score , NewGrade= 7 , ShanyScoreGradeResult=  ShanyScoreGradeResult );]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">4a267e37-4652-4a15-908d-88e98278bf79</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">B3</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-16T20:25:33.9721769Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-16T20:24:55.6971769Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if "12" contains "1"
+then 
+	 AddGradeToCompany ( SectionKey= "NewsItem" , Company= the company , CompanyScore= the company score , NewGrade= 87 , ShanyScoreGradeResult=  ShanyScoreGradeResult );]]></Body>
+  </Rule>
+</Rules>

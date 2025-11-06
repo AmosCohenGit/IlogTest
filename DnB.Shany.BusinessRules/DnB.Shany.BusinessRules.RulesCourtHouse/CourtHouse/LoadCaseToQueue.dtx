@@ -1,0 +1,1082 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.RulesCourtHouse.CourtHouse</brprop:Package>
+    <brprop:LastModificationAuthor>motie</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2019-10-29T16:21:28.545245Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2010-01-03T17:45:13.8686443Z</brprop:CreationDate>
+    <brprop:Author>rane</brprop:Author>
+    <brprop:Name>LoadCaseToQueue</brprop:Name>
+    <brprop:Uuid>61132fa7-8d20-4269-93f2-00d818e989f7</brprop:Uuid>
+    <Locale xmlns="http://schemas.ilog.com/Rules/1.1/Properties">en_US</Locale>
+  </Properties>
+  <Body>
+    <Properties>
+      <Property Name="Check.Gap">false</Property>
+      <Property Name="Check.Overlap">false</Property>
+    </Properties>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C18">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the record status of the after of the court case before after entity pair is the PickList Key for entityType "CourtCase" and field "RecordStatus" when the Value of the field is <a string> ]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C1">
+          <ExpressionDefinition>
+            <Text><![CDATA[the status of the after of the court case before after entity pair is <a number>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C15">
+          <Properties>
+            <Property Name="Check.Overlap">false</Property>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[GetCourtCaseType(the case name of the after of the court case before after entity pair ) is <a string>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[set Teststr to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[Send the after of the court case before after entity pair to queue <a string> with userName : <a string> , priority : <a number> , status Name <a string> with 'QueueRecord' received]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C18">
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA["לטיפול"]]></Param>
+          </Expression>
+          <Partition DefId="C1">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[2]]></Param>
+              </Expression>
+              <ActionSet>
+                <Action DefId="A2">
+                  <Expression>
+                    <Param><![CDATA["111"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A1">
+                  <Expression>
+                    <Param><![CDATA["CourtsQueue"]]></Param>
+                    <Param><![CDATA[""]]></Param>
+                    <Param><![CDATA[1]]></Param>
+                    <Param><![CDATA["תיקים סגורים"]]></Param>
+                  </Expression>
+                </Action>
+              </ActionSet>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Otherwise />
+              </Expression>
+              <Partition DefId="C15">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["ת''ת"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["0"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["בבדיקת אחראי"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["בע''ק"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["1"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["בבדיקת אחראי"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["דמ''ר"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["2"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["עבודה"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["דמ''ש"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["3"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["עבודה"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["ד''ט"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["4"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["עבודה"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["ה''כ"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["5"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["בבדיקת אחראי"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["ס''ע"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["6"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["עבודה"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["ס''ק"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["7"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["בבדיקת אחראי"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["עת''מ"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["8"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["בבדיקת אחראי"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["פר''ק"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["9"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["בבדיקת אחראי"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["פש''ר"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["10"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["בבדיקת אחראי"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["ק''ג"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["11"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["עבודה"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["רע''ס"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["12"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["בבדיקת אחראי"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["פק''ח"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["12"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["בבדיקת אחראי"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["ש''ע"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["13"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["עבודה"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["תמ''ק"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["14"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["שלום"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["תמ''ר"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["15"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["שלום"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["תנ''ג"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["16"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["שלום"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["ת''ק"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["17"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["תביעות קטנות"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["ת''ב"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["18"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["בבדיקת אחראי"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["ח''ש"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["19"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["בבדיקת אחראי"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["ת''ח"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["20"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["בבדיקת אחראי"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["ת''צ"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["21"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["בבדיקת אחראי"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["ת''מ"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["22"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["שלום"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["תא''מ"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["23"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["שלום"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["תא''ק"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["24"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["שלום"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["ת''א"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["25"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["שלום"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["ה''פ"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["26"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["בבדיקת אחראי"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["חע''ק"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["27"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["בבדיקת אחראי"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["ת''פ"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["28"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["בבדיקת אחראי"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["ק''פ"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["28"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["בבדיקת אחראי"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["תפ''ח"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["29"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["בבדיקת אחראי"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["ד''מ"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["30"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["עבודה"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["ת''ט"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["31"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["בבדיקת אחראי"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["סע''ש"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["32"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["עבודה"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["תא''ח"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["33"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["שלום"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["הע''ז"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["34"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["עבודה"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["ע''א"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["36"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["בבדיקת אחראי"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["עש''א"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["37"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["בבדיקת אחראי"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["ע''ש"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["38"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["בבדיקת אחראי"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["עכ''ב"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["39"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["בבדיקת אחראי"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["עפ''נ"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["40"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["בבדיקת אחראי"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["עח''ע"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["41"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["בבדיקת אחראי"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["תו''ח"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["42"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["בבדיקת אחראי"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["תו''ב"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["43"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["בבדיקת אחראי"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["חדל''ת"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["44"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["בבדיקת אחראי"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["חדל''פ"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["45"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["בבדיקת אחראי"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Otherwise />
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["35"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["CourtsQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[1]]></Param>
+                        <Param><![CDATA["לטיפול"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[העלה לתור עבודה]]></Data>
+      <Data Name="Definitions(A1)#TextAlign">Center</Data>
+      <Data Name="Definitions(A1)#Width">379</Data>
+      <Data Name="Definitions(A1)[0]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A1)[1]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A1)[2]#HeaderText"><![CDATA[a number]]></Data>
+      <Data Name="Definitions(A1)[3]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[TestStr]]></Data>
+      <Data Name="Definitions(A2)#TextAlign">Center</Data>
+      <Data Name="Definitions(A2)#Width">72</Data>
+      <Data Name="Definitions(C15)#HeaderText"><![CDATA[סוג תיק]]></Data>
+      <Data Name="Definitions(C15)#TextAlign">Center</Data>
+      <Data Name="Definitions(C18)#HeaderText"><![CDATA[סטטוס רשומה]]></Data>
+      <Data Name="Definitions(C18)#TextAlign">Center</Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

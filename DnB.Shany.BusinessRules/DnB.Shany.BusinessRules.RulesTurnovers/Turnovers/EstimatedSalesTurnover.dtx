@@ -1,0 +1,407 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.RulesTurnovers.Turnovers</brprop:Package>
+    <brprop:LastModificationAuthor>omerm</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2014-12-29T15:49:23.2825986Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2010-10-14T09:39:37.1793637Z</brprop:CreationDate>
+    <brprop:Author>rane</brprop:Author>
+    <brprop:Name>EstimatedSalesTurnover</brprop:Name>
+    <brprop:Uuid>b4623c43-f498-473c-95b3-093d0d36b355</brprop:Uuid>
+  </Properties>
+  <Body>
+    <Properties>
+      <Property Name="Check.Gap">false</Property>
+      <Property Name="Check.Overlap">false</Property>
+    </Properties>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the primary empoyees statistic of the after of the company before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C5">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the primary empoyees statistic of the after of the company before after entity pair is employee amount defined is true is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C10">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the primary sic of the after of the company before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C6">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company type of the after of the company before after entity pair is the PickList Key for entityType "Company" and field "CompanySubType" when the Value of the field is "עסק בבעלות יחיד" is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C7">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the employee amount of the primary empoyees statistic of the after of the company before after entity pair is  <an object>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the update date of the primary empoyees statistic of the after of the company before after entity pair is after or the same as Add Days (((3*365)+1)*(-1)) is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C11">
+          <ExpressionDefinition>
+            <Text><![CDATA[the PickList Value for the after of the company before after entity pair and field "PrimaryStatus" is not "לא פעיל" is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C9">
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of  the company before after entity pair is guardian status defined is false 
+or the guardian status of the after of the company before after entity pair is not one of { the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בפירוק" , the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בכינוס נכסים" } is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C12">
+          <ExpressionDefinition>
+            <Text><![CDATA[the main status of the company is not one of { the PickList Key for entityType "Company" and field "MainStatus" when the Value of the field is "בכניסה למחיקה" , the PickList Key for entityType "Company" and field "MainStatus" when the Value of the field is "בתהליכי מחיקה" } is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set Teststr to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[Calculate Estimated Turnover Sales Sum (<a company> <a number>)]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C1">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C4">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C5">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C10">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C6">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <Partition DefId="C7">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[1]]></Param>
+                              </Expression>
+                              <ActionSet>
+                                <Action DefId="A1">
+                                  <Expression>
+                                    <Param><![CDATA["1"]]></Param>
+                                  </Expression>
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Text><![CDATA[the employee amount of the primary empoyees statistic of the after of the company before after entity pair is more than <a number>]]></Text>
+                                <Param><![CDATA[1]]></Param>
+                              </Expression>
+                              <Partition DefId="C3">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C11">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C9">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C12">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["2"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA[the company]]></Param>
+                                                    <Param><![CDATA[the avg turnover of the avg turnover for sic]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Otherwise />
+                              </Expression>
+                              <ActionSet>
+                                <Action DefId="A1">
+                                  <Expression>
+                                    <Param><![CDATA["8"]]></Param>
+                                  </Expression>
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C3">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C11">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C9">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C12">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["3"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA[the company]]></Param>
+                                                <Param><![CDATA[the avg turnover of the avg turnover for sic]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Otherwise />
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["9"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Otherwise />
+                                      </Expression>
+                                      <ActionSet>
+                                        <Action DefId="A1">
+                                          <Expression>
+                                            <Param><![CDATA["10"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Otherwise />
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA["11"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Otherwise />
+                              </Expression>
+                              <ActionSet>
+                                <Action DefId="A1">
+                                  <Expression>
+                                    <Param><![CDATA["12"]]></Param>
+                                  </Expression>
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Otherwise />
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["13"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                    <Condition>
+                      <Expression>
+                        <Otherwise />
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA["7"]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                  </Partition>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Otherwise />
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["6"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+              </Partition>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Otherwise />
+              </Expression>
+              <ActionSet>
+                <Action DefId="A1">
+                  <Expression>
+                    <Param><![CDATA["5"]]></Param>
+                  </Expression>
+                </Action>
+              </ActionSet>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Otherwise />
+          </Expression>
+          <ActionSet>
+            <Action DefId="A1">
+              <Expression>
+                <Param><![CDATA["4"]]></Param>
+              </Expression>
+            </Action>
+          </ActionSet>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[Set Teststr]]></Data>
+      <Data Name="Definitions(A1)#TextAlign">Center</Data>
+      <Data Name="Definitions(A1)#Width">75</Data>
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[Estimated Turnover sum]]></Data>
+      <Data Name="Definitions(A2)[0]#HeaderText"><![CDATA[a company]]></Data>
+      <Data Name="Definitions(A2)[1]#HeaderText"><![CDATA[a number]]></Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[Company not Null]]></Data>
+      <Data Name="Definitions(C1)#TextAlign">Center</Data>
+      <Data Name="Definitions(C10)#HeaderText"><![CDATA[Primary sic not null]]></Data>
+      <Data Name="Definitions(C10)#TextAlign">Center</Data>
+      <Data Name="Definitions(C11)#HeaderText"><![CDATA[סטטוס ראשי אינו לא פעיל]]></Data>
+      <Data Name="Definitions(C11)#TextAlign">Center</Data>
+      <Data Name="Definitions(C12)#HeaderText"><![CDATA[סטטוס ראשי אינו במחיקה]]></Data>
+      <Data Name="Definitions(C12)#TextAlign">Center</Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[update date less then 3 years]]></Data>
+      <Data Name="Definitions(C3)#TextAlign">Center</Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[Primary empoyees statistic not null]]></Data>
+      <Data Name="Definitions(C4)#TextAlign">Center</Data>
+      <Data Name="Definitions(C5)#HeaderText"><![CDATA[Employee amount not null]]></Data>
+      <Data Name="Definitions(C5)#TextAlign">Center</Data>
+      <Data Name="Definitions(C6)#HeaderText"><![CDATA[Private ownreship company]]></Data>
+      <Data Name="Definitions(C6)#TextAlign">Center</Data>
+      <Data Name="Definitions(C7)#HeaderText"><![CDATA[Only 1 employee]]></Data>
+      <Data Name="Definitions(C7)#TextAlign">Center</Data>
+      <Data Name="Definitions(C9)#HeaderText"><![CDATA[סטטוס אפוטרופוס אינו בפירוק או כינוס נכסים]]></Data>
+      <Data Name="Definitions(C9)#TextAlign">Center</Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

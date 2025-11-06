@@ -1,0 +1,137 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">1039e3f4-4372-48a7-b269-a8423a16f519</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.CollateralAttachments</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CollateralAttachments</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T17:27:11.2507846Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T16:50:55.7822761Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- ((the company score statistics is collateral attachments not limitaed count defined is true and  
+            the collateral attachments not limitaed count of the company score statistics is 0) 
+          or 
+			(the company score statistics is collateral attachments not limitaed count defined is false))
+then 
+AddGradeToCompany ( SectionKey= "DelayAndAccuracyReport" , Company= the company , CompanyScore=  the company score , NewGrade= 102 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">c6372d45-120c-4a7a-a055-45e946dd4d25</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.CollateralAttachments</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CollateralAttachments2</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T17:27:11.2507846Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T17:18:59.5359505Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- the company score statistics is collateral attachments not limitaed count defined is true 
+        - the collateral attachments not limitaed count of the company score statistics is 1
+then 
+AddGradeToCompany ( SectionKey= "DelayAndAccuracyReport" , Company= the company , CompanyScore=  the company score , NewGrade= 81 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">7bc8b056-5eda-4107-8ce5-789b0f103eb5</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.CollateralAttachments</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CollateralAttachments3</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T17:27:11.2557847Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T17:21:46.2292843Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- the company score statistics is collateral attachments not limitaed count defined is true 
+        - the collateral attachments not limitaed count of the company score statistics is 2
+then 
+AddGradeToCompany ( SectionKey= "DelayAndAccuracyReport" , Company= the company , CompanyScore=  the company score , NewGrade= 69 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">bd4c37d3-e3dd-40aa-b216-33defd67b05e</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.CollateralAttachments</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CollateralAttachments4</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T17:27:11.2557847Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T17:22:15.9248782Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- the company score statistics is collateral attachments not limitaed count defined is true 
+        - the collateral attachments not limitaed count of the company score statistics is more than 3 and at most 6
+then 
+AddGradeToCompany ( SectionKey= "DelayAndAccuracyReport" , Company= the company , CompanyScore=  the company score , NewGrade= 62 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">f39995f5-343f-4359-b471-c3251cf35570</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.CollateralAttachments</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CollateralAttachments5</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T17:27:11.2557847Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T17:23:18.916138Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- the company score statistics is collateral attachments not limitaed count defined is true 
+        - the collateral attachments not limitaed count of the company score statistics is more than 7 and at most 11
+then 
+AddGradeToCompany ( SectionKey= "DelayAndAccuracyReport" , Company= the company , CompanyScore=  the company score , NewGrade= 43 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">e47b6554-7f21-441f-ab15-29873124e853</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.CollateralAttachments</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CollateralAttachments6</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T17:27:11.2557847Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T17:23:37.1915035Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- the company score statistics is collateral attachments not limitaed count defined is true 
+        - the collateral attachments not limitaed count of the company score statistics is more than 12 and at most 15
+then 
+AddGradeToCompany ( SectionKey= "DelayAndAccuracyReport" , Company= the company , CompanyScore=  the company score , NewGrade= 11 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">7c195948-82d7-4dec-94e9-adb9c0e4d633</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.CollateralAttachments</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CollateralAttachments7</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T17:27:11.2557847Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T17:25:15.0984616Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+        - the collateral attachments count of  the company score statistics is less than 2
+then 
+AddGradeToCompany ( SectionKey= "DelayAndAccuracyReport" , Company= the company , CompanyScore=  the company score , NewGrade= 11 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;]]></Body>
+  </Rule>
+</Rules>

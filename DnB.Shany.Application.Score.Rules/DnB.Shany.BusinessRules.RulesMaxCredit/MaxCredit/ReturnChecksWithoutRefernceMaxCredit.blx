@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">dff4fea5-8b15-4653-aabf-3c9668fadb28</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.RulesMaxCredit.MaxCredit</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">ReturnChecksWithoutRefernceMaxCredit</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">motie</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2020-11-10T10:08:50.6349236Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2020-11-09T10:57:51.4462811Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">motie</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		-the company score is final rank defined is true
+		- the final score of the company score is the PickList Key for entityType "CompanyScore" 			and field "FinalRank" when the Value of the field is "3" 
+    	-the company score is md reason defined is true
+       -the md reason of 	the company score equals 12
+then
+set the news item template name of 'NewsItemCreationParameters' to "Rank4orAutomaticRule4";
+set the recomanded max credit of the after of the max credit before after entity pair to 0;
+SetRecomendedMaxCreditToNull( the after of the max credit before after entity pair );]]></Body>
+  </Rule>
+</Rules>

@@ -1,0 +1,370 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.Rules.Phone</brprop:Package>
+    <brprop:LastModificationAuthor>adiy</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2011-01-09T16:52:40.9999444Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2010-06-22T06:58:07.3490087Z</brprop:CreationDate>
+    <brprop:Author>erezb</brprop:Author>
+    <brprop:Name>LeadingPhone</brprop:Name>
+    <brprop:Uuid>0911ddd4-233a-4bc2-b0ae-4d248da88548</brprop:Uuid>
+  </Properties>
+  <Body>
+    <Properties>
+      <Property Name="Check.Gap">false</Property>
+    </Properties>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[(Is there a primary phone in Company: the after of the company before after entity pair that its Category is "מתפעל") is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[(Is there a phone in Company: the after of the company before after entity pair that its Category: "מתפעל" , updated: true )is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[(Is there a phone in Company: the after of the company before after entity pair that its Category: "מוצלב חישובי" , updated: false )is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C5">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[(Is there a phone in Company: the after of the company before after entity pair that its Category: "מוצלב חישובי" , updated: true )is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C6">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[(Is there a phone in Company: the after of the company before after entity pair that its Category: "מרובה" , updated: false )is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C7">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[(Is there a phone in Company: the after of the company before after entity pair that its Category: "יחיד" , updated: false )is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C8">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[(Is there a phone for the contacts of the company: the after of the company before after entity pair )is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[Set Primary phone to Company: <a company> where the phone is most updated in contacts]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[Set primary phone in Company: the after of <a company before after entity pair> where phone is Operator & Primary]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A3">
+          <ExpressionDefinition>
+            <Text><![CDATA[Set primary phone for company: the after of the company before after entity pair where most updated in categories: <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A5">
+          <ExpressionDefinition>
+            <Text><![CDATA[Delete Primary Phone <a company>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A4">
+          <ExpressionDefinition>
+            <Text><![CDATA[set Teststr to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C1">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression></Expression>
+                  <Partition DefId="C4">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <Partition DefId="C6">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C7">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <Partition DefId="C8">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A3">
+                                      <Expression />
+                                    </Action>
+                                    <Action DefId="A5">
+                                      <Expression>
+                                        <Param><![CDATA[the after of the company before after entity pair]]></Param>
+                                      </Expression>
+                                    </Action>
+                                    <Action DefId="A4">
+                                      <Expression>
+                                        <Param><![CDATA["1"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA[the after of the company before after entity pair]]></Param>
+                                      </Expression>
+                                    </Action>
+                                    <Action DefId="A3">
+                                      <Expression />
+                                    </Action>
+                                    <Action DefId="A4">
+                                      <Expression>
+                                        <Param><![CDATA["2"]]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <ActionSet>
+                                <Action DefId="A3">
+                                  <Expression>
+                                    <Param><![CDATA["מרובה#יחיד"]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A4">
+                                  <Expression>
+                                    <Param><![CDATA["3"]]></Param>
+                                  </Expression>
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["מרובה#יחיד"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["4"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A3">
+                          <Expression>
+                            <Param><![CDATA["מוצלב"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A4">
+                          <Expression>
+                            <Param><![CDATA["5"]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C4">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A2">
+                          <Expression>
+                            <Param><![CDATA[the company before after entity pair]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A3">
+                          <Expression />
+                        </Action>
+                        <Action DefId="A4">
+                          <Expression>
+                            <Param><![CDATA["6"]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C5">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA[the company before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression />
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["7"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A2">
+                              <Expression />
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["מוצלב"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["8"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA[the company before after entity pair]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A3">
+                      <Expression />
+                    </Action>
+                    <Action DefId="A4">
+                      <Expression>
+                        <Param><![CDATA["9"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[Set Most Updated Of Contacts]]></Data>
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[Set operator primary]]></Data>
+      <Data Name="Definitions(A3)#HeaderText"><![CDATA[Set by category]]></Data>
+      <Data Name="Definitions(A4)#HeaderText"><![CDATA[Tester]]></Data>
+      <Data Name="Definitions(A5)#HeaderText"><![CDATA[Delete company primary phone]]></Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[Company not null]]></Data>
+      <Data Name="Definitions(C1)#Width">45</Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[Is there a phone from Category Operator updated]]></Data>
+      <Data Name="Definitions(C2)#Width">265</Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[Is the phone from Category Operator updated]]></Data>
+      <Data Name="Definitions(C3)#Width">248</Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[Is there phone from Category Crossbred-Calculated ]]></Data>
+      <Data Name="Definitions(C5)#HeaderText"><![CDATA[Is there phone from Category Crossbred-Calculated  that is updated]]></Data>
+      <Data Name="Definitions(C6)#HeaderText"><![CDATA[Is there phone from Category Multi]]></Data>
+      <Data Name="Definitions(C7)#HeaderText"><![CDATA[Is there phone from Category Single]]></Data>
+      <Data Name="Definitions(C8)#HeaderText"><![CDATA[Is there a phone for the contact]]></Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<Project Guid="40435365-763f-401a-8082-6e0511ea7b8a" SccAuxPath="SAK" SccLocalPath="SAK" SccProjectName="SAK" SccProvider="SAK" xmlns="http://www.ilog.com/rules/visual_studio/7.0">
+  <Properties AssemblyName="DnB.Shany.BusinessRules.RulesEshkol" RulesetNamespace="" DefaultPackage="DnB.Shany.BusinessRules.RulesEshkol" RulesetName="ShanyRulesEshkol" OutputType="ClassLibrary" PreBuildEvent="" PostBuildEvent="" RunPostBuildEvent="OnBuildSuccessful" AssemblyInfoTitle="" AssemblyInfoDescription="" AssemblyInfoConfiguration="" AssemblyInfoCompany="" AssemblyInfoProduct="" AssemblyInfoCopyright="" AssemblyInfoTrademark="" AssemblyInfoCulture="" AssemblyInfoVersion="1.0.0.0" AssemblyInfoDelaySign="False" AssemblyInfoKeyFile="..\..\DnB.Shany.Forms\DnB.Shany.Forms.Infrastructure\ShanyKey.snk" AssemblyInfoKeyName="">
+    <Build>
+      <Config Name="Debug" ExtractorPath="" DebugSymbols="True" TreatWarningsAsErrors="False" EmbedRuleProperties="True" />
+      <Config Name="Release" ExtractorPath="" DebugSymbols="False" TreatWarningsAsErrors="False" EmbedRuleProperties="True" />
+    </Build>
+    <RulesetParameters>
+      <RulesetParameter Name="Teststr" Type="System.String" Mode="Out" />
+      <RulesetParameter Name="NewsItemCreationParameters" Type="DnB.Shany.BusinessRules.Entities.NewsItemCreationParameters" Mode="InOut" />
+      <RulesetParameter Name="QueueRecord" Type="DnB.Shany.QueueManager.BusinessEntities.QueueRecord" Mode="InOut" />
+    </RulesetParameters>
+    <SynchronizationParameters>
+      <Section name="Project.General.Category">
+        <Parameter name="NewRuleFile" value="" />
+        <Parameter name="FactoryName" value="" />
+        <Parameter name="PublishingLanguage" value="en-US" />
+      </Section>
+      <Section name="JavaRuleTeamServer">
+        <Parameter name="TeamServerURL" value="" />
+        <Parameter name="DataSource" value="" />
+        <Parameter name="ProjectName" value="" />
+      </Section>
+      <Section name="FileSystemTeamServer">
+        <Parameter name="Directory" value="" />
+      </Section>
+      <Section name="WindowsSharePointTeamServer">
+        <Parameter name="SiteURL" value="" />
+        <Parameter name="DocumentLibrary" value="" />
+      </Section>
+    </SynchronizationParameters>
+    <DeploymentParameters>
+      <Parameter Name="ServerPortNumber" Value="8103" />
+      <Parameter Name="IsLocalComputer" Value="True" />
+      <Parameter Name="IsDefaultCredential" Value="True" />
+    </DeploymentParameters>
+  </Properties>
+  <References>
+    <Reference Name="DnB.Shany.BusinessRules.IlogExtentions" AssemblyName="DnB.Shany.BusinessRules.IlogExtentions" Project="618e4938-5177-4e16-8308-2dd001d791e9" Private="True" />
+    <Reference Name="DnB.Shany.BusinessRules.Bom.Eshkol" AssemblyName="DnB.Shany.BusinessRules.Bom.Eshkol" HintPath="..\..\Shared\Shany\DnB.Shany.BusinessRules.Bom.Eshkol.dll" />
+  </References>
+  <Files>
+    <File Path="Eshkol\CheckClassification.dtx" BuildAction="Compile" />
+    <File Path="Eshkol\CheckClassification.rfx" BuildAction="Compile" />
+    <File Path="Eshkol\CompanyProject.dtx" BuildAction="Compile" />
+    <File Path="Eshkol\CompanyProject.rfx" BuildAction="Compile" />
+    <File Path="Eshkol\Policy.dtx" BuildAction="Compile" />
+    <File Path="Eshkol\Policy.rfx" BuildAction="Compile" />
+  </Files>
+</Project>

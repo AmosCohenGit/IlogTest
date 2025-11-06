@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">a54cf149-1d53-4b7f-a24b-22acafcfa445</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.Points.Turnover</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">Turnover</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-05-08T09:48:39.9332705Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-30T10:21:21.3946227Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- the company legal status of the company score statistics is not one of { the PickList Key for entityType "CompanyScoreStatistics" and 			field "CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType "CompanyScoreStatistics" and 		field "CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" }
+       - (the after of the company score before after entity pair is auto rank defined is false or (the after of the company score before after 			entity pair is auto rank defined is true
+			and the auto rank of the after of the company score before after entity pair is not one of { the PickList Key for entityType 					"CompanyScore" and field "AutoRank" when the Value of the field is "NQ", the PickList Key for entityType "CompanyScore" and field 				"AutoRank" when the Value of the field is "NA", the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is "MD"}) is true)
+		- the company score statistics is turnover tax years defined is true
+		- the company score statistics is fore cast year defined is true
+		- the company score statistics is turnovers turnover type defined is true
+		- the company score statistics is forecast turnover type defined is true
+		- the company score statistics is financial reports tax year defined is true
+		- the company score statistics is turnovers calculated sum defined is true
+		- the company score statistics is forecast calculated sum defined is true
+		- the forecast calculated sum of the company score statistics is more than 0
+		- the turnovers calculated sum of the company score statistics is more than 0
+		- the fore cast year of the company score statistics is at most the turnover tax year of the company score statistics + 1
+		- Year Today is less than the fore cast year of the company score statistics + 2
+		- ( ( the forecast calculated sum of the company score statistics / the turnovers calculated sum of the company score statistics ) * 100 ) is between 100 and 120 ,
+then 
+AddPointsToCompany(SectionKey= "Turnover" , Company= the company , CompanyScore= the after of the company score before after entity pair , Points= 14 , ShanyScorePointsResult=  ShanyScorePointsResult  ) ;]]></Body>
+  </Rule>
+</Rules>

@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">6e8c887c-2da1-4294-86f4-cafd66cc60c8</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Validation.CompanyActivity</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CompanyActivity</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">omerm</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-08-31T11:45:36.6837549Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-05-18T10:03:18.2392219Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">erezb</Author>
+    </Properties>
+    <Body><![CDATA[if all of the following conditions are true :
+
+- the after of the company activity before after entity pair is not null
+- AreThereTwoCompanyActivitiesWithTheSameActivityType(the after of the company activity before after entity pair )
+
+then Add ValidationRequest to pShanyValidationResult with Key "CompanyActivity1" DebugMsg
+"שים לב! קיימת כפילות בפעילות החברה" FriendlyMsg
+"שים לב! קיימת כפילות בפעילות החברה" Priority 1;]]></Body>
+  </Rule>
+</Rules>

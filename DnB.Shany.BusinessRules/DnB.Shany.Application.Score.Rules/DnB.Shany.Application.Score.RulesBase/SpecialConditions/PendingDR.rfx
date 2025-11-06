@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Ruleflow xmlns="http://schemas.ilog.com/Rules/7.0/Ruleflow">
+  <Properties>
+    <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">988453e3-e28a-482e-8e2d-c4ce59734b7c</Uuid>
+    <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.SpecialConditions</Package>
+    <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">PendingDR</Name>
+    <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">administrator</LastModificationAuthor>
+    <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2013-02-25T09:44:09.3091659Z</LastModificationDate>
+    <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-09-15T19:07:32.3944995Z</CreationDate>
+    <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+  </Properties>
+  <Body>
+    <TaskList>
+      <StartTask Identifier="StartTask" />
+      <StopTask Identifier="StopTask" />
+      <RuleTask Identifier="UpdateEntitiesTask">
+        <RuleList>
+          <Package Name="DnB.Shany.BusinessRules.Score.RulesBase.UpdateEntities" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="SendNewsTask">
+        <RuleList>
+          <Package Name="DnB.Shany.BusinessRules.Score.RulesBase.SendNewsItems" />
+        </RuleList>
+      </RuleTask>
+      <RuleTask Identifier="FinancialVolumeTask">
+        <RuleList>
+          <Package Name="DnB.Shany.BusinessRules.Score.RulesBase.FinancialVolume" />
+        </RuleList>
+      </RuleTask>
+    </TaskList>
+    <NodeList>
+      <TaskNode Task="StartTask" Identifier="startTaskNode1" />
+      <TaskNode Task="StopTask" Identifier="stopTaskNode1" />
+      <TaskNode Task="UpdateEntitiesTask" Identifier="ruleTaskNode4" />
+      <TaskNode Task="SendNewsTask" Identifier="ruleTaskNode2" />
+      <TaskNode Task="FinancialVolumeTask" Identifier="ruleTaskNode3" />
+    </NodeList>
+    <TransitionList>
+      <Transition Identifier="transition2" Source="startTaskNode1" Target="ruleTaskNode4" />
+      <Transition Identifier="transition5" Source="ruleTaskNode4" Target="ruleTaskNode3" />
+      <Transition Identifier="transition4" Source="ruleTaskNode2" Target="stopTaskNode1" />
+      <Transition Identifier="transition6" Source="ruleTaskNode3" Target="ruleTaskNode2" />
+    </TransitionList>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="ruleTaskNode2#Rectangle">-16,431.9999,120,41.65234</Data>
+      <Data Name="ruleTaskNode2#TaskAnchors">{{boundsAnchor2;-5.956205E-05,0.0002341;Top};{boundsAnchor3;-5.956946E-05,0.000433681;Bottom}}</Data>
+      <Data Name="ruleTaskNode2#TaskName"><![CDATA[SendNewsTask]]></Data>
+      <Data Name="ruleTaskNode2#ZOrder">5</Data>
+      <Data Name="ruleTaskNode3#Rectangle">-32,352,160,41.65228</Data>
+      <Data Name="ruleTaskNode3#TaskAnchors">{{boundsAnchor6;-7.769751E-05,0.0008775652;Top};{boundsAnchor5;-4.482633E-05,0.0004341394;Bottom};{boundsAnchor7;-4.483809E-05,0.0002338999;Top}}</Data>
+      <Data Name="ruleTaskNode3#TaskName"><![CDATA[FinancialVolumeTask]]></Data>
+      <Data Name="ruleTaskNode3#ZOrder">8</Data>
+      <Data Name="ruleTaskNode4#Rectangle">-16,256,120,54.92968</Data>
+      <Data Name="ruleTaskNode4#TaskAnchors">{{boundsAnchor10;-7.769751E-05,0.0008775652;Top};{boundsAnchor9;-7.768926E-05,0.0001238443;Bottom}}</Data>
+      <Data Name="ruleTaskNode4#TaskName"><![CDATA[UpdateEntitiesTask]]></Data>
+      <Data Name="ruleTaskNode4#ZOrder">4</Data>
+      <Data Name="startTaskNode1#Rectangle">24,176,32,32</Data>
+      <Data Name="startTaskNode1#TaskAnchors">{{boundsAnchor1;-0.0001634731,0.000595181;Bottom}}</Data>
+      <Data Name="startTaskNode1#ZOrder">0</Data>
+      <Data Name="stopTaskNode1#Rectangle">24,512,32,32</Data>
+      <Data Name="stopTaskNode1#TaskAnchors">{{boundsAnchor4;0,0;Top}}</Data>
+      <Data Name="stopTaskNode1#ZOrder">1</Data>
+      <Data Name="transition2#EndAnchorName"><![CDATA[boundsAnchor10]]></Data>
+      <Data Name="transition2#LinkPoints">{39.99998,209.0231;39.99997,232.0116;44,232.0116;44,255.057}</Data>
+      <Data Name="transition2#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition2#StartAnchorName"><![CDATA[boundsAnchor1]]></Data>
+      <Data Name="transition2#ZOrder">2</Data>
+      <Data Name="transition4#EndAnchorName"><![CDATA[boundsAnchor4]]></Data>
+      <Data Name="transition4#LinkPoints">{43.99999,474.6812;44,493.3333;40,493.3333;40,512}</Data>
+      <Data Name="transition4#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition4#StartAnchorName"><![CDATA[boundsAnchor3]]></Data>
+      <Data Name="transition4#ZOrder">6</Data>
+      <Data Name="transition5#EndAnchorName"><![CDATA[boundsAnchor7]]></Data>
+      <Data Name="transition5#LinkPoints">{44,311.943;44,331.5001;48,331.5001;47.99998,351.0148}</Data>
+      <Data Name="transition5#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition5#StartAnchorName"><![CDATA[boundsAnchor9]]></Data>
+      <Data Name="transition5#ZOrder">3</Data>
+      <Data Name="transition6#EndAnchorName"><![CDATA[boundsAnchor2]]></Data>
+      <Data Name="transition6#LinkPoints">{47.99998,394.6814;48,412.8334;44,412.8334;43.99999,431.0146}</Data>
+      <Data Name="transition6#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition6#StartAnchorName"><![CDATA[boundsAnchor5]]></Data>
+      <Data Name="transition6#ZOrder">7</Data>
+    </ResourceSet>
+  </Resources>
+</Ruleflow>

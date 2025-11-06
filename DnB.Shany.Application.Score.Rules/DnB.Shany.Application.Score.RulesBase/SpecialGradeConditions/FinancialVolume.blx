@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">22bed527-e047-4615-8fd0-ae570a252f2b</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.SpecialGradeConditions</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">FinancialVolume</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">administrator</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2013-04-08T10:29:53.1502613Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-03-28T18:15:57.7305739Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">motie</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- the after of the company score before after entity pair is financial volume defined is true
+		- (the financial volume of the after of the company score before after entity pair is the PickList Key for entityType 	"CompanyScore" and field "FinancialVolume" when the Value of the field is "O")
+		
+		- (the after of the company score before after entity pair is final grade defined is true and  the final grade of the after of the company score before after entity pair is  more than 85)
+then 
+set Teststr to "SpecialConditions";
+AddExtraCalculationToScoreStatistics ( sectionKey = "DnB.Shany.BusinessRules.Score.RulesBase.SpecialConditions.SpecialConditions" , GradeBeforeExtraCalculation = the final grade of the after of the company score before after entity pair ,GradeAfterExtraCalculation = 85   , Company = the company , CompanyScore = the after of the company score before after entity pair, CompanyScoreStatistics = the company  score statistics, ShanyScoreExtraCalculationsResult =   ShanyScoreExtraCalculationsResult);
+set the final rank of the after of the company score before after entity pair to the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "2";
+set the final grade of the after of the company score before after entity pair to 85;]]></Body>
+  </Rule>
+</Rules>

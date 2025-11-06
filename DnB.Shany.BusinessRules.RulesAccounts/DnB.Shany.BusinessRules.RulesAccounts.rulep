@@ -1,0 +1,145 @@
+<?xml version="1.0"?>
+<Project Guid="0c1500b6-acbe-47a3-b2a5-738b554a98a9" SccAuxPath="SAK" SccLocalPath="SAK" SccProjectName="SAK" SccProvider="SAK" xmlns="http://www.ilog.com/rules/visual_studio/7.0">
+  <Properties AssemblyName="DnB.Shany.BusinessRules.RulesAccounts" RulesetNamespace="" DefaultPackage="DnB.Shany.BusinessRules.RulesAccounts" RulesetName="ShanyRulesAccounts" OutputType="ClassLibrary" PreBuildEvent="" PostBuildEvent="" RunPostBuildEvent="OnBuildSuccessful" AssemblyInfoTitle="" AssemblyInfoDescription="" AssemblyInfoConfiguration="" AssemblyInfoCompany="" AssemblyInfoProduct="" AssemblyInfoCopyright="" AssemblyInfoTrademark="" AssemblyInfoCulture="" AssemblyInfoVersion="1.0.0.0" AssemblyInfoDelaySign="False" AssemblyInfoKeyFile="..\..\DnB.Shany.Forms\DnB.Shany.Forms.Infrastructure\ShanyKey.snk" AssemblyInfoKeyName="">
+    <Build>
+      <Config Name="Debug" ExtractorPath="" DebugSymbols="True" TreatWarningsAsErrors="False" EmbedRuleProperties="True" />
+      <Config Name="Release" ExtractorPath="" DebugSymbols="False" TreatWarningsAsErrors="False" EmbedRuleProperties="True" />
+    </Build>
+    <RulesetParameters>
+      <RulesetParameter Name="Teststr" Type="System.String" Mode="Out" />
+      <RulesetParameter Name="NewsItemCreationParameters" Type="DnB.Shany.BusinessRules.Entities.NewsItemCreationParameters" Mode="InOut" />
+      <RulesetParameter Name="QueueRecord" Type="DnB.Shany.QueueManager.BusinessEntities.QueueRecord" Mode="InOut" />
+    </RulesetParameters>
+    <AutomaticVariables>
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankAccount" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankAccount_PickListFiled" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankAccount_PickListFiled+LimitationStatus" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankAccountBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankAccountLimitationHistory" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankAccountLimitationHistory_PickListFiled" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankAccountLimitationHistory_PickListFiled+Status" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankAccountLimitationHistoryBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankAccountLimitationHistoryTranslation" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankAccountLimitationHistoryTranslationBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankAccountTranslation" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankAccountTranslationBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankAccountValidationHistory" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankAccountValidationHistory_PickListFiled" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankAccountValidationHistory_PickListFiled+DataSource" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankAccountValidationHistoryBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankAccountValidationHistoryTranslation" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankAccountValidationHistoryTranslationBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankBranch" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankBranchBankBranchType" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankBranchBankBranchTypeBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankBranchBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankBranchMatcherResult" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankBranchTranslation" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankBranchTranslationBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankBranchType" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankBranchTypeBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankBranchTypeTranslation" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankBranchTypeTranslationBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankMatcherResult" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankTranslation" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.BankTranslationBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+CompanyClassificationType" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+InquiryStatus" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+LimitationStatus" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+Status" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyBankAccount" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyBankAccount_PickListField" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyBankAccount_PickListField+AccountStatus" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyBankAccount_PickListField+Reliabilty" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyBankAccountBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Matcher.ShanyBankBranchQuery" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Matcher.ShanyBankQuery" />
+      <Type Name="DnB.Shany.BusinessRules.Entities.NewsItemCreationParameters" />
+      <Type Name="DnB.Shany.BusinessRules.IlogExtentions.IlogBankAccountServices" />
+      <Type Name="DnB.Shany.BusinessRules.IlogExtentions.IlogShanyOperations" />
+      <Type Name="DnB.Shany.BusinessRules.IlogExtentions.IlogValidationsServices" />
+      <Type Name="DnB.Shany.Core.BusinessEntities.ShanyValidationResult" />
+      <Type Name="DnB.Shany.Core.BusinessEntities.ShanyValidationResultExtension" />
+      <Type Name="DnB.Shany.Core.BusinessEntities.ShanyValidators" />
+      <Type Name="DnB.Shany.Core.BusinessEntities.Matcher.ShanyMatcherResult" />
+      <Type Name="DnB.Shany.QueueManager.BusinessEntities.QueueRecord" />
+      <Type Name="System.IAsyncResult" />
+      <Type Name="System.ICloneable" />
+      <Type Name="System.IComparable" />
+      <Type Name="System.IConvertible" />
+      <Type Name="System.IDisposable" />
+      <Type Name="System.IFormattable" />
+      <Type Name="System.IServiceProvider" />
+      <Type Name="System.Array" />
+      <Type Name="System.AsyncCallback" />
+      <Type Name="System.Boolean" />
+      <Type Name="System.BrlPlatform" />
+      <Type Name="System.Byte" />
+      <Type Name="System.Char" />
+      <Type Name="System.DateTime" />
+      <Type Name="System.Day" />
+      <Type Name="System.Decimal" />
+      <Type Name="System.Delegate" />
+      <Type Name="System.Double" />
+      <Type Name="System.Enum" />
+      <Type Name="System.EventArgs" />
+      <Type Name="System.Exception" />
+      <Type Name="System.Guid" />
+      <Type Name="System.Int16" />
+      <Type Name="System.Int32" />
+      <Type Name="System.Int64" />
+      <Type Name="System.Month" />
+      <Type Name="System.MulticastDelegate" />
+      <Type Name="System.Object" />
+      <Type Name="System.SimpleDate" />
+      <Type Name="System.String" />
+      <Type Name="System.Time" />
+      <Type Name="System.UniversalDate" />
+      <Type Name="System.UniversalTime" />
+      <Type Name="System.ValueType" />
+      <Type Name="System.Void" />
+      <Type Name="System.Year" />
+      <Type Name="System.Data.Objects.ObjectContext" />
+      <Type Name="System.Data.Objects.DataClasses.IEntityWithChangeTracker" />
+      <Type Name="System.Data.Objects.DataClasses.IEntityWithKey" />
+      <Type Name="System.Data.Objects.DataClasses.IEntityWithRelationships" />
+      <Type Name="System.Data.Objects.DataClasses.EntityObject" />
+      <Type Name="System.Data.Objects.DataClasses.StructuralObject" />
+    </AutomaticVariables>
+    <SynchronizationParameters>
+      <Section name="Project.General.Category">
+        <Parameter name="NewRuleFile" value="" />
+        <Parameter name="FactoryName" value="" />
+        <Parameter name="PublishingLanguage" value="en-US" />
+      </Section>
+      <Section name="JavaRuleTeamServer">
+        <Parameter name="TeamServerURL" value="" />
+        <Parameter name="DataSource" value="" />
+        <Parameter name="ProjectName" value="" />
+      </Section>
+      <Section name="FileSystemTeamServer">
+        <Parameter name="Directory" value="" />
+      </Section>
+      <Section name="WindowsSharePointTeamServer">
+        <Parameter name="SiteURL" value="" />
+        <Parameter name="DocumentLibrary" value="" />
+      </Section>
+    </SynchronizationParameters>
+  </Properties>
+  <References>
+    <Reference Name="DnB.Shany.BusinessRules.IlogExtentions" AssemblyName="DnB.Shany.BusinessRules.IlogExtentions" Project="618e4938-5177-4e16-8308-2dd001d791e9" Private="True" />
+    <Reference Name="DnB.Shany.BusinessRules.Bom.BankAccounts" AssemblyName="DnB.Shany.BusinessRules.Bom.BankAccounts" HintPath="..\..\Shared\Shany\DnB.Shany.BusinessRules.Bom.BankAccounts.dll" />
+  </References>
+  <Files>
+    <File Path="Accounts\bankaccountprocess.dtx" BuildAction="Compile" />
+    <File Path="Accounts\BankAccountProcess.rfx" BuildAction="Compile" />
+    <File Path="Accounts\BankBranchMatcher.dtx" BuildAction="Compile" />
+    <File Path="Accounts\BankBranchMatcher.rfx" BuildAction="Compile" />
+    <File Path="Accounts\CompanyBankAccountProcess.dtx" BuildAction="Compile" />
+    <File Path="Accounts\CompanyBankAccountProcess.rfx" BuildAction="Compile" />
+  </Files>
+</Project>

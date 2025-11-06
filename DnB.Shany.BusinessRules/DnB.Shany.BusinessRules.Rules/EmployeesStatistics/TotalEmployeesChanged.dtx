@@ -1,0 +1,212 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.Rules.EmployeesStatistics</brprop:Package>
+    <brprop:LastModificationAuthor>omerm</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2022-01-19T15:57:44.09259Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2010-08-29T10:34:24.6254451Z</brprop:CreationDate>
+    <brprop:Author>erezb</brprop:Author>
+    <brprop:Name>TotalEmployeesChanged</brprop:Name>
+    <brprop:Uuid>7d6078c9-84d5-4c0f-8b56-b9ddb517f18d</brprop:Uuid>
+    <Locale xmlns="http://schemas.ilog.com/Rules/1.1/Properties">en_US</Locale>
+  </Properties>
+  <Body>
+    <Properties>
+      <Property Name="Check.Gap">false</Property>
+      <Property Name="Check.Overlap">false</Property>
+    </Properties>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the before of the employees statistics before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the employees statistics before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C6">
+          <ExpressionDefinition>
+            <Text><![CDATA[the before of the employees statistics before after entity pair is total employees amount defined is <an object>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C7">
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the employees statistics before after entity pair is total employees amount defined is <an object>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[Is The Difference between Before TotalEmplyees the total employees amount of the before of the employees statistics before after entity pair and after TotalEmplyees the total employees amount of the after of the employees statistics before after entity pair is bigger then the percentage 5 is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the total employees amount of the before of the employees statistics before after entity pair is more than the total employees amount of the after of the employees statistics before after entity pair is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C5">
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the employees statistics before after entity pair is is external is true is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[Send the news item received in NewsItemCreationParameters with the Template Name <a string> ,Title <a string> , Status  <a status> , Item Origin  <an item origin> ,Destination  <a destination> , Summary <a string> , Essential  <an essential>,Essential Type  <an essential type>, Article summary <a string> ,Main chapter name <a string> , Main chapter section <a string> ,NewsItemType  <a news item type>, NewsItemSubType  <a news item sub type>, Relate it to  <a company>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C1">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C6">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C7">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <Partition DefId="C3">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C5">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA["TotalEmployeesAmountChanged"]]></Param>
+                                        <Param><![CDATA["שינוי במספר המועסקים"]]></Param>
+                                        <Param><![CDATA[Status_Auto]]></Param>
+                                        <Param><![CDATA[ItemOrigin_Operator]]></Param>
+                                        <Param><![CDATA[Destination_External]]></Param>
+                                        <Param><![CDATA["קיטון במספר המועסקים"]]></Param>
+                                        <Param><![CDATA[Essential_Essential]]></Param>
+                                        <Param><![CDATA[EssentialType_Negative]]></Param>
+                                        <Param><![CDATA[""]]></Param>
+                                        <Param><![CDATA["פעילות"]]></Param>
+                                        <Param><![CDATA["מועסקים"]]></Param>
+                                        <Param><![CDATA[NewsItemType_EmployeesChanging]]></Param>
+                                        <Param><![CDATA[NewsItemSubType_Employee_Total_Down]]></Param>
+                                        <Param><![CDATA[the company of 'NewsItemCreationParameters']]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <Partition DefId="C5">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <ActionSet>
+                                    <Action DefId="A1">
+                                      <Expression>
+                                        <Param><![CDATA["TotalEmployeesAmountChanged"]]></Param>
+                                        <Param><![CDATA["שינוי במספר המועסקים"]]></Param>
+                                        <Param><![CDATA[Status_Auto]]></Param>
+                                        <Param><![CDATA[ItemOrigin_Operator]]></Param>
+                                        <Param><![CDATA[Destination_External]]></Param>
+                                        <Param><![CDATA["גידול במספר המועסקים"]]></Param>
+                                        <Param><![CDATA[Essential_Essential]]></Param>
+                                        <Param><![CDATA[EssentialType_Positive]]></Param>
+                                        <Param><![CDATA[""]]></Param>
+                                        <Param><![CDATA["פעילות"]]></Param>
+                                        <Param><![CDATA["מועסקים"]]></Param>
+                                        <Param><![CDATA[NewsItemType_EmployeesChanging]]></Param>
+                                        <Param><![CDATA[NewsItemSubType_Employee_Total_Up]]></Param>
+                                        <Param><![CDATA[the company of 'NewsItemCreationParameters']]></Param>
+                                      </Expression>
+                                    </Action>
+                                  </ActionSet>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[Send News Item]]></Data>
+      <Data Name="Definitions(A1)#Width">718</Data>
+      <Data Name="Definitions(A1)[0]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A1)[1]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A1)[10]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A1)[11]#HeaderText"><![CDATA[a news item type]]></Data>
+      <Data Name="Definitions(A1)[12]#HeaderText"><![CDATA[a news item sub type]]></Data>
+      <Data Name="Definitions(A1)[13]#HeaderText"><![CDATA[a company]]></Data>
+      <Data Name="Definitions(A1)[2]#HeaderText"><![CDATA[a status]]></Data>
+      <Data Name="Definitions(A1)[3]#HeaderText"><![CDATA[an item origin]]></Data>
+      <Data Name="Definitions(A1)[4]#HeaderText"><![CDATA[a destination]]></Data>
+      <Data Name="Definitions(A1)[5]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A1)[6]#HeaderText"><![CDATA[an essential]]></Data>
+      <Data Name="Definitions(A1)[7]#HeaderText"><![CDATA[an essential type]]></Data>
+      <Data Name="Definitions(A1)[8]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A1)[9]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[Before is not null]]></Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[After is not null]]></Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[Total got Smaller]]></Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[Check the difference percent]]></Data>
+      <Data Name="Definitions(C5)#HeaderText"><![CDATA[is external ]]></Data>
+      <Data Name="Definitions(C5)#Width">75</Data>
+      <Data Name="Definitions(C6)#HeaderText"><![CDATA[before TotalEmplyees is not null]]></Data>
+      <Data Name="Definitions(C7)#HeaderText"><![CDATA[after TotalEmplyees is not null]]></Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

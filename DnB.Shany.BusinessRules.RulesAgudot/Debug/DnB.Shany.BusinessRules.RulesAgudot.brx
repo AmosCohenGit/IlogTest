@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RuleSet xmlns="http://schemas.ilog.com/Rules/3.0/RuleSet">
+  <Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage" />
+</RuleSet>

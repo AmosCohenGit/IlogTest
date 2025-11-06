@@ -1,0 +1,378 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">e79904cf-ac12-40b1-9a40-d49dbfd41977</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.RatingCommentary.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DelayAndAccuracyReport 2</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-07-24T16:30:14.4106443Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-29T16:17:02.7323159Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		
+		- the after of the company score before after entity pair is final rank defined is true 
+		- the final rank of the after of the company score before after entity pair is one of {the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "1", the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "2" , the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "3"  }
+
+		- the supplier reports accuracy count of the company score statistics is more than 0
+		- the supplier reports bads count of the company score statistics is 0
+		- the supplier reports continuous debt count of the company score statistics is 0
+		- the supplier reports delay count of the company score statistics is 0
+		- (the company score statistics is suppliers accuracy count defined is true and
+          the suppliers accuracy count of  the company score statistics is less than 2), 
+
+then 
+set the news item template name of NewsItemCreationParameters to "NewsItemsTemplate_RatingCommentary25";
+AddRatingCommentary( the company, the after of the company score before after entity pair
+					, MergeText(NewsItemCreationParameters,false),5.1,ShanyScoreRatingCommentary,"NewsItemsTemplate_RatingCommentary25");]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">5a997d76-920c-4b28-80cb-a0030b32aec3</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.RatingCommentary.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DelayAndAccuracyReport 3</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-07-24T16:30:14.4106443Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-29T16:51:53.1316737Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		
+		- the after of the company score before after entity pair is final rank defined is true 
+		- the final rank of the after of the company score before after entity pair is one of {the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "1", the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "2" , the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "3"  }
+
+		- the supplier reports accuracy count of the company score statistics is more than 0
+		- the supplier reports bads count of the company score statistics is 0
+		- the supplier reports continuous debt count of the company score statistics is 0
+		- the supplier reports delay count of the company score statistics is 0
+		- (the company score statistics is suppliers accuracy count defined is true and
+          the suppliers accuracy count of  the company score statistics is more than 1), 
+then 
+set the news item template name of NewsItemCreationParameters to "NewsItemsTemplate_RatingCommentary251";
+AddRatingCommentary( the company, the after of the company score before after entity pair
+					, MergeText(NewsItemCreationParameters,false),5.1,ShanyScoreRatingCommentary,"NewsItemsTemplate_RatingCommentary251");]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">d0a7511d-d3af-4d57-91f0-7efafc2dbb4d</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.RatingCommentary.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DelayAndAccuracyReport 4</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-07-24T16:30:14.4106443Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-29T16:56:12.4324084Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		
+		- the after of the company score before after entity pair is final rank defined is true 
+		- the final rank of the after of the company score before after entity pair is one of {the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "1", the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "2" , the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "3"  }
+
+/*		- the supplier reports accuracy count of the company score statistics is at least 0 */
+		- the supplier reports continuous debt count of the company score statistics is more than 0
+		- the supplier reports bads count of the company score statistics is 0		
+		- the supplier reports delay count of the company score statistics is 0
+		- (the company score statistics is suppliers delay count defined is true and
+          the suppliers delay count of  the company score statistics is less than 2), 
+then 
+set the news item template name of NewsItemCreationParameters to "NewsItemsTemplate_RatingCommentary26";
+AddRatingCommentary( the company, the after of the company score before after entity pair
+					, MergeText(NewsItemCreationParameters,false),5.2,ShanyScoreRatingCommentary,"NewsItemsTemplate_RatingCommentary26");]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">c130863a-734c-4918-bc51-4080af0f14e0</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.RatingCommentary.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DelayAndAccuracyReport 5</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-07-24T16:30:14.4106443Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-29T16:58:58.0709706Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		
+		- the after of the company score before after entity pair is final rank defined is true 
+		- the final rank of the after of the company score before after entity pair is one of {the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "1", the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "2" , the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "3"  }
+
+		/*		- the supplier reports accuracy count of the company score statistics is at least 0 */
+		- the supplier reports continuous debt count of the company score statistics is more than 0
+		- the supplier reports bads count of the company score statistics is 0		
+		- the supplier reports delay count of the company score statistics is 0
+		- (the company score statistics is suppliers delay count defined is true and
+          the suppliers delay count of  the company score statistics is more than 1), 
+then 
+set the news item template name of NewsItemCreationParameters to "NewsItemsTemplate_RatingCommentary261";
+AddRatingCommentary( the company, the after of the company score before after entity pair
+					, MergeText(NewsItemCreationParameters,false),5.2,ShanyScoreRatingCommentary,"NewsItemsTemplate_RatingCommentary261");]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">55785e42-7980-4730-82b3-c708ed83b953</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.RatingCommentary.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DelayAndAccuracyReport 6</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-07-24T16:30:14.4106443Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-30T07:50:05.3244781Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		
+ 		- (
+			(the after of the company score before after entity pair is auto rank defined is false or (the after of the company score 					before after entity pair is auto rank defined is true and the auto rank of the after of the company score before after 							entity pair is one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field 							is "4" }))
+
+			
+			or( the supplier reports delay count of the company score statistics is more than 1/*>=2*/
+			 and the supplier reports bads count of the company score statistics is more than 0/*>=1*/)
+
+			or (the standing order count of the company score statistics is 1)
+
+			or (the company score statistics  is return check count defined is true
+			and the return check count of the company score statistics  is 1)
+		) is false
+
+
+		- the after of the company score before after entity pair is final rank defined is true 
+		- the final rank of the after of the company score before after entity pair is one of {the PickList Key for entityType "CompanyScore" and 			field "FinalRank" when the Value of the field is "2"  }
+
+		- the supplier reports delay count of the company score statistics is more than 0
+		- the supplier reports delayed owe now ratio of the company score statistics is less than 10
+
+
+		- (the company score statistics is suppliers delay count defined is true and
+          the suppliers delay count of  the company score statistics is more than 0)
+
+, 
+
+then 
+set the news item template name of NewsItemCreationParameters to "NewsItemsTemplate_RatingCommentary261";
+AddRatingCommentary( the company, the after of the company score before after entity pair
+					, MergeText(NewsItemCreationParameters,false),5.2,ShanyScoreRatingCommentary,"NewsItemsTemplate_RatingCommentary261");]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2b4611c8-be8f-496c-98da-92eb2845881f</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.RatingCommentary.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DelayAndAccuracyReport 7</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-05-27T17:40:50.2929954Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-30T08:05:33.8113175Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		
+ 		- (
+			(the after of the company score before after entity pair is auto rank defined is false or (the after of the company score 					before after entity pair is auto rank defined is true and the auto rank of the after of the company score before after 							entity pair is one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field 							is "4" }))
+
+			
+			or( the supplier reports delay count of the company score statistics is more than 1/*>=2*/
+			 and the supplier reports bads count of the company score statistics is more than 0/*>=1*/)
+
+			or (the standing order count of the company score statistics is 1)
+
+			or (the company score statistics  is return check count defined is true
+			and the return check count of the company score statistics  is 1)
+		) is false
+
+		- the after of the company score before after entity pair is final rank defined is true 
+		- the final rank of the after of the company score before after entity pair is one of {the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "3"  }
+
+		- the supplier reports delay count of the company score statistics is more than 0
+		- the supplier reports delayed owe now ratio of the company score statistics is less than 10
+
+
+, 
+
+then 
+set the news item template name of NewsItemCreationParameters to "NewsItemsTemplate_RatingCommentary27";
+AddRatingCommentary( the company, the after of the company score before after entity pair
+					, MergeText(NewsItemCreationParameters,false),5.3,ShanyScoreRatingCommentary , "NewsItemsTemplate_RatingCommentary27");]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">9b2afae1-ca9d-49d9-87d9-c4f12b347827</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.RatingCommentary.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DelayAndAccuracyReport 8</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-07-24T16:30:14.4106443Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-30T08:07:22.9442297Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		
+ 		- (
+			(the after of the company score before after entity pair is auto rank defined is false or (the after of the company score 					before after entity pair is auto rank defined is true and the auto rank of the after of the company score before after 							entity pair is one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field 							is "4" }))
+
+			
+			or( the supplier reports delay count of the company score statistics is more than 1/*>=2*/
+			 and the supplier reports bads count of the company score statistics is more than 0/*>=1*/)
+
+			or (the standing order count of the company score statistics is 1)
+
+			or (the company score statistics  is return check count defined is true
+			and the return check count of the company score statistics  is 1)
+		) is false
+
+
+
+		- the after of the company score before after entity pair is final rank defined is true 
+		- the final rank of the after of the company score before after entity pair is one of {the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "3" ,the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "4" }
+
+		- the supplier reports owe now ratio of the company score statistics is more than 9
+		- (the company score statistics is suppliers delay count defined is true and
+          the suppliers delay count of  the company score statistics is more than 2),
+
+then 
+set the news item template name of NewsItemCreationParameters to "NewsItemsTemplate_RatingCommentary28";
+AddRatingCommentary( the company, the after of the company score before after entity pair
+					, MergeText(NewsItemCreationParameters,false),5.4,ShanyScoreRatingCommentary ,"NewsItemsTemplate_RatingCommentary28");]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">3a7ee416-b894-4a68-8daf-eea17fcb45c2</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.RatingCommentary.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DelayAndAccuracyReport 9</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-07-24T16:30:14.426244Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-30T08:07:43.9933344Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		
+ 		- (
+			(the after of the company score before after entity pair is auto rank defined is false or (the after of the company score 					before after entity pair is auto rank defined is true and the auto rank of the after of the company score before after 							entity pair is one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field 							is "4" }))
+
+			
+			or( the supplier reports delay count of the company score statistics is more than 1/*>=2*/
+			 and the supplier reports bads count of the company score statistics is more than 0/*>=1*/)
+
+			or (the standing order count of the company score statistics is 1)
+
+			or (the company score statistics  is return check count defined is true
+			and the return check count of the company score statistics  is 1)
+		) is false
+
+
+
+		- the after of the company score before after entity pair is final rank defined is true 
+		- the final rank of the after of the company score before after entity pair is one of {the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "3" ,the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "4" }
+
+		- the supplier reports owe now ratio of the company score statistics is more than 9.99
+		- (the company score statistics is suppliers delay count defined is true and
+          the suppliers delay count of  the company score statistics is 2),
+
+then 
+set the news item template name of NewsItemCreationParameters to "NewsItemsTemplate_RatingCommentary29";
+AddRatingCommentary( the company, the after of the company score before after entity pair
+					, MergeText(NewsItemCreationParameters,false),5.5,ShanyScoreRatingCommentary ,"NewsItemsTemplate_RatingCommentary29");]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">7ec66f0c-f155-4142-bf64-6e32d3e8a0f8</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.RatingCommentary.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DelayAndAccuracyReport 10</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2012-07-24T16:30:14.426244Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-30T08:07:47.3536704Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		
+ 		- (
+			(the after of the company score before after entity pair is auto rank defined is false or (the after of the company score 					before after entity pair is auto rank defined is true and the auto rank of the after of the company score before after 							entity pair is one of { the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field 							is "4" }))
+
+			
+			or( the supplier reports delay count of the company score statistics is more than 1/*>=2*/
+			 and the supplier reports bads count of the company score statistics is more than 0/*>=1*/)
+
+			or (the standing order count of the company score statistics is 1)
+
+			or (the company score statistics  is return check count defined is true
+			and the return check count of the company score statistics  is 1)
+		) is false
+
+		- the after of the company score before after entity pair is final rank defined is true 
+		- the final rank of the after of the company score before after entity pair is one of {the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "3" ,the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "4" }
+
+		- the supplier reports owe now ratio of the company score statistics is more than 9.99
+		- (the company score statistics is suppliers delay count defined is true and
+          the suppliers delay count of  the company score statistics is 1),
+
+then 
+set the news item template name of NewsItemCreationParameters to "NewsItemsTemplate_RatingCommentary30";
+AddRatingCommentary( the company, the after of the company score before after entity pair
+					, MergeText(NewsItemCreationParameters,false),5.6,ShanyScoreRatingCommentary , "NewsItemsTemplate_RatingCommentary30");]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">cb25f716-ede1-4dc9-af39-17f2882cced2</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.RatingCommentary.DelayAndAccuracyReport</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DelayAndAccuracyReport 11</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-08-10T13:26:53.8948679Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-30T08:07:50.7230073Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- the after of the company score before after entity pair is final rank defined is true 
+		- the final rank of the after of the company score before after entity pair is one of {the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "4"  }
+
+		- the supplier reports delay count of the company score statistics is more than 0
+		- the supplier reports accuracy count of the company score statistics is 0
+		- the supplier reports bads count of the company score statistics is 0
+		- the supplier reports continuous debt count of the company score statistics is 0
+then 
+set the news item template name of NewsItemCreationParameters to "NewsItemsTemplate_RatingCommentary27";
+AddRatingCommentary( the company, the after of the company score before after entity pair
+					, MergeText(NewsItemCreationParameters,false),5.3,ShanyScoreRatingCommentary ,"NewsItemsTemplate_RatingCommentary27");]]></Body>
+  </Rule>
+</Rules>

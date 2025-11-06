@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<Project Guid="79670952-4baf-42ad-83a7-5d1ca96aca4f" SccAuxPath="SAK" SccLocalPath="SAK" SccProjectName="SAK" SccProvider="SAK" xmlns="http://www.ilog.com/rules/visual_studio/7.0">
+  <Properties AssemblyName="DnB.Shany.BusinessRules.RulesFinancial" RulesetNamespace="" DefaultPackage="DnB.Shany.BusinessRules.RulesFinancial" RulesetName="DnB_Shany_BusinessRules_RulesFinancial" OutputType="ClassLibrary" PreBuildEvent="" PostBuildEvent="" RunPostBuildEvent="OnBuildSuccessful" AssemblyInfoTitle="" AssemblyInfoDescription="" AssemblyInfoConfiguration="" AssemblyInfoCompany="" AssemblyInfoProduct="" AssemblyInfoCopyright="" AssemblyInfoTrademark="" AssemblyInfoCulture="" AssemblyInfoVersion="1.0.0.0" AssemblyInfoDelaySign="False" AssemblyInfoKeyFile="" AssemblyInfoKeyName="">
+    <Build>
+      <Config Name="Debug" ExtractorPath="" DebugSymbols="True" TreatWarningsAsErrors="False" EmbedRuleProperties="True" />
+      <Config Name="Release" ExtractorPath="" DebugSymbols="False" TreatWarningsAsErrors="False" EmbedRuleProperties="True" />
+    </Build>
+    <RulesetParameters>
+      <RulesetParameter Name="Teststr" Type="System.String" Mode="Out" />
+      <RulesetParameter Name="NewsItemCreaationParameters" Type="DnB.Shany.BusinessRules.Entities.NewsItemCreationParameters" Mode="In" />
+    </RulesetParameters>
+    <AutomaticVariables>
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.FinancialRelations" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.FinancialRelationsBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.FinancialRelationsNewsItem" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.FinancialRelationsNewsItemBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.SourceRecord_PickListField" />
+      <Type Name="DnB.Shany.BusinessRules.Entities.BaseBeforeAfterPair" />
+      <Type Name="DnB.Shany.BusinessRules.Entities.ContractorClassificationExtender" />
+      <Type Name="DnB.Shany.BusinessRules.Entities.NewsItemCreationParameters" />
+      <Type Name="DnB.Shany.BusinessRules.IlogExtentions.IlogShanyOperations" />
+      <Type Name="DnB.Shany.BusinessRules.IlogExtentions.IlogValidationsServices" />
+      <Type Name="DnB.Shany.Core.BusinessEntities.ShanyValidationResult" />
+      <Type Name="DnB.Shany.QueueManager.BusinessEntities.QueueRecord" />
+      <Type Name="System.ICloneable" />
+      <Type Name="System.IComparable" />
+      <Type Name="System.IConvertible" />
+      <Type Name="System.IFormattable" />
+      <Type Name="System.Array" />
+      <Type Name="System.Boolean" />
+      <Type Name="System.BrlPlatform" />
+      <Type Name="System.Byte" />
+      <Type Name="System.Char" />
+      <Type Name="System.DateTime" />
+      <Type Name="System.Day" />
+      <Type Name="System.Double" />
+      <Type Name="System.Enum" />
+      <Type Name="System.Guid" />
+      <Type Name="System.Int32" />
+      <Type Name="System.Month" />
+      <Type Name="System.Object" />
+      <Type Name="System.SimpleDate" />
+      <Type Name="System.String" />
+      <Type Name="System.Time" />
+      <Type Name="System.UniversalDate" />
+      <Type Name="System.UniversalTime" />
+      <Type Name="System.ValueType" />
+      <Type Name="System.Void" />
+      <Type Name="System.Year" />
+      <Type Name="System.Data.Objects.DataClasses.IEntityWithChangeTracker" />
+      <Type Name="System.Data.Objects.DataClasses.IEntityWithKey" />
+      <Type Name="System.Data.Objects.DataClasses.IEntityWithRelationships" />
+      <Type Name="System.Data.Objects.DataClasses.EntityObject" />
+      <Type Name="System.Data.Objects.DataClasses.StructuralObject" />
+    </AutomaticVariables>
+    <SynchronizationParameters>
+      <Section name="Project.General.Category">
+        <Parameter name="NewRuleFile" value="" />
+        <Parameter name="FactoryName" value="" />
+        <Parameter name="PublishingLanguage" value="en-US" />
+      </Section>
+      <Section name="JavaRuleTeamServer">
+        <Parameter name="TeamServerURL" value="" />
+        <Parameter name="DataSource" value="" />
+        <Parameter name="ProjectName" value="" />
+      </Section>
+      <Section name="FileSystemTeamServer">
+        <Parameter name="Directory" value="" />
+      </Section>
+      <Section name="WindowsSharePointTeamServer">
+        <Parameter name="SiteURL" value="" />
+        <Parameter name="DocumentLibrary" value="" />
+      </Section>
+    </SynchronizationParameters>
+  </Properties>
+  <References>
+    <Reference Name="DnB.Shany.BusinessRules.IlogExtentions" AssemblyName="DnB.Shany.BusinessRules.IlogExtentions" Project="618e4938-5177-4e16-8308-2dd001d791e9" Private="True" />
+    <Reference Name="DnB.Shany.BusinessRules.Bom.FinanceRelations" AssemblyName="DnB.Shany.BusinessRules.Bom.FinanceRelations" HintPath="..\..\Shared\Shany\DnB.Shany.BusinessRules.Bom.FinanceRelations.dll" />
+  </References>
+  <Files>
+    <File Path="FinancialStatementSummary\FinancialStatementSummary.rfx" BuildAction="Compile" />
+    <File Path="FinancialStatementSummary\FinancialStatementSummaryNewsItem.blx" BuildAction="Compile" />
+  </Files>
+</Project>

@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">769ab1ef-95a1-45f5-a159-8045788e4b7d</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.RatingCommentary.Assets</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CompanyAssets</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">meirr</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-12-29T14:06:56.0048585Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-06-09T16:21:07.8782508Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+- the after of the company score before after entity pair is final rank defined is true
+- the final rank of the after of the company score before after entity pair is one of { the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "1" , the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "2" , the PickList Key for entityType "CompanyScore" and field "FinalRank" when the Value of the field is "3" }
+		- the owner holding type count of the company score statistics is more than the rent holding type count of the company score statistics
+then 
+set the news item template name of NewsItemCreationParameters to "NewsItemsTemplate_RatingCommentary64";
+AddRatingCommentary( the company, the after of the company score before after entity pair
+					, MergeText(NewsItemCreationParameters,false),13.0,ShanyScoreRatingCommentary,"NewsItemsTemplate_RatingCommentary64");]]></Body>
+  </Rule>
+</Rules>

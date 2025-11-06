@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">a00a6dd6-b533-4311-a86d-a06019d80d50</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Score.RulesBase.SpecialGradeConditions</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">SpecialGradeConditions7</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">motie</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2020-11-09T08:57:12.8144903Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2020-11-09T07:57:47.244969Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">motie</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the after of the company score before after entity pair is not null
+		- the before of the company score before after entity pair is not null
+		- the company score statistics is not null
+		- the company is is score relevant defined is true
+		- the company is is score relevant is true
+		- (the company legal status of the company score statistics is not one of { the PickList Key for entityType 	"CompanyScoreStatistics" and field "CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית", the PickList Key for entityType "CompanyScoreStatistics" and field "CompanyLegalStatus" when the Value of the field is 	"סיווג לא רלוונטי" })
+		- (the after of the company score before after entity pair is final rank defined is true)
+		- the final rank of the after of the company score before after entity pair is the PickList Key for 			entityType "CompanyScore" and field "FinalRank" when the Value of the field is "3"
+-(the after of the company score before after entity pair is md reason defined is true)
+-the md reason of the after of the company score before after entity pair equals 12
+	- the after of the company score before after entity pair is final grade defined is true
+- the final grade of the after of the company score before after entity pair is more than 16
+then 
+
+AddExtraCalculationToScoreStatistics ( sectionKey = "DnB.Shany.BusinessRules.Score.RulesBase.SpecialGradeConditions.SpecialGradeConditions7" , GradeBeforeExtraCalculation = the final grade of the after of the company score before after entity pair,GradeAfterExtraCalculation = the final grade of the before of the company score before after entity pair  , Company = the company , CompanyScore = the after of the company score before after entity pair, CompanyScoreStatistics = the company  score statistics, ShanyScoreExtraCalculationsResult =   ShanyScoreExtraCalculationsResult);
+set the final grade of the after of the company score before after entity pair to 16;]]></Body>
+  </Rule>
+</Rules>

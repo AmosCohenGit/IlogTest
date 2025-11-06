@@ -1,0 +1,103 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="3.5" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{0E56EFC1-F3B6-457C-9DEE-CC355159022F}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>DnB.Shany.BusinessRules.Bom.Gardian</RootNamespace>
+    <AssemblyName>DnB.Shany.BusinessRules.Bom.Gardian</AssemblyName>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ILOG.Rules, Version=7.1.135.162, Culture=neutral, PublicKeyToken=249b1f6759e7ef16, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>\\10.133.153.56\c$\DevProjects\Shany\Main\Shared\ILOG\ILOG.Rules.dll</HintPath>
+    </Reference>
+    <Reference Include="ILOG.Rules.RuleEngine, Version=7.1.135.162, Culture=neutral, PublicKeyToken=249b1f6759e7ef16, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>\\10.133.153.56\c$\DevProjects\Shany\Main\Shared\ILOG\ILOG.Rules.RuleEngine.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BomAssemblyInfo.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\DnB.Shany.BusinessRules\DnB.Shany.BusinessRules.Entities\DnB.Shany.BusinessRules.Entities.csproj">
+      <Project>{7ADB4B26-A22B-4F5E-BB41-9A4691582253}</Project>
+      <Name>DnB.Shany.BusinessRules.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Dnb.Shany.Core\Dnb.Shany.Application.BusinessEntities\DnB.Shany.Application.BusinessEntities.csproj">
+      <Project>{F8707C6D-0FEE-42E4-8E93-20BC6EC9409F}</Project>
+      <Name>DnB.Shany.Application.BusinessEntities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Dnb.Shany.Core\DnB.Shany.Core.BusinessEntities\DnB.Shany.Core.BusinessEntities.csproj">
+      <Project>{25FE1B45-42A4-475C-AD05-EE62A70F9D7A}</Project>
+      <Name>DnB.Shany.Core.BusinessEntities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\DnB.Shany.Import\DnB.Shany.Import.BusinessEntities\DnB.Shany.Import.BusinessEntities.csproj">
+      <Project>{F27BD863-43EE-468F-8620-6772174CFC1E}</Project>
+      <Name>DnB.Shany.Import.BusinessEntities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\DnB.Shany.QueueManager\DnB.Shany.QueueManager.BusinessEntities\DnB.Shany.QueueManager.BusinessEntities.csproj">
+      <Project>{D70DC67A-0212-45ED-9E29-20B5E816807B}</Project>
+      <Name>DnB.Shany.QueueManager.BusinessEntities</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Model.bmx">
+      <DependentUpon>BomAssemblyInfo.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <ProjectExtensions>
+    <VisualStudio>
+      <UserProperties BusinessModel="True" />
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>

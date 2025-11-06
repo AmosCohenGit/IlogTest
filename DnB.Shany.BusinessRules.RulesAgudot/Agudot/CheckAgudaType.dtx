@@ -1,0 +1,211 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.RulesAgudot.Agudot</brprop:Package>
+    <brprop:LastModificationAuthor>adiy</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2011-05-29T12:02:03.0721941Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2010-03-24T12:48:55.3156846Z</brprop:CreationDate>
+    <brprop:Author>rane</brprop:Author>
+    <brprop:Name>CheckAgudaType</brprop:Name>
+    <brprop:Uuid>00061728-60fd-4829-b034-877a8482641b</brprop:Uuid>
+    <Locale xmlns="http://schemas.ilog.com/Rules/1.1/Properties">en_US</Locale>
+  </Properties>
+  <Body>
+    <Properties>
+      <Property Name="Check.Gap">false</Property>
+      <Property Name="Check.Overlap">false</Property>
+    </Properties>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C5">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the before of the company before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the aguda type of the before of the company before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the aguda type of the after of the company before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the aguda type of the before of the company before after entity pair is not the aguda type of the after of the company before after entity pair is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the aguda type of the before of the company before after entity pair to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[Send the news item received in 'NewsItemCreationParameters' with the Template Name <a string> ,Title : <a string> , Status : <a status> , Item Origin : <an item origin> , Summary : "" , Essential : <an essential> ,Essential Type <an essential type> , Article summary : "" To Destination <a destination> , Relate it to the company of 'NewsItemCreationParameters']]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A3">
+          <ExpressionDefinition>
+            <Text><![CDATA[set Teststr to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C5">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C4">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C2">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C1">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA[the aguda type of the after of the company before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA["NewsItemTemplate_NewAgudaTypeHasDifferentType"]]></Param>
+                                <Param><![CDATA["שינוי סוג אגודה"]]></Param>
+                                <Param><![CDATA[Status_Auto]]></Param>
+                                <Param><![CDATA[ItemOrigin_RashamAgudotShitufiot]]></Param>
+                                <Param><![CDATA[Essential_LessEssential]]></Param>
+                                <Param><![CDATA[EssentialType_Positive]]></Param>
+                                <Param><![CDATA[Destination_External]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A3">
+                              <Expression>
+                                <Param><![CDATA["1"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[false]]></Param>
+          </Expression>
+          <Partition DefId="C4">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C2">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["the aguda type of the after of the company before after entity pair"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["NewsItemTemplate_NewAgudaTypeHasDifferentType"]]></Param>
+                        <Param><![CDATA["שינוי סוג אגודה"]]></Param>
+                        <Param><![CDATA[Status_Auto]]></Param>
+                        <Param><![CDATA[ItemOrigin_RashamAgudotShitufiot]]></Param>
+                        <Param><![CDATA[Essential_LessEssential]]></Param>
+                        <Param><![CDATA[EssentialType_Positive]]></Param>
+                        <Param><![CDATA[Destination_External]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A3">
+                      <Expression>
+                        <Param><![CDATA["2"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[עדכן סוג אגודה]]></Data>
+      <Data Name="Definitions(A1)#TextAlign">Center</Data>
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[הכן ושלח ידיעה]]></Data>
+      <Data Name="Definitions(A2)#Width">783</Data>
+      <Data Name="Definitions(A2)[0]#HeaderText"><![CDATA[template name]]></Data>
+      <Data Name="Definitions(A2)[1]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A2)[2]#HeaderText"><![CDATA[a status]]></Data>
+      <Data Name="Definitions(A2)[3]#HeaderText"><![CDATA[an item origin]]></Data>
+      <Data Name="Definitions(A2)[4]#HeaderText"><![CDATA[an essential]]></Data>
+      <Data Name="Definitions(A2)[5]#HeaderText"><![CDATA[an essential type]]></Data>
+      <Data Name="Definitions(A2)[6]#HeaderText"><![CDATA[a destination]]></Data>
+      <Data Name="Definitions(A3)#HeaderText"><![CDATA[Tester]]></Data>
+      <Data Name="Definitions(A3)#TextAlign">Center</Data>
+      <Data Name="Definitions(A3)#Width">77</Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[סוג אגודה השתנה]]></Data>
+      <Data Name="Definitions(C1)#TextAlign">Center</Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[aguda type of the after exists]]></Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[aguda type of the before exists]]></Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[company after exists]]></Data>
+      <Data Name="Definitions(C5)#HeaderText"><![CDATA[company before Exists]]></Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">f832feeb-b673-4940-b6f2-1b8303dd19bc</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Validation.Account</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">BankAccountReliability</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">motie</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-08-05T12:58:28.1514903Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-08-05T09:17:49.3735918Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">motie</Author>
+    </Properties>
+    <Body><![CDATA[if all of the following conditions are true :
+-the before of the company bank account before after entity pair is not null 
+-the after of the company bank account before after entity pair is not null
+
+-the after of the company bank account before after entity pair is account status defined is true
+-the account status of the after of the company bank account before after entity pair is 
+ 	the PickList Key for entityType "CompanyBankAccount" and field "AccountStatus" when the Value of the field 			is "מבוטל" is true
+
+-the reliabilty of the after of the company bank account before after entity pair is 
+ 		the PickList Key for entityType "CompanyBankAccount" and field "Reliabilty" when the Value of the field 			is "מהימנות נמוכה" is true
+ -the reliabilty of the before of the company bank account before after entity pair is 
+ 		the PickList Key for entityType "CompanyBankAccount" and field "Reliabilty" when the Value of the field 			is "מהימנות ודאית" is true
+
+ -the status of the company is
+	the PickList Key for entityType "Company" and field "Status" when the Value of the field is "נמחק" is true
+
+-(IsAuthorized("BankAccountOperator")is true)
+
+
+then Add ValidationRequest to pShanyValidationResult with Key "EstablishDateBiggerStartActivityDate" DebugMsg "יש למחוק ידיעה לחברה, נדרש אישור מנהל"  FriendlyMsg "יש למחוק ידיעה לחברה, נדרש אישור מנהל"  Priority 1;]]></Body>
+  </Rule>
+</Rules>

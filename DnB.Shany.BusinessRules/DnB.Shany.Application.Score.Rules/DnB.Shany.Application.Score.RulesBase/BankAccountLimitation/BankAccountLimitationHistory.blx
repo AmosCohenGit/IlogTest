@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">c0ec0396-d0c7-460d-bc79-319ff37911ec</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.BankAccountLimitation</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">BankAccountLimitationHistory</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-24T07:53:58.6133663Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-23T19:12:37.0875822Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- the company score statistics is bank account limited count defined is true
+		- the bank account limited count of the company score statistics is more than 0
+then 
+AddGradeToCompany ( SectionKey= "BankAccountLimitation" , Company= the company , CompanyScore=  the company score , NewGrade= 87 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;]]></Body>
+  </Rule>
+</Rules>

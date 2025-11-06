@@ -1,0 +1,355 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.Score.RulesBase.DnBRank</brprop:Package>
+    <brprop:LastModificationAuthor>adiy</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2011-11-10T22:36:28.0475352Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2011-11-10T19:06:45.6274472Z</brprop:CreationDate>
+    <brprop:Author>adiy</brprop:Author>
+    <brprop:Name>DnBRank</brprop:Name>
+    <brprop:Uuid>bbbefd6f-f097-42b0-b88f-e4ef4e46cdf9</brprop:Uuid>
+  </Properties>
+  <Body>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Overlap">false</Property>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company is is score relevant defined is true and  the company is is score relevant is true is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Overlap">false</Property>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company score statistics is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C9">
+          <Properties>
+            <Property Name="Check.Overlap">false</Property>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company legal status of the company score statistics is not one of <objects>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C8">
+          <Properties>
+            <Property Name="Check.Overlap">false</Property>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company score before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C10">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company score before after entity pair is dnb rank defined is false is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C12">
+          <Properties>
+            <Property Name="Check.Overlap">false</Property>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company score before after entity pair is auto rank defined is <an object> is true]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C7">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the auto rank of the after of the company score before after entity pair is the PickList Key for entityType "CompanyScore" and field "AutoRank" when the Value of the field is <a string>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C6">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company score before after entity pair is grade defined is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C5">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the grade of the after of the company score before after entity pair is more than <a number> - 1]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the grade of the after of the company score before after entity pair is less than <a number> + 1]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the dnb rank of the after of the company score before after entity pair to the PickList Key for entityType "CompanyScore" and field "DnBRank" when the Value of the field is <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C1">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C9">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[{ the PickList Key for entityType "CompanyScoreStatistics" and field "CompanyLegalStatus" when the Value of the field is "חברה לא רלוונטית" , the PickList Key for entityType "CompanyScoreStatistics" and field "CompanyLegalStatus" when the Value of the field is "סיווג לא רלוונטי" }]]></Param>
+                      </Expression>
+                      <Partition DefId="C8">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <Partition DefId="C10">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C12">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C6">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C5">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[0]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C4">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[15]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["4"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[16]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C4">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[52]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["3"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[53]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C4">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[85]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["2"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[86]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C4">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[100]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["1"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C7">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA["NA"]]></Param>
+                                      </Expression>
+                                      <ActionSet>
+                                        <Action DefId="A1">
+                                          <Expression>
+                                            <Param><![CDATA["NA"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA["NQ"]]></Param>
+                                      </Expression>
+                                      <ActionSet>
+                                        <Action DefId="A1">
+                                          <Expression>
+                                            <Param><![CDATA["NQ"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA["MD"]]></Param>
+                                      </Expression>
+                                      <ActionSet>
+                                        <Action DefId="A1">
+                                          <Expression>
+                                            <Param><![CDATA["MD"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA["NB"]]></Param>
+                                      </Expression>
+                                      <ActionSet>
+                                        <Action DefId="A1">
+                                          <Expression>
+                                            <Param><![CDATA["NB"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA["4"]]></Param>
+                                      </Expression>
+                                      <ActionSet>
+                                        <Action DefId="A1">
+                                          <Expression>
+                                            <Param><![CDATA["4"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[DnBRank]]></Data>
+      <Data Name="Definitions(A1)#Width">61</Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[company exists]]></Data>
+      <Data Name="Definitions(C1)#Width">52</Data>
+      <Data Name="Definitions(C10)#HeaderText"><![CDATA[dnb rank not exists]]></Data>
+      <Data Name="Definitions(C10)#Width">75</Data>
+      <Data Name="Definitions(C12)#HeaderText"><![CDATA[auto rank exists]]></Data>
+      <Data Name="Definitions(C12)#Width">70</Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[is score relevant ]]></Data>
+      <Data Name="Definitions(C2)#Width">56</Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[score statistics exists]]></Data>
+      <Data Name="Definitions(C3)#Width">83</Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[grade <=]]></Data>
+      <Data Name="Definitions(C4)#Width">75</Data>
+      <Data Name="Definitions(C5)#HeaderText"><![CDATA[grade >=]]></Data>
+      <Data Name="Definitions(C5)#Width">75</Data>
+      <Data Name="Definitions(C6)#HeaderText"><![CDATA[grade defined ]]></Data>
+      <Data Name="Definitions(C6)#Width">71</Data>
+      <Data Name="Definitions(C7)#HeaderText"><![CDATA[auto rank ]]></Data>
+      <Data Name="Definitions(C7)#Width">75</Data>
+      <Data Name="Definitions(C8)#HeaderText"><![CDATA[company score exists]]></Data>
+      <Data Name="Definitions(C8)#Width">82</Data>
+      <Data Name="Definitions(C9)#HeaderText"><![CDATA[legal status -> not to calculate score]]></Data>
+      <Data Name="Definitions(C9)#Width">125</Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

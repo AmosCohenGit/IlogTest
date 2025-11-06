@@ -1,0 +1,126 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.Rules.Phone</brprop:Package>
+    <brprop:LastModificationAuthor>erezb</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2010-06-27T09:22:55.3553205Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2010-06-22T06:56:55.9478087Z</brprop:CreationDate>
+    <brprop:Author>erezb</brprop:Author>
+    <brprop:Name>Phone</brprop:Name>
+    <brprop:Uuid>ebdbe0f8-5782-4878-abfd-013883932ab1</brprop:Uuid>
+  </Properties>
+  <Body>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C1">
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the phone before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text />
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text />
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C1">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[Phone is not null]]></Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

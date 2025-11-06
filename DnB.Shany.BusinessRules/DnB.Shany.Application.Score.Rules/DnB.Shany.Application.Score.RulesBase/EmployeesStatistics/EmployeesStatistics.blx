@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">7c887524-104d-4977-9b61-46cd50cd48eb</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.EmployeesStatistics</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">EmployeesStatistics</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-17T13:11:55.0881548Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-17T09:14:51.3171769Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- the company score statistics is  current employee amount defined is true
+		- the current employee amount of the company score statistics is at least 300
+then 
+AddGradeToCompany ( SectionKey= "EmployeesStatistics" , Company= the company , CompanyScore=  the company score , NewGrade= 21 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;
+]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2f450917-a08e-4356-b3f3-9969244e42cd</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.EmployeesStatistics</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">EmployeesStatisticsTrend</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-17T13:11:55.0901548Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-17T11:05:19.5271769Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- the company score statistics is employee statistics ratio defined is true
+		- the employee statistics ratio of the company score statistics is at least 80 and less than 140
+then 
+AddGradeToCompany ( SectionKey= "EmployeesStatistics" , Company= the company , CompanyScore=  the company score , NewGrade= 15 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">eafd1756-9d3f-4b0a-8dd1-46aaa443ca9a</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.EmployeesStatistics</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">EmployeesStatisticsParentCompany</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-17T13:17:07.0241548Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-17T12:32:18.1451548Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- the company score statistics is parent company employee amount defined is true
+		- the parent company employee amount of the company score statistics is at least 700
+then 
+AddGradeToCompany ( SectionKey= "EmployeesStatistics" , Company= the company , CompanyScore=  the company score , NewGrade= 55 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">48229743-ef41-4303-aeaa-f8ed8d00c957</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.EmployeesStatistics</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">EmployeesStatisticsParentCompany2</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-17T13:17:07.0251548Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-17T13:16:04.7801548Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- the company score statistics is parent company employee amount defined is true
+		- the parent company employee amount of the company score statistics is  less than 700
+then 
+AddGradeToCompany ( SectionKey= "EmployeesStatistics" , Company= the company , CompanyScore=  the company score , NewGrade= 23 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;]]></Body>
+  </Rule>
+</Rules>

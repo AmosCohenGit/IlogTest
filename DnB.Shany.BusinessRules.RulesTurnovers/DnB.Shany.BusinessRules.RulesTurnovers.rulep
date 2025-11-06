@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<Project Guid="6131a8c5-a6ac-41d2-a4e1-8bb8a43a533e" SccAuxPath="" SccLocalPath="" SccProjectName="" SccProvider="" xmlns="http://www.ilog.com/rules/visual_studio/7.0">
+  <Properties AssemblyName="DnB.Shany.BusinessRules.RulesTurnovers" RulesetNamespace="" DefaultPackage="DnB.Shany.BusinessRules.RulesTurnovers" RulesetName="DnB_Shany_BusinessRules_RulesTurnovers" OutputType="ClassLibrary" PreBuildEvent="" PostBuildEvent="" RunPostBuildEvent="OnBuildSuccessful" AssemblyInfoTitle="" AssemblyInfoDescription="" AssemblyInfoConfiguration="" AssemblyInfoCompany="" AssemblyInfoProduct="" AssemblyInfoCopyright="" AssemblyInfoTrademark="" AssemblyInfoCulture="" AssemblyInfoVersion="1.0.*" AssemblyInfoDelaySign="False" AssemblyInfoKeyFile="" AssemblyInfoKeyName="">
+    <Build>
+      <Config Name="Debug" ExtractorPath="" DebugSymbols="True" TreatWarningsAsErrors="False" EmbedRuleProperties="True" />
+      <Config Name="Release" ExtractorPath="" DebugSymbols="False" TreatWarningsAsErrors="False" EmbedRuleProperties="True" />
+    </Build>
+    <RulesetParameters>
+      <RulesetParameter Name="Teststr" Type="System.String" Mode="Out" />
+      <RulesetParameter Name="NewsItemCreationParameters" Type="DnB.Shany.BusinessRules.Entities.NewsItemCreationParameters" Mode="Out" />
+      <RulesetParameter Name="QueueRecord" Type="DnB.Shany.QueueManager.BusinessEntities.QueueRecord" Mode="InOut" />
+    </RulesetParameters>
+    <SynchronizationParameters>
+      <Section name="Project.General.Category">
+        <Parameter name="NewRuleFile" value="" />
+        <Parameter name="FactoryName" value="" />
+        <Parameter name="PublishingLanguage" value="en-US" />
+      </Section>
+      <Section name="JavaRuleTeamServer">
+        <Parameter name="TeamServerURL" value="" />
+        <Parameter name="DataSource" value="" />
+        <Parameter name="ProjectName" value="" />
+      </Section>
+      <Section name="FileSystemTeamServer">
+        <Parameter name="Directory" value="" />
+      </Section>
+      <Section name="WindowsSharePointTeamServer">
+        <Parameter name="SiteURL" value="" />
+        <Parameter name="DocumentLibrary" value="" />
+      </Section>
+    </SynchronizationParameters>
+  </Properties>
+  <References>
+    <Reference Name="DnB.Shany.BusinessRules.IlogExtentions" AssemblyName="DnB.Shany.BusinessRules.IlogExtentions" Project="618e4938-5177-4e16-8308-2dd001d791e9" Private="True" />
+    <Reference Name="DnB.Shany.Core.BusinessEntities" AssemblyName="DnB.Shany.Core.BusinessEntities" Project="25fe1b45-42a4-475c-ad05-ee62a70f9d7a" Private="True" />
+    <Reference Name="DnB.Shany.Import.BusinessEntities" AssemblyName="DnB.Shany.Import.BusinessEntities" Project="f27bd863-43ee-468f-8620-6772174cfc1e" Private="True" />
+    <Reference Name="DnB.Shany.QueueManager.BusinessEntities" AssemblyName="DnB.Shany.QueueManager.BusinessEntities" Project="d70dc67a-0212-45ed-9e29-20b5e816807b" Private="True" />
+  </References>
+  <Files>
+    <File Path="Turnovers\CheckForDeviation.blx" BuildAction="Compile" />
+    <File Path="Turnovers\DeviationPercent.dtx" BuildAction="Compile" />
+    <File Path="Turnovers\DeviationPercent.rfx" BuildAction="Compile" />
+  </Files>
+</Project>

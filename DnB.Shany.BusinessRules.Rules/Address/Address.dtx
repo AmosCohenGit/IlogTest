@@ -1,0 +1,158 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.Rules.Address</brprop:Package>
+    <brprop:LastModificationAuthor>annas</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2010-06-08T14:27:49.6151284Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2010-06-08T12:55:02.5371284Z</brprop:CreationDate>
+    <brprop:Author>annas</brprop:Author>
+    <brprop:Name>Address</brprop:Name>
+    <brprop:Uuid>48b3f790-4cd1-4968-924b-22da048b3129</brprop:Uuid>
+  </Properties>
+  <Body>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the address before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the address before after entity pair is address status defined is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <ExpressionDefinition>
+            <Text><![CDATA[the address status of the before of the address before after entity pair is the PickList Key for entityType "Address" and field "AddressStatus" when the Value of the field is <a string>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the deleted of the after of the address before after entity pair to <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C1">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["שגוי"]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+        <Condition>
+          <Expression />
+          <ActionSet />
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[Set to deleted]]></Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[Address is not null]]></Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[AddressType is not null]]></Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[AddressStatus value]]></Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

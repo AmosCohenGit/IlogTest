@@ -1,0 +1,2138 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.Score.RulesBase.CompanyLegalStatus</brprop:Package>
+    <brprop:LastModificationAuthor>user</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2023-06-13T13:34:49.6313233Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2011-10-24T13:45:15.1514852Z</brprop:CreationDate>
+    <brprop:Author>meirr</brprop:Author>
+    <brprop:Name>CompanyLegalStatus</brprop:Name>
+    <brprop:Uuid>dbaab5cd-3537-45e8-bb1d-07aee61dbec5</brprop:Uuid>
+    <Locale xmlns="http://schemas.ilog.com/Rules/1.1/Properties">en_US</Locale>
+  </Properties>
+  <Body>
+    <Preconditions>
+      <Text />
+    </Preconditions>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C8">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C9">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company management is not null is true is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company is is score relevant defined is true is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C5">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company is is score relevant is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C6">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the sic is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the sic is is score relevant defined is <a boolean> ]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the sic is is score relevant is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C10">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company management is company size defined is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C7">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company size of the company management is the PickList Key for entityType "CompanyManagement" and field "CompanySize" when the Value of the field is "גדול" is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C11">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company is is astrategic defined is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Overlap">false</Property>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company is is 	astrategic is true is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[set Teststr to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the company legal status of the after of the company score statistics before after entity pair to the PickList Key for entityType "CompanyScoreStatistics" and field "CompanyLegalStatus" when the Value of the field is <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C8">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C9">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C4">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C5">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <Partition DefId="C3">
+                        <Condition>
+                          <Expression>
+                            <Param />
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA["1"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["חברה לא רלוונטית"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C6">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <Partition DefId="C2">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C1">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C3">
+                                    <Condition>
+                                      <Expression />
+                                      <ActionSet>
+                                        <Action DefId="A2">
+                                          <Expression>
+                                            <Param><![CDATA["2"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                        <Action DefId="A1">
+                                          <Expression>
+                                            <Param><![CDATA["סיווג לא רלוונטי"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C10">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C7">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C11">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <Partition DefId="C3">
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[true]]></Param>
+                                                  </Expression>
+                                                  <ActionSet>
+                                                    <Action DefId="A2">
+                                                      <Expression>
+                                                        <Param><![CDATA["3"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A1">
+                                                      <Expression>
+                                                        <Param><![CDATA["חברה אסטרטגית"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                  </ActionSet>
+                                                </Condition>
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[false]]></Param>
+                                                  </Expression>
+                                                  <ActionSet>
+                                                    <Action DefId="A2">
+                                                      <Expression>
+                                                        <Param><![CDATA["4"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A1">
+                                                      <Expression>
+                                                        <Param><![CDATA["חברה גדולה"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                  </ActionSet>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[false]]></Param>
+                                              </Expression>
+                                              <Partition DefId="C3">
+                                                <Condition>
+                                                  <Expression />
+                                                  <ActionSet>
+                                                    <Action DefId="A2">
+                                                      <Expression>
+                                                        <Param><![CDATA["5"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A1">
+                                                      <Expression>
+                                                        <Param><![CDATA["חברה גדולה"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                  </ActionSet>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C11">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <Partition DefId="C3">
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[true]]></Param>
+                                                  </Expression>
+                                                  <ActionSet>
+                                                    <Action DefId="A2">
+                                                      <Expression>
+                                                        <Param><![CDATA["6"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A1">
+                                                      <Expression>
+                                                        <Param><![CDATA["חברה אסטרטגית"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                  </ActionSet>
+                                                </Condition>
+                                                <Condition>
+                                                  <Expression>
+                                                    <Param><![CDATA[false]]></Param>
+                                                  </Expression>
+                                                  <ActionSet>
+                                                    <Action DefId="A2">
+                                                      <Expression>
+                                                        <Param><![CDATA["7"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A1">
+                                                      <Expression>
+                                                        <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                  </ActionSet>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[false]]></Param>
+                                              </Expression>
+                                              <Partition DefId="C3">
+                                                <Condition>
+                                                  <Expression />
+                                                  <ActionSet>
+                                                    <Action DefId="A2">
+                                                      <Expression>
+                                                        <Param><![CDATA["8"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                    <Action DefId="A1">
+                                                      <Expression>
+                                                        <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                                      </Expression>
+                                                    </Action>
+                                                  </ActionSet>
+                                                </Condition>
+                                              </Partition>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C11">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C3">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["9"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["חברה אסטרטגית"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[false]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["10"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["11"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <Partition DefId="C10">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C7">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C11">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C3">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["12"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["חברה אסטרטגית"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[false]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["13"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["חברה גדולה"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C3">
+                                            <Condition>
+                                              <Expression />
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["14"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["חברה גדולה"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C11">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C3">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["15"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["חברה אסטרטגית"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[false]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["16"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C3">
+                                            <Condition>
+                                              <Expression />
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["17"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C7">
+                                    <Condition>
+                                      <Expression />
+                                      <Partition DefId="C11">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C3">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["18"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["חברה אסטרטגית"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[false]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["19"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C3">
+                                            <Condition>
+                                              <Expression />
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["20"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C10">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C11">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C3">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["21"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["חברה אסטרטגית"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["22"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["חברה גדולה"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <ActionSet>
+                                        <Action DefId="A2">
+                                          <Expression>
+                                            <Param><![CDATA["23"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                        <Action DefId="A1">
+                                          <Expression>
+                                            <Param><![CDATA["חברה גדולה"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C11">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C3">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["24"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["חברה אסטרטגית"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["25"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C3">
+                                        <Condition>
+                                          <Expression />
+                                          <ActionSet>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["26"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression />
+                                  <Partition DefId="C11">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C3">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["27"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["חברה אסטרטגית"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["28"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C3">
+                                        <Condition>
+                                          <Expression />
+                                          <ActionSet>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["29"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                        <Condition>
+                          <Expression />
+                          <Partition DefId="C10">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C11">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C3">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["21"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["חברה אסטרטגית"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["22"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["חברה גדולה"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C3">
+                                        <Condition>
+                                          <Expression />
+                                          <ActionSet>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["23"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["חברה גדולה"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C11">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C3">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["24"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["חברה אסטרטגית"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["25"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C3">
+                                        <Condition>
+                                          <Expression />
+                                          <ActionSet>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["26"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression />
+                                  <Partition DefId="C11">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C3">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["27"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["חברה אסטרטגית"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["28"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C3">
+                                        <Condition>
+                                          <Expression />
+                                          <ActionSet>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["29"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C6">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C2">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <Partition DefId="C1">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression />
+                                  <Partition DefId="C3">
+                                    <Condition>
+                                      <Expression />
+                                      <ActionSet>
+                                        <Action DefId="A2">
+                                          <Expression>
+                                            <Param><![CDATA["30"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                        <Action DefId="A1">
+                                          <Expression>
+                                            <Param><![CDATA["סיווג לא רלוונטי"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C10">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C7">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C11">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C3">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["31"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["חברה אסטרטגית"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[false]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["32"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["חברה גדולה"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C3">
+                                            <Condition>
+                                              <Expression />
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["33"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["חברה גדולה"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C11">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C3">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["34"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["חברה אסטרטגית"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[false]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["35"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C3">
+                                            <Condition>
+                                              <Expression />
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["36"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C7">
+                                    <Condition>
+                                      <Expression />
+                                      <Partition DefId="C11">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C3">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["37"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["חברה אסטרטגית"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[false]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["38"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C3">
+                                            <Condition>
+                                              <Expression />
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["39"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C1">
+                            <Condition>
+                              <Expression />
+                              <Partition DefId="C10">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C7">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C11">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C3">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["40"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["חברה אסטרטגית"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[false]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["41"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["חברה גדולה"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C3">
+                                            <Condition>
+                                              <Expression />
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["42"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["חברה גדולה"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C11">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C3">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["43"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["חברה אסטרטגית"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[false]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["44"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C3">
+                                            <Condition>
+                                              <Expression />
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["45"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C7">
+                                    <Condition>
+                                      <Expression />
+                                      <Partition DefId="C11">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C3">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["46"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["חברה אסטרטגית"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[false]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["47"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C3">
+                                            <Condition>
+                                              <Expression />
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["48"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <Partition DefId="C2">
+                        <Condition>
+                          <Expression />
+                          <Partition DefId="C1">
+                            <Condition>
+                              <Expression />
+                              <Partition DefId="C10">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C7">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C11">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C3">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["49"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["חברה אסטרטגית"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[false]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["50"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["חברה גדולה"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C3">
+                                            <Condition>
+                                              <Expression />
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["51"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["חברה גדולה"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C11">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C3">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["52"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["חברה אסטרטגית"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[false]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["53"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C3">
+                                            <Condition>
+                                              <Expression />
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["54"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C7">
+                                    <Condition>
+                                      <Expression />
+                                      <Partition DefId="C11">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C3">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["55"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["חברה אסטרטגית"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[false]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["56"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C3">
+                                            <Condition>
+                                              <Expression />
+                                              <ActionSet>
+                                                <Action DefId="A2">
+                                                  <Expression>
+                                                    <Param><![CDATA["57"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                    <Condition>
+                      <Expression />
+                      <Partition DefId="C1">
+                        <Condition>
+                          <Expression />
+                          <Partition DefId="C10">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C11">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C3">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["49"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["חברה אסטרטגית"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["50"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["חברה גדולה"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C3">
+                                        <Condition>
+                                          <Expression />
+                                          <ActionSet>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["51"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["חברה גדולה"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C11">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C3">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["52"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["חברה אסטרטגית"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["53"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C3">
+                                        <Condition>
+                                          <Expression />
+                                          <ActionSet>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["54"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <Partition DefId="C7">
+                                <Condition>
+                                  <Expression />
+                                  <Partition DefId="C11">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C3">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["55"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["חברה אסטרטגית"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["56"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C3">
+                                        <Condition>
+                                          <Expression />
+                                          <ActionSet>
+                                            <Action DefId="A2">
+                                              <Expression>
+                                                <Param><![CDATA["57"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["התייחסות רגילה"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[set CompanyLegalStatus]]></Data>
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[tester]]></Data>
+      <Data Name="Definitions(A2)#Width">46</Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[sic.IsScoreRelevant]]></Data>
+      <Data Name="Definitions(C10)#HeaderText"><![CDATA[company size defined ]]></Data>
+      <Data Name="Definitions(C10)#Width">77</Data>
+      <Data Name="Definitions(C11)#HeaderText"><![CDATA[astrategic defined ]]></Data>
+      <Data Name="Definitions(C11)#Width">112</Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[sic.IsScoreRelevant exists]]></Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[IsAstrategic]]></Data>
+      <Data Name="Definitions(C3)#TextAlign">Center</Data>
+      <Data Name="Definitions(C3)#Width">77</Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[company.IsScoreRelevant exists]]></Data>
+      <Data Name="Definitions(C4)#Width">84</Data>
+      <Data Name="Definitions(C5)#HeaderText"><![CDATA[company.IsScoreRelevant]]></Data>
+      <Data Name="Definitions(C5)#TextAlign">Center</Data>
+      <Data Name="Definitions(C6)#HeaderText"><![CDATA[Sic Exists]]></Data>
+      <Data Name="Definitions(C6)#TextAlign">Center</Data>
+      <Data Name="Definitions(C6)#Width">75</Data>
+      <Data Name="Definitions(C7)#HeaderText"><![CDATA[CompanySize]]></Data>
+      <Data Name="Definitions(C7)#TextAlign">Center</Data>
+      <Data Name="Definitions(C7)#Width">90</Data>
+      <Data Name="Definitions(C8)#HeaderText"><![CDATA[Company exist]]></Data>
+      <Data Name="Definitions(C8)#TextAlign">Center</Data>
+      <Data Name="Definitions(C8)#Width">96</Data>
+      <Data Name="Definitions(C9)#HeaderText"><![CDATA[Company Managment exist]]></Data>
+      <Data Name="Definitions(C9)#TextAlign">Center</Data>
+      <Data Name="Definitions(C9)#Width">100</Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

@@ -1,0 +1,174 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.RulesCompany.CompanyTradeRelations</brprop:Package>
+    <brprop:LastModificationAuthor>user</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2023-06-13T13:34:36.0461856Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2011-01-04T10:01:03.7836159Z</brprop:CreationDate>
+    <brprop:Author>omerm</brprop:Author>
+    <brprop:Name>ProviderSendNewsItem</brprop:Name>
+    <brprop:Uuid>5502194b-17b9-41bf-88fb-805a341c5065</brprop:Uuid>
+    <Locale xmlns="http://schemas.ilog.com/Rules/1.1/Properties">en_US</Locale>
+  </Properties>
+  <Body>
+    <Properties>
+      <Property Name="Check.Gap">false</Property>
+    </Properties>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the before of the company trade relations before after entity pair is null is <a boolean>
+]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company trade relations before after entity pair is null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C6">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company provider of the after of the company trade relations before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C7">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company client of the after of the company trade relations before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the status of the after of the company trade relations before after entity pair is the PickList Key for entityType "CompanyTradeRelations" and field "Status" when the Value of the field is <a string>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company trade relations before after entity pair is is provider publish is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A3">
+          <ExpressionDefinition>
+            <Text><![CDATA[Send the news item received in NewsItemCreationParameters with the  Template Name <a string> ,Title  <a string> , Status  <a status> , Item Origin <an item origin>,Destination <a destination> ,  Summary <a string> , Essential <an essential> ,Essential Type <an essential type> , Article summary <a string> ,Main chapter name <a string>, Main chapter section <a string>,NewsItemType <a news item type> ,Publish Date Add Days 12, Relate it to the company of NewsItemCreationParameters]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[set Teststr to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C1">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C6">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C7">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["פעיל"]]></Param>
+                          </Expression>
+                          <Partition DefId="C3">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <ActionSet>
+                                <Action DefId="A3">
+                                  <Expression>
+                                    <Param><![CDATA["CompanyTradeRelation_NewCustomer"]]></Param>
+                                    <Param><![CDATA["עדכון לקוחות במאגר די.בי"]]></Param>
+                                    <Param><![CDATA[Status_Auto]]></Param>
+                                    <Param><![CDATA[ItemOrigin_Supplier]]></Param>
+                                    <Param><![CDATA[Destination_External]]></Param>
+                                    <Param><![CDATA[""]]></Param>
+                                    <Param><![CDATA['Essential_Neutral']]></Param>
+                                    <Param><![CDATA['EssentialType_Neutral']]></Param>
+                                    <Param><![CDATA[""]]></Param>
+                                    <Param><![CDATA["רכש ותשלומים"]]></Param>
+                                    <Param><![CDATA["ספקים"]]></Param>
+                                    <Param><![CDATA[NewsItemType_Providers]]></Param>
+                                  </Expression>
+                                </Action>
+                                <Action DefId="A2">
+                                  <Expression>
+                                    <Param><![CDATA["1"]]></Param>
+                                  </Expression>
+                                </Action>
+                              </ActionSet>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[tester]]></Data>
+      <Data Name="Definitions(A3)#Width">1070</Data>
+      <Data Name="Definitions(A3)[0]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A3)[1]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A3)[10]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A3)[11]#HeaderText"><![CDATA[a news item type]]></Data>
+      <Data Name="Definitions(A3)[2]#HeaderText"><![CDATA[a status]]></Data>
+      <Data Name="Definitions(A3)[3]#HeaderText"><![CDATA[an item origin]]></Data>
+      <Data Name="Definitions(A3)[4]#HeaderText"><![CDATA[a destination]]></Data>
+      <Data Name="Definitions(A3)[5]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A3)[6]#HeaderText"><![CDATA[an essential]]></Data>
+      <Data Name="Definitions(A3)[7]#HeaderText"><![CDATA[an essential type]]></Data>
+      <Data Name="Definitions(A3)[8]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A3)[9]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[Before entity is null]]></Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[After entity is null]]></Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[Is Provider Not Publish]]></Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[Is relation status is active]]></Data>
+      <Data Name="Definitions(C6)#HeaderText"><![CDATA[Is Provider Not Null]]></Data>
+      <Data Name="Definitions(C7)#HeaderText"><![CDATA[Is Client Not Null]]></Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

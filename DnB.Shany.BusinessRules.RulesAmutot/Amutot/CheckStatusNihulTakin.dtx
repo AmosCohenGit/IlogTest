@@ -1,0 +1,323 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.RulesAmutot.Amutot</brprop:Package>
+    <brprop:LastModificationAuthor>Administrator</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2021-06-06T16:05:27.8420837Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2010-04-06T12:53:46.066677Z</brprop:CreationDate>
+    <brprop:Author>rane</brprop:Author>
+    <brprop:Name>CheckStatusNihulTakin</brprop:Name>
+    <brprop:Uuid>2e62e6ad-b2d6-4976-8339-c32f0d722de0</brprop:Uuid>
+    <Locale xmlns="http://schemas.ilog.com/Rules/1.1/Properties">en_US</Locale>
+  </Properties>
+  <Body>
+    <Properties>
+      <Property Name="Check.Gap">false</Property>
+      <Property Name="Check.Overlap">false</Property>
+    </Properties>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C5">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the amuta nihul takin status year of the after of the company before after entity pair is null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the amuta nihul takin status of the after of the company before after entity pair is null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the amuta nihul takin status year of the before of the company before after entity pair is the amuta nihul takin status year of the after of the company before after entity pair is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the amuta nihul takin status of the before of the company before after entity pair is not the amuta nihul takin status of the after of the company before after entity pair is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the amuta nihul takin status of the after of the company before after entity pair is "ניהול תקין" is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the amuta nihul takin status of the before of the company before after entity pair to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the amuta nihul takin status year of the before of the company before after entity pair to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A5">
+          <ExpressionDefinition>
+            <Text><![CDATA[Send the news item received in 'NewsItemCreationParameters' with the Template Name <a string> , Title <a string>, Status Status_Auto , Item Origin ItemOrigin_RashamAmutot , Destination Destination_External , Summary <a string>  , Essential <an essential> , Essential Type <an essential type> , Article summary "" , Main chapter name "פעילות" , Main chapter section "" , Relate it to the company of 'NewsItemCreationParameters']]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A4">
+          <ExpressionDefinition>
+            <Text><![CDATA[set Teststr to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C5">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[false]]></Param>
+          </Expression>
+          <Partition DefId="C4">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C1">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C2">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C3">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA[the amuta nihul takin status of the after of the company before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA["NewsItemTemplate_CurrentAmutaNihulTakinStatusYes"]]></Param>
+                                <Param><![CDATA["אישור ניהול תקין"]]></Param>
+                                <Param><![CDATA["אישור ניהול תקין"]]></Param>
+                                <Param><![CDATA[Essential_LessEssential]]></Param>
+                                <Param><![CDATA[EssentialType_Positive]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["1"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA[the amuta nihul takin status of the after of the company before after entity pair]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A5">
+                              <Expression>
+                                <Param><![CDATA["NewsItemTemplate_CurrentAmutaNihulTakinStatusNo"]]></Param>
+                                <Param><![CDATA["הסרת אישור ניהול תקין"]]></Param>
+                                <Param><![CDATA["הסרת אישור ניהול תקין"]]></Param>
+                                <Param><![CDATA[Essential_LessEssential]]></Param>
+                                <Param><![CDATA[EssentialType_Negative]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A4">
+                              <Expression>
+                                <Param><![CDATA["2"]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A4">
+                          <Expression>
+                            <Param><![CDATA["3"]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                  </Partition>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA[the amuta nihul takin status of the after of the company before after entity pair]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA[the amuta nihul takin status year of the after of the company before after entity pair]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A4">
+                      <Expression>
+                        <Param><![CDATA["4"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+              </Partition>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C1">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A4">
+                      <Expression>
+                        <Param><![CDATA["5"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA[""]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA[the amuta nihul takin status year of the after of the company before after entity pair]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A4">
+                      <Expression>
+                        <Param><![CDATA["6"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C4">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <ActionSet>
+                <Action DefId="A4">
+                  <Expression>
+                    <Param><![CDATA["7"]]></Param>
+                  </Expression>
+                </Action>
+              </ActionSet>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C2">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA[the amuta nihul takin status of the after of the company before after entity pair]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA[""]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A4">
+                      <Expression>
+                        <Param><![CDATA["8"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[עדכן סטטוס]]></Data>
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[עדכן שנת סטטוס]]></Data>
+      <Data Name="Definitions(A4)#HeaderText"><![CDATA[TestStr]]></Data>
+      <Data Name="Definitions(A4)#TextAlign">Center</Data>
+      <Data Name="Definitions(A4)#Width">136</Data>
+      <Data Name="Definitions(A5)#HeaderText"><![CDATA[שלח ידיעה]]></Data>
+      <Data Name="Definitions(A5)#Width">356</Data>
+      <Data Name="Definitions(A5)[0]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A5)[1]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A5)[2]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A5)[3]#HeaderText"><![CDATA[an essential]]></Data>
+      <Data Name="Definitions(A5)[4]#HeaderText"><![CDATA[an essential type]]></Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[שנת סטטוס ניהול תקין זהה]]></Data>
+      <Data Name="Definitions(C1)#TextAlign">Center</Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[סטטוס ניהול תקין השתנה]]></Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[סטטוס נקלט חיובי]]></Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[סטטוס ניהול תקין התקבל עם ערך NULL]]></Data>
+      <Data Name="Definitions(C4)#TextAlign">Center</Data>
+      <Data Name="Definitions(C4)#Width">181</Data>
+      <Data Name="Definitions(C5)#HeaderText"><![CDATA[שנה התקבלה עם ערך NULL]]></Data>
+      <Data Name="Definitions(C5)#TextAlign">Center</Data>
+      <Data Name="Definitions(C5)#Width">119</Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

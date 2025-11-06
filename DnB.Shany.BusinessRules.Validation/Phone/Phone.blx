@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">8529296a-10ff-4cab-a2d3-9d4d7effc57f</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Validation.Phone</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">Phone</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">erezb</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-06-20T17:47:22.6704627Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-06-20T17:43:09.8100627Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">erezb</Author>
+    </Properties>
+    <Body><![CDATA[/*if
+	all of the following conditions are true :
+
+- the after of the phone before after entity pair is not null is true
+- the before of the phone before after entity pair is not null is true
+- the after of the phone before after entity pair is phone type defined is true
+- the before of the phone before after entity pair is phone type defined is true
+- the phone type of the after of the phone before after entity pair is not the phone type of the before of the phone before after entity pair
+-the phone type of the after of the address before after entity pair is  the PickList Key for entityType "Phone" and field "AddressType" when the Value of the field is "ראשי" is true
+-the address status of the after of the address before after entity pair is  the PickList Key for entityType "Address" and field "AddressStatus" when the Value of the field is "עתידי" is true ,
+
+then Add ValidationRequest to 'pShanyValidationResult' with Key "AddressMainAddressTypeFutureStatusNotAllowed" DebugMsg "לא ניתן להגדיר כתובת עתידית כראשית?" FriendlyMsg "לא ניתן להגדיר כתובת עתידית כראשית?" Priority 1 ;*/]]></Body>
+  </Rule>
+</Rules>

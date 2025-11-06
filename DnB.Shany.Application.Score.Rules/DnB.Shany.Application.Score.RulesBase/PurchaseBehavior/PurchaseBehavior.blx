@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">68b28ee9-3ce7-4bda-aedd-6c7ce1fdb7dc</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.PurchaseBehavior</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">PurchaseBehavior</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-17T15:58:48.8961548Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-17T15:57:09.4281548Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company score statistics is not null
+		- the  purchase behavior percent count of the company score statistics is at least 50
+then 
+AddGradeToCompany ( SectionKey= "PurchaseBehavior" , Company= the company , CompanyScore=  the company score , NewGrade= 15 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;
+]]></Body>
+  </Rule>
+</Rules>

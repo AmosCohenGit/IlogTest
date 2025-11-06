@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+<Project Guid="d5dadcef-b8e0-400f-8c5c-f1cb4a41f63e" SccAuxPath="SAK" SccLocalPath="SAK" SccProjectName="SAK" SccProvider="SAK" xmlns="http://www.ilog.com/rules/visual_studio/7.0">
+  <Properties AssemblyName="DnB.Shany.Application.Score.RulesBase" RulesetNamespace="" DefaultPackage="DnB.Shany.Application.Score.RulesBase" RulesetName="ShanyRules" OutputType="ClassLibrary" PreBuildEvent="" PostBuildEvent="" RunPostBuildEvent="OnBuildSuccessful" AssemblyInfoTitle="" AssemblyInfoDescription="" AssemblyInfoConfiguration="" AssemblyInfoCompany="" AssemblyInfoProduct="" AssemblyInfoCopyright="" AssemblyInfoTrademark="" AssemblyInfoCulture="" AssemblyInfoVersion="1.0.*" AssemblyInfoDelaySign="False" AssemblyInfoKeyFile="..\..\..\DnB.Shany.Forms\DnB.Shany.Forms.Shell\ShanyKey.snk" AssemblyInfoKeyName="">
+    <Build>
+      <Config Name="Debug" ExtractorPath="" DebugSymbols="True" TreatWarningsAsErrors="False" EmbedRuleProperties="True" />
+      <Config Name="Release" ExtractorPath="" DebugSymbols="False" TreatWarningsAsErrors="False" EmbedRuleProperties="True" />
+    </Build>
+    <RulesetParameters>
+      <RulesetParameter Name="Teststr" Type="System.Object" Mode="Out" />
+      <RulesetParameter Name="ShanyScorePointsResult" Type="DnB.Shany.Application.BusinessEntities.ShanyScorePointsResult" Mode="In" />
+      <RulesetParameter Name="NewsItemCreationParameters" Type="DnB.Shany.BusinessRules.Entities.NewsItemCreationParameters" Mode="InOut" />
+      <RulesetParameter Name="QueueRecord" Type="DnB.Shany.QueueManager.BusinessEntities.QueueRecord" Mode="InOut" />
+    </RulesetParameters>
+    <AutomaticVariables>
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+CompanyClassificationType" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+CompanyType" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+InquiryStatus" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+LimitationStatus" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+Status" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyScore" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyScoreBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyScoreStatistics" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyScoreStatistics_PickListField" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyScoreStatistics_PickListField+CompanyLegalStatus" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyScoreStatisticsBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.EmployeesStatistics" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField+Destination" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField+Essential" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField+EssentialType" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField+ItemOrigin" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField+NewsItemSubType" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField+NewsItemType" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField+Status" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField+SubOrigin" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField+SummaryB" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.ShanyScorePointsResult" />
+    </AutomaticVariables>
+    <SynchronizationParameters>
+      <Section name="Project.General.Category">
+        <Parameter name="NewRuleFile" value="" />
+        <Parameter name="FactoryName" value="" />
+        <Parameter name="PublishingLanguage" value="en-US" />
+      </Section>
+      <Section name="JavaRuleTeamServer">
+        <Parameter name="TeamServerURL" value="" />
+        <Parameter name="DataSource" value="" />
+        <Parameter name="ProjectName" value="" />
+      </Section>
+      <Section name="FileSystemTeamServer">
+        <Parameter name="Directory" value="" />
+      </Section>
+      <Section name="WindowsSharePointTeamServer">
+        <Parameter name="SiteURL" value="" />
+        <Parameter name="DocumentLibrary" value="" />
+      </Section>
+    </SynchronizationParameters>
+  </Properties>
+  <References>
+    <Reference Name="DnB.Shany.BusinessRules.IlogExtentions" AssemblyName="DnB.Shany.BusinessRules.IlogExtentions" Project="618e4938-5177-4e16-8308-2dd001d791e9" Private="True" />
+    <Reference Name="DnB.Shany.BusinessRules.Bom.ScoreRulesBase" AssemblyName="DnB.Shany.BusinessRules.Bom.ScoreRulesBase" Project="9565b001-aca7-488c-a417-49139fcf6db4" Private="True" />
+  </References>
+  <Files>
+    <File Path="ExtraCalculation\ExtraCalculations.blx" BuildAction="Compile" />
+    <File Path="FinancialVolume\FinancialVolume.dtx" BuildAction="Compile" />
+    <File Path="Points\BankAccountLimitation\BankAccountLimitation.blx" BuildAction="Compile" />
+    <File Path="Points\CollateralAttachments\CollateralAttachments.blx" BuildAction="Compile" />
+    <File Path="Points\Company\CompanyType.blx" BuildAction="Compile" />
+    <File Path="Points\CompanySic\CompanyPrimerySic.blx" BuildAction="Compile" />
+    <File Path="Points\DelayAndAccuracyReport\DelayAndAccuracyReport.blx" BuildAction="Compile" />
+    <File Path="Points\EmployeesStatistics\EmployeesStatistics.blx" BuildAction="Compile" />
+    <File Path="Points\Finance\FinanceReports.blx" BuildAction="Compile" />
+    <File Path="Points\NewsItem\NewsItem.blx" BuildAction="Compile" />
+    <File Path="Points\PurchaseBehavior\PurchaseBehavior.blx" BuildAction="Compile" />
+    <File Path="Points\Seniority\CompanySeniority.blx" BuildAction="Compile" />
+    <File Path="Points\TotalScorePoints\TotalScorePoints.blx" BuildAction="Compile" />
+    <File Path="Points\Turnover\Turnover.blx" BuildAction="Compile" />
+    <File Path="Points\ScorePointsSettings.rfx" BuildAction="Compile" />
+    <File Path="Rank\Rank.dtx" BuildAction="Compile" />
+    <File Path="Rate\ScoreRating.dtx" BuildAction="Compile" />
+    <File Path="Rate\ScoreRating.rfx" BuildAction="Compile" />
+    <File Path="ScoreToGrade\ScoreToGrade.dtx" BuildAction="Compile" />
+    <File Path="ScoreToGrade\SpecialConditions.blx" BuildAction="Compile" />
+    <File Path="SendNewsItems\SendNewsItems.dtx" BuildAction="Compile" />
+    <File Path="SendNewsItems\SendNewsItems.rfx" BuildAction="Compile" />
+    <File Path="UpdateEntities\UpdateEntities.dtx" BuildAction="Compile" />
+  </Files>
+</Project>

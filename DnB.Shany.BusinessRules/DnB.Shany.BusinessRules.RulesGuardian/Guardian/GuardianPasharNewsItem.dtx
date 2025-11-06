@@ -1,0 +1,493 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.RulesGuardian.Guardian</brprop:Package>
+    <brprop:LastModificationAuthor>Administrator</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2021-06-06T16:06:40.9876703Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2013-01-10T15:22:04.7472743Z</brprop:CreationDate>
+    <brprop:Author>omerm</brprop:Author>
+    <brprop:Name>GuardianPasharNewsItem</brprop:Name>
+    <brprop:Uuid>671f57eb-3268-465c-a042-77cd80fb3ca3</brprop:Uuid>
+    <Locale xmlns="http://schemas.ilog.com/Rules/1.1/Properties">en_US</Locale>
+  </Properties>
+  <Body>
+    <Preconditions>
+      <Text />
+    </Preconditions>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company before after entity pair is guardian status defined is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C6">
+          <ExpressionDefinition>
+            <Text><![CDATA[the court case year of the guardian bankruptcy is 0 is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the guardian status of the after of the company before after entity pair is  <a number>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the before of the company before after entity pair is guardian status defined  is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the guardian status of the after of the company before after entity pair is not the guardian status of the before of  the company before after entity pair is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C5">
+          <ExpressionDefinition>
+            <Text><![CDATA[the news item template name of 'NewsItemCreationParameters' is <an object>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[set Teststr to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[Send the news item received in 'NewsItemCreationParameters' with the Template Name <a string> , Title : <a string> , Status : <a status> , Item Origin : <an item origin> , Summary : <a string> , Essential : <an essential> , Essential Type <an essential type> , Article summary : <a string> To Destination <a destination> , Relate it to the company of 'NewsItemCreationParameters']]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C1">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C6">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C2">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בכינוס נכסים"]]></Param>
+                  </Expression>
+                  <Partition DefId="C3">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A2">
+                          <Expression>
+                            <Param><![CDATA["1"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA["ReceivershipOrderDate"]]></Param>
+                            <Param><![CDATA["צו כינוס של העסק"]]></Param>
+                            <Param><![CDATA[Status_Auto]]></Param>
+                            <Param><![CDATA[ItemOrigin_Judicial]]></Param>
+                            <Param><![CDATA[""]]></Param>
+                            <Param><![CDATA[Essential_VeryEssential]]></Param>
+                            <Param><![CDATA[EssentialType_Negative]]></Param>
+                            <Param><![CDATA[""]]></Param>
+                            <Param><![CDATA[Destination_External]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA["2"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["ReceivershipOrderDate"]]></Param>
+                                <Param><![CDATA["צו כינוס של העסק"]]></Param>
+                                <Param><![CDATA[Status_Auto]]></Param>
+                                <Param><![CDATA[ItemOrigin_Judicial]]></Param>
+                                <Param><![CDATA[""]]></Param>
+                                <Param><![CDATA[Essential_VeryEssential]]></Param>
+                                <Param><![CDATA[EssentialType_Negative]]></Param>
+                                <Param><![CDATA[""]]></Param>
+                                <Param><![CDATA[Destination_External]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בפשיטת רגל"]]></Param>
+                  </Expression>
+                  <Partition DefId="C3">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A2">
+                          <Expression>
+                            <Param><![CDATA["3"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA["PasharOrderDate"]]></Param>
+                            <Param><![CDATA["הכרזת פשיטת רגל של בעל העסק"]]></Param>
+                            <Param><![CDATA[Status_Auto]]></Param>
+                            <Param><![CDATA[ItemOrigin_Judicial]]></Param>
+                            <Param><![CDATA[""]]></Param>
+                            <Param><![CDATA[Essential_VeryEssential]]></Param>
+                            <Param><![CDATA[EssentialType_Negative]]></Param>
+                            <Param><![CDATA[""]]></Param>
+                            <Param><![CDATA[Destination_External]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA["4"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["PasharOrderDate"]]></Param>
+                                <Param><![CDATA["הכרזת פשיטת רגל של בעל העסק"]]></Param>
+                                <Param><![CDATA[Status_Auto]]></Param>
+                                <Param><![CDATA[ItemOrigin_Judicial]]></Param>
+                                <Param><![CDATA[""]]></Param>
+                                <Param><![CDATA[Essential_VeryEssential]]></Param>
+                                <Param><![CDATA[EssentialType_Negative]]></Param>
+                                <Param><![CDATA[""]]></Param>
+                                <Param><![CDATA[Destination_External]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "ביטול צו כינוס"]]></Param>
+                  </Expression>
+                  <Partition DefId="C3">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A2">
+                          <Expression>
+                            <Param><![CDATA["5"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA["ReceivershipCancelation"]]></Param>
+                            <Param><![CDATA["ביטול צו כינוס נכסים של העסק"]]></Param>
+                            <Param><![CDATA[Status_Auto]]></Param>
+                            <Param><![CDATA[ItemOrigin_Judicial]]></Param>
+                            <Param><![CDATA[""]]></Param>
+                            <Param><![CDATA[Essential_Essential]]></Param>
+                            <Param><![CDATA[EssentialType_Negative]]></Param>
+                            <Param><![CDATA[""]]></Param>
+                            <Param><![CDATA[Destination_External]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA["6"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["ReceivershipCancelation"]]></Param>
+                                <Param><![CDATA["ביטול צו כינוס נכסים של העסק"]]></Param>
+                                <Param><![CDATA[Status_Auto]]></Param>
+                                <Param><![CDATA[ItemOrigin_Judicial]]></Param>
+                                <Param><![CDATA[""]]></Param>
+                                <Param><![CDATA[Essential_Essential]]></Param>
+                                <Param><![CDATA[EssentialType_Negative]]></Param>
+                                <Param><![CDATA[""]]></Param>
+                                <Param><![CDATA[Destination_External]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "ביטול צו פש\"ר"]]></Param>
+                  </Expression>
+                  <Partition DefId="C3">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A2">
+                          <Expression>
+                            <Param><![CDATA["7"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA["PasharCancelation"]]></Param>
+                            <Param><![CDATA["ביטול צו פשיטת רגל של בעל העסק"]]></Param>
+                            <Param><![CDATA[Status_Auto]]></Param>
+                            <Param><![CDATA[ItemOrigin_Judicial]]></Param>
+                            <Param><![CDATA[""]]></Param>
+                            <Param><![CDATA[Essential_Essential]]></Param>
+                            <Param><![CDATA[EssentialType_Negative]]></Param>
+                            <Param><![CDATA[""]]></Param>
+                            <Param><![CDATA[Destination_External]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA["8"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["PasharCancelation"]]></Param>
+                                <Param><![CDATA["ביטול צו פשיטת רגל של בעל העסק"]]></Param>
+                                <Param><![CDATA[Status_Auto]]></Param>
+                                <Param><![CDATA[ItemOrigin_Judicial]]></Param>
+                                <Param><![CDATA[""]]></Param>
+                                <Param><![CDATA[Essential_Essential]]></Param>
+                                <Param><![CDATA[EssentialType_Negative]]></Param>
+                                <Param><![CDATA[""]]></Param>
+                                <Param><![CDATA[Destination_External]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+                <Condition>
+                  <Expression />
+                  <Partition DefId="C3">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C5">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["PasharCancelationDateUpdated"]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA["9"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["PasharCancelationDateUpdated"]]></Param>
+                                <Param><![CDATA["עדכון תאריך צו פש\"ר/כינוס"]]></Param>
+                                <Param><![CDATA[Status_Auto]]></Param>
+                                <Param><![CDATA[ItemOrigin_Judicial]]></Param>
+                                <Param><![CDATA[""]]></Param>
+                                <Param><![CDATA[Essential_Essential]]></Param>
+                                <Param><![CDATA[EssentialType_Negative]]></Param>
+                                <Param><![CDATA[""]]></Param>
+                                <Param><![CDATA[Destination_External]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C2">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בהליכי חדלות פירעון"]]></Param>
+                  </Expression>
+                  <Partition DefId="C3">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A2">
+                          <Expression>
+                            <Param><![CDATA["10"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA["ChadlapOsek"]]></Param>
+                            <Param><![CDATA["פתיחת צו הליכי חדלות פירעון"]]></Param>
+                            <Param><![CDATA[Status_Auto]]></Param>
+                            <Param><![CDATA[ItemOrigin_Judicial]]></Param>
+                            <Param><![CDATA[""]]></Param>
+                            <Param><![CDATA[Essential_VeryEssential]]></Param>
+                            <Param><![CDATA[EssentialType_Negative]]></Param>
+                            <Param><![CDATA[""]]></Param>
+                            <Param><![CDATA[Destination_External]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                  </Partition>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "צו פתיחת הליכים מבוטל/סגור"]]></Param>
+                  </Expression>
+                  <Partition DefId="C3">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C4">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <ActionSet>
+                            <Action DefId="A2">
+                              <Expression>
+                                <Param><![CDATA["11"]]></Param>
+                              </Expression>
+                            </Action>
+                            <Action DefId="A1">
+                              <Expression>
+                                <Param><![CDATA["ChadlapOsekCancelation"]]></Param>
+                                <Param><![CDATA["ביטול / סגירה צו הליכי חדלות פירעון"]]></Param>
+                                <Param><![CDATA[Status_Auto]]></Param>
+                                <Param><![CDATA[ItemOrigin_Judicial]]></Param>
+                                <Param><![CDATA[""]]></Param>
+                                <Param><![CDATA[Essential_Essential]]></Param>
+                                <Param><![CDATA[EssentialType_Negative]]></Param>
+                                <Param><![CDATA[""]]></Param>
+                                <Param><![CDATA[Destination_External]]></Param>
+                              </Expression>
+                            </Action>
+                          </ActionSet>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#Width">609</Data>
+      <Data Name="Definitions(A1)[0]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A1)[1]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A1)[2]#HeaderText"><![CDATA[a status]]></Data>
+      <Data Name="Definitions(A1)[3]#HeaderText"><![CDATA[an item origin]]></Data>
+      <Data Name="Definitions(A1)[4]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A1)[5]#HeaderText"><![CDATA[an essential]]></Data>
+      <Data Name="Definitions(A1)[6]#HeaderText"><![CDATA[an essential type]]></Data>
+      <Data Name="Definitions(A1)[7]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A1)[8]#HeaderText"><![CDATA[a destination]]></Data>
+      <Data Name="Definitions(A2)#Width">38</Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[סטאטוס אפוטרופוס קיים]]></Data>
+      <Data Name="Definitions(C1)#Width">179</Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[בדיקת סוג סטאטוס]]></Data>
+      <Data Name="Definitions(C2)#Width">151</Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[סטאטוס אפוטרופוס קודם קיים]]></Data>
+      <Data Name="Definitions(C3)#Width">112</Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[סטאטוס חדש שונה מהקודם]]></Data>
+      <Data Name="Definitions(C4)#Width">101</Data>
+      <Data Name="Definitions(C5)#HeaderText"><![CDATA[בדיקת פרמטר תבנית ידיעה]]></Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

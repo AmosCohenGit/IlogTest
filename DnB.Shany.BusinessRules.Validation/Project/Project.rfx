@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Ruleflow xmlns="http://schemas.ilog.com/Rules/7.0/Ruleflow">
+  <Properties>
+    <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2106531f-36e8-4cbc-8abd-7e65d013c1a6</Uuid>
+    <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Validation.Project</Package>
+    <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">Project</Name>
+    <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">motie</LastModificationAuthor>
+    <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2013-06-27T17:18:34.1226903Z</LastModificationDate>
+    <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-08-25T14:05:45.5645485Z</CreationDate>
+    <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">erezb</Author>
+  </Properties>
+  <Body>
+    <TaskList />
+    <NodeList />
+    <TransitionList />
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US" />
+  </Resources>
+</Ruleflow>

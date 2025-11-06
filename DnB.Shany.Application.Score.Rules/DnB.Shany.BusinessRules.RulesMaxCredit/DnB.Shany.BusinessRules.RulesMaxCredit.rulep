@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<Project Guid="16ac41dd-3280-4beb-8a8d-453323323308" SccAuxPath="" SccLocalPath="" SccProjectName="" SccProvider="" xmlns="http://www.ilog.com/rules/visual_studio/7.0">
+  <Properties AssemblyName="DnB.Shany.BusinessRules.RulesMaxCredit" RulesetNamespace="" DefaultPackage="DnB.Shany.BusinessRules.RulesMaxCredit" RulesetName="ShanyRulesMaxCredit" OutputType="ClassLibrary" PreBuildEvent="" PostBuildEvent="" RunPostBuildEvent="OnBuildSuccessful" AssemblyInfoTitle="" AssemblyInfoDescription="" AssemblyInfoConfiguration="" AssemblyInfoCompany="" AssemblyInfoProduct="" AssemblyInfoCopyright="" AssemblyInfoTrademark="" AssemblyInfoCulture="" AssemblyInfoVersion="1.0.0.0" AssemblyInfoDelaySign="False" AssemblyInfoKeyFile="..\..\..\DnB.Shany.Forms\DnB.Shany.Forms.Shell\ShanyKey.snk" AssemblyInfoKeyName="">
+    <Build>
+      <Config Name="Debug" ExtractorPath="" DebugSymbols="True" TreatWarningsAsErrors="False" EmbedRuleProperties="True" />
+      <Config Name="Release" ExtractorPath="" DebugSymbols="False" TreatWarningsAsErrors="False" EmbedRuleProperties="True" />
+    </Build>
+    <RulesetParameters>
+      <RulesetParameter Name="Teststr" Type="System.Object" Mode="Out" />
+      <RulesetParameter Name="NewsItemCreationParameters" Type="DnB.Shany.BusinessRules.Entities.NewsItemCreationParameters" Mode="InOut" />
+      <RulesetParameter Name="QueueRecord" Type="DnB.Shany.QueueManager.BusinessEntities.QueueRecord" Mode="InOut" />
+    </RulesetParameters>
+    <AutomaticVariables>
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+CompanySize" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+CompanySubType" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+CompanyType" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+InquiryStatus" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+LimitationStatus" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Company_PickListFiled+Status" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyScore" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.CompanyScoreStatistics" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.EmployeesStatistics" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.MaxCredit" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.MaxCreditAveragePerSic" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.MaxCreditBeforeAfterEntityPair" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.MaxCreditDefinition" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.NewsItem_PickListField" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.ScoreCalculation" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.ScoreCalculationProperties" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.ScoreModelDefinition" />
+      <Type Name="DnB.Shany.Application.BusinessEntities.Sic" />
+      <Type Name="DnB.Shany.BusinessRules.Bom.MaxCredit.IlogMaxCreditServices" />
+      <Type Name="DnB.Shany.BusinessRules.Entities.NewsItemCreationParameters" />
+      <Type Name="DnB.Shany.BusinessRules.IlogExtentions.IlogShanyOperations" />
+      <Type Name="DnB.Shany.BusinessRules.IlogExtentions.IlogValidationsServices" />
+      <Type Name="DnB.Shany.QueueManager.BusinessEntities.QueueRecord" />
+    </AutomaticVariables>
+    <SynchronizationParameters>
+      <Section name="Project.General.Category">
+        <Parameter name="NewRuleFile" value="" />
+        <Parameter name="FactoryName" value="" />
+        <Parameter name="PublishingLanguage" value="en-US" />
+      </Section>
+      <Section name="JavaRuleTeamServer">
+        <Parameter name="TeamServerURL" value="" />
+        <Parameter name="DataSource" value="" />
+        <Parameter name="ProjectName" value="" />
+      </Section>
+      <Section name="FileSystemTeamServer">
+        <Parameter name="Directory" value="" />
+      </Section>
+      <Section name="WindowsSharePointTeamServer">
+        <Parameter name="SiteURL" value="" />
+        <Parameter name="DocumentLibrary" value="" />
+      </Section>
+    </SynchronizationParameters>
+  </Properties>
+  <References />
+  <Files>
+    <File Path="MaxCredit\AutomaticRulesOr4.dtx" BuildAction="Compile" />
+    <File Path="MaxCredit\FinancialVolume.dtx" BuildAction="Compile" />
+    <File Path="MaxCredit\MaxCreditPhase1.dtx" BuildAction="Compile" />
+    <File Path="MaxCredit\MaxCreditPhase15.dtx" BuildAction="Compile" />
+    <File Path="MaxCredit\MaxCreditPhase2.dtx" BuildAction="Compile" />
+    <File Path="MaxCredit\MaxCreditPhase3.dtx" BuildAction="Compile" />
+    <File Path="MaxCredit\ReturnChecksWithoutRefernceMaxCredit.blx" BuildAction="Compile" />
+    <File Path="MaxCredit\SpecialMaxCreditText.rfx" BuildAction="Compile" />
+  </Files>
+</Project>

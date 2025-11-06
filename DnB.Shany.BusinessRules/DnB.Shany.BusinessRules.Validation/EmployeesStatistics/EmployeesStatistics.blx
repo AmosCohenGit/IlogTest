@@ -1,0 +1,133 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">8c9795b7-6876-46b3-82ba-d9bdf8e1ea8c</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Validation.EmployeesStatistics</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CompanyOneOwner</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">omerm</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2022-01-19T15:37:48.80159Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-03-11T08:51:08.063355Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">erezb</Author>
+    </Properties>
+    <Body><![CDATA[if all of the following conditions are true:
+- the after of the employees statistics before after entity pair is not null
+- the before of the employees statistics before after entity pair is not null
+- the company of the after of the employees statistics before after entity pair is not null
+- the before of the employees statistics before after entity pair is total employees amount defined is true
+- the total employees amount of the before of the employees statistics before after entity pair is more than 0 is true
+- the total employees amount of the after of the employees statistics before after entity pair is more than 
+  the total employees amount of the before of the employees statistics before after entity pair 
+- the total employees amount of the after of the employees statistics before after entity pair is more than 29 is true
+- Get The Percentage Change between before amount the total employees amount of the before of the employees statistics before after entity pair and after amount the total employees amount of the after of the employees statistics before after entity pair is more than 100,
+
+
+then Add ValidationRequest to pShanyValidationResult with Key "empStat5" DebugMsg
+"נדרש אישור בהקלדת 30 מועסקים ומעלה" FriendlyMsg
+"נדרש אישור בהקלדת 30 מועסקים ומעלה" Priority 1;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">4fbf1885-bd66-4b1f-9d2d-0010f2800a45</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Validation.EmployeesStatistics</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">EmployeesStatistics 2</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">omerm</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2022-01-19T15:37:48.80159Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2013-11-03T08:46:54.64541Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">omerm</Author>
+    </Properties>
+    <Body><![CDATA[if all of the following conditions are true:
+- the after of the employees statistics before after entity pair is not null
+- the before of the employees statistics before after entity pair is not null
+- the company of the after of the employees statistics before after entity pair is not null
+- the before of the employees statistics before after entity pair is total employees amount defined is true
+- the total employees amount of the before of the employees statistics before after entity pair is more than 0 is true
+- the total employees amount of the after of the employees statistics before after entity pair is less than 
+  the total employees amount of the before of the employees statistics before after entity pair 
+- the total employees amount of the after of the employees statistics before after entity pair is more than 10 is true
+- Get The Percentage Change between before amount the total employees amount of the before of the employees statistics before after entity pair and after amount the total employees amount of the after of the employees statistics before after entity pair is more than 50,
+
+
+then Add ValidationRequest to pShanyValidationResult with Key "empStat5" DebugMsg
+"נדרש אישור בירידת מועסקים מעל 50 אחוז" FriendlyMsg
+"נדרש אישור בירידת מועסקים מעל 50 אחוז" Priority 1;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">c542b910-3e35-4c35-a0dd-a68374b41661</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Validation.EmployeesStatistics</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">TotalEmployeesCountBiggerByTen</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">omerm</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2022-01-19T15:37:48.80259Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-11-22T16:07:50.8779722Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">rane</Author>
+    </Properties>
+    <Body><![CDATA[if all of the following conditions are true :
+
+- the after of the employees statistics before after entity pair is not null
+- the before of the employees statistics before after entity pair is not null
+- the before of the employees statistics before after entity pair is total employees amount defined is true
+- the total employees amount of the after of the employees statistics before after entity pair is not the total employees amount of the before of the employees statistics before after entity pair 
+
+
+- the total employees amount of the before of the employees statistics before after entity pair is more than 10
+- the total employees amount of the before of the employees statistics before after entity pair is less than 31
+
+
+- Get The Percentage Change between before amount the total employees amount of the before of the employees statistics before after entity pair and after amount the total employees amount of the after of the employees statistics before after entity pair is more than 50,
+
+
+then Add ValidationRequest to pShanyValidationResult with Key "empStat4" DebugMsg
+"חל שינוי חריג בנתוני המועסקים בחברה" FriendlyMsg
+"חל שינוי חריג בנתוני המועסקים בחברה" Priority 4;
+]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">bfc85287-f4cc-4ffe-b5b4-744c1528b7cd</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Validation.EmployeesStatistics</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">EmpStatMoreThan30or100Percent</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">omerm</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2022-01-19T15:37:48.80259Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2013-07-10T12:54:51.0544857Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">administrator</Author>
+    </Properties>
+    <Body><![CDATA[if all of the following conditions are true :
+- the after of the employees statistics before after entity pair is not null
+- the before of the employees statistics before after entity pair is not null
+
+- the before of the employees statistics before after entity pair is total employees amount defined is true
+- the total employees amount of the after of the employees statistics before after entity pair is not the total employees amount of the before of the employees statistics before after entity pair 
+
+- the total employees amount of the before of the employees statistics before after entity pair is more than 30
+
+- Get The Percentage Change between before amount the total employees amount of the before of the employees statistics before after entity pair and after amount the total employees amount of the after of the employees statistics before after entity pair is more than 50 is true,
+
+
+then Add ValidationRequest to pShanyValidationResult with Key "empStat4" DebugMsg
+"חל שינוי חריג בנתוני המועסקים בחברה" FriendlyMsg
+"חל שינוי חריג בנתוני המועסקים בחברה" Priority 4;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">b0732ab0-f5a3-4a1a-817d-51eab5164c5e</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Validation.EmployeesStatistics</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">ManualEmployeesCount</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">omerm</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-09-05T12:32:51.0545431Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-03-11T13:01:39.5109109Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">erezb</Author>
+    </Properties>
+    <Body><![CDATA[if all of the following conditions are true :
+- the after of the employees statistics before after entity pair is not null
+- the after of the employees statistics before after entity pair is total employees amount defined is true
+- the company of the after of the employees statistics before after entity pair is not null
+- the company of the after of the employees statistics before after entity pair is manual employees count defined is true 
+- the manual employees count of the company of the after of the employees statistics before after entity pair is not 0
+- the manual employees count of the company of the after of the employees statistics before after entity pair is less than the total employees amount of the after of the employees statistics before after entity pair,
+
+then Add ValidationRequest to pShanyValidationResult with Key "empStat2" DebugMsg
+"הערך שהוזן בשדה 'מאוחד לקבוצה  לעדכון' קטן מסך המועסקים בחברה" FriendlyMsg
+"הערך שהוזן בשדה 'מאוחד לקבוצה  לעדכון' קטן מסך המועסקים בחברה" Priority 2;]]></Body>
+  </Rule>
+</Rules>

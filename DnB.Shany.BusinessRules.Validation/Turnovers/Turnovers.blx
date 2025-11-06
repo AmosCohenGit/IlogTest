@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">587d1cd2-6fe9-454a-8128-96564105a178</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Validation.Turnovers</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">Turnovers</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">rane</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-10-19T08:27:25.5882165Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-10-05T12:48:22.1474766Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">rane</Author>
+    </Properties>
+    <Body><![CDATA[if all of the following conditions are true :
+
+- the after of the turnovers before after entity pair is not null
+- the after of the turnovers before after entity pair is calculated export sum defined is true 
+- the calculated export sum of the after of the turnovers before after entity pair is more than the calculated sum of the after of the turnovers before after entity pair,
+
+then Add ValidationRequest to pShanyValidationResult with Key "Turnover1" DebugMsg
+"סכום מיצוא גדול מסכום מחזור." FriendlyMsg
+"סכום מיצוא גדול מסכום מחזור." Priority 1;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">8e9231c5-ebbb-40cb-9bd6-22b5334988ad</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Validation.Turnovers</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">Turnovers 2</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">rane</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-07-27T16:33:32.7778141Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-10-11T12:44:59.5590686Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">rane</Author>
+    </Properties>
+    <Body><![CDATA[if all of the following conditions are true :
+
+- the company of the after of the turnovers before after entity pair is not null
+- the company of the after of the turnovers before after entity pair is establish date defined is true 
+- the company of the after of the turnovers before after entity pair is sales start date defined is true
+- the establish date of the company of the after of the turnovers before after entity pair is after the sales start date of the company of the after of the turnovers before after entity pair is true,
+
+then Add ValidationRequest to pShanyValidationResult with Key "Turnover2" DebugMsg
+"התאריך שהוקלד בשדה תאריך התחלת מכירות קודם לתאריך יסוד החברה." FriendlyMsg
+"התאריך שהוקלד בשדה תאריך התחלת מכירות קודם לתאריך יסוד החברה." Priority 2;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">517640a1-aaae-4e6b-bd32-aacbff6928d4</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Validation.Turnovers</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">Turnovers 3</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">rane</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-12-09T11:09:47.5235767Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-10-11T16:11:00.5030829Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">rane</Author>
+    </Properties>
+    <Body><![CDATA[if all of the following conditions are true :
+
+- the company of the after of the turnovers before after entity pair is not null
+- the company of the after of the turnovers before after entity pair is establish date defined is false 
+- the company of the after of the turnovers before after entity pair is establish year defined is true
+- the company of the after of the turnovers before after entity pair is sales start date defined is true
+- the establish year of the company of the after of the turnovers before after entity pair is more than Year(the sales start date of the company of the after of the turnovers before after entity pair) is true,
+
+then Add ValidationRequest to pShanyValidationResult with Key "Turnover3" DebugMsg
+"מועד התחלת המכירות קודם לשנת יסוד החברה." FriendlyMsg
+"מועד התחלת המכירות קודם לשנת יסוד החברה." Priority 3;]]></Body>
+  </Rule>
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">a26bdcf7-b6ec-4ec1-b3db-ae0c1ef981d8</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Validation.Turnovers</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">Turnovers 4</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">rane</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-10-19T08:27:25.5882165Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-10-11T16:42:42.8918829Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">rane</Author>
+    </Properties>
+    <Body><![CDATA[if all of the following conditions are true :
+
+- the company of the after of the turnovers before after entity pair is not null
+- the turnover type of the after of the turnovers before after entity pair is the PickList Key for entityType "Turnovers" and field "TurnoverType" when the Value of the field is "מכירות" is true
+- IsThereDeviationMoreThen20InTurnover(the after of the turnovers before after entity pair) is true,
+
+then Add ValidationRequest to pShanyValidationResult with Key "Turnover4" DebugMsg
+"שים לב! קיימת חריגה במחזור המכירות של החברה ביחס למחזור המכירות לענף בלמעלה מ20%." FriendlyMsg
+"שים לב! קיימת חריגה במחזור המכירות של החברה ביחס למחזור המכירות לענף בלמעלה מ20%." Priority 4;]]></Body>
+  </Rule>
+</Rules>

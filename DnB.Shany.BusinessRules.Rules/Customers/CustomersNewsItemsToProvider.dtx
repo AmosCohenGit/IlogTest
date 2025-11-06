@@ -1,0 +1,172 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.Rules.Customers</brprop:Package>
+    <brprop:LastModificationAuthor>Administrator</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2021-06-06T16:05:03.0858359Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2010-06-15T08:58:35.6491443Z</brprop:CreationDate>
+    <brprop:Author>meirr</brprop:Author>
+    <brprop:Name>CustomersNewsItemsToProvider</brprop:Name>
+    <brprop:Uuid>aa8d2939-ea0a-4e3c-a1c5-6c01d5d90ba7</brprop:Uuid>
+    <Locale xmlns="http://schemas.ilog.com/Rules/1.1/Properties">en_US</Locale>
+  </Properties>
+  <Body>
+    <Properties>
+      <Property Name="Check.Gap">false</Property>
+      <Property Name="Check.Overlap">false</Property>
+    </Properties>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the company trade relations before after entity pair is deleted is false is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[ the after of the company trade relations before after entity pair is is provider publish is true is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the status of the after of the company trade relations before after entity pair  is the PickList Key for entityType "CompanyTradeRelations" and field "Status" when the Value of the field is "פעיל" is true is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the primary sic of the company provider of the after of the company trade relations before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[Send the news item received in 'NewsItemCreationParameters' with the Template Name <a string>  ,Title : <a string> , Status : <a status> , Item Origin : <an item origin> , Summary : <a string> , Essential : <an essential> ,Essential Type <an essential type> , Article summary : the name of the company provider of the after of the company trade relations before after entity pair +" " + <a string> + " " + the name of the primary sic of the company provider of the after of the company trade relations before after entity pair +", " + <a string> +" "+ the name of the company client of the after of the company trade relations before after entity pair 
+To Destination <a destination> , Relate it to the company of 'NewsItemCreationParameters']]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[Send the news item received in 'NewsItemCreationParameters' with the Template Name <a string>  ,Title : <a string> , Status : <a status> , Item Origin : <an item origin> , Summary : <a string> , Essential : <an essential> ,Essential Type <an essential type> , Article summary :  the name of the company provider of the after of the company trade relations before after entity pair +", "+ <a string> +" "+ the name of the company client of the after of the company trade relations before after entity pair To Destination <a destination> , Relate it to the company of 'NewsItemCreationParameters']]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C1">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C4">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A2">
+                          <Expression>
+                            <Param><![CDATA["NewCompanyTradeRelations"]]></Param>
+                            <Param><![CDATA["עדכון לקוחות במאגר די.בי"]]></Param>
+                            <Param><![CDATA[Status_Auto]]></Param>
+                            <Param><![CDATA[ItemOrigin_Supplier]]></Param>
+                            <Param><![CDATA[""]]></Param>
+                            <Param><![CDATA[Essential_LessEssential]]></Param>
+                            <Param><![CDATA[EssentialType_Positive]]></Param>
+                            <Param><![CDATA["מתחום"]]></Param>
+                            <Param><![CDATA["מהווה ספק של"]]></Param>
+                            <Param><![CDATA[Destination_External]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA["NewCompanyTradeRelations"]]></Param>
+                            <Param><![CDATA["עדכון לקוחות"]]></Param>
+                            <Param><![CDATA[Status_Auto]]></Param>
+                            <Param><![CDATA[ItemOrigin_Supplier]]></Param>
+                            <Param><![CDATA[""]]></Param>
+                            <Param><![CDATA[Essential_LessEssential]]></Param>
+                            <Param><![CDATA[EssentialType_Positive]]></Param>
+                            <Param><![CDATA["מהווה ספק  של"]]></Param>
+                            <Param><![CDATA[Destination_External]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[שליחת ידיעה על קשר ספק לקוח חדש עבור דנס הספק ]]></Data>
+      <Data Name="Definitions(A1)#Width">765</Data>
+      <Data Name="Definitions(A1)[0]#HeaderText"><![CDATA[Template name]]></Data>
+      <Data Name="Definitions(A1)[1]#HeaderText"><![CDATA[title]]></Data>
+      <Data Name="Definitions(A1)[2]#HeaderText"><![CDATA[status]]></Data>
+      <Data Name="Definitions(A1)[3]#HeaderText"><![CDATA[an item origin]]></Data>
+      <Data Name="Definitions(A1)[4]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A1)[5]#HeaderText"><![CDATA[an essential]]></Data>
+      <Data Name="Definitions(A1)[6]#HeaderText"><![CDATA[an essential type]]></Data>
+      <Data Name="Definitions(A1)[7]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A1)[8]#HeaderText"><![CDATA[a destination]]></Data>
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[שליחת ידיעה על קשר ספק לקוח חדש עבור דנס הספק עם תיאור סיווג ]]></Data>
+      <Data Name="Definitions(A2)#Width">765</Data>
+      <Data Name="Definitions(A2)[0]#HeaderText"><![CDATA[Template name]]></Data>
+      <Data Name="Definitions(A2)[1]#HeaderText"><![CDATA[Title]]></Data>
+      <Data Name="Definitions(A2)[2]#HeaderText"><![CDATA[status]]></Data>
+      <Data Name="Definitions(A2)[3]#HeaderText"><![CDATA[item origin]]></Data>
+      <Data Name="Definitions(A2)[4]#HeaderText"><![CDATA[Summary]]></Data>
+      <Data Name="Definitions(A2)[5]#HeaderText"><![CDATA[essential]]></Data>
+      <Data Name="Definitions(A2)[6]#HeaderText"><![CDATA[essential type]]></Data>
+      <Data Name="Definitions(A2)[7]#HeaderText"><![CDATA[Article Summary]]></Data>
+      <Data Name="Definitions(A2)[8]#HeaderText"><![CDATA[a destination]]></Data>
+      <Data Name="Definitions(A2)[9]#HeaderText"><![CDATA[a destination]]></Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[קשר לא מחוק]]></Data>
+      <Data Name="Definitions(C1)#Width">54</Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[פירסום הקשר]]></Data>
+      <Data Name="Definitions(C2)#Width">67</Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[סטאטוס פעיל]]></Data>
+      <Data Name="Definitions(C3)#Width">93</Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[קיים ערך בשדה סיווג ראשי בישות החברה של דנס הלקוח]]></Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

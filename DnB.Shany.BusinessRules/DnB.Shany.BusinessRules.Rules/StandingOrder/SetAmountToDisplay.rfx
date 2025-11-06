@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Ruleflow xmlns="http://schemas.ilog.com/Rules/7.0/Ruleflow">
+  <Properties>
+    <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">e888d59b-b6b0-4a8a-a2b5-3b9695263798</Uuid>
+    <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Rules.StandingOrder</Package>
+    <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">SetAmountToDisplay</Name>
+    <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">rane</LastModificationAuthor>
+    <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-08-02T12:49:40.3910558Z</LastModificationDate>
+    <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-08-01T17:17:31.4940169Z</CreationDate>
+    <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">rane</Author>
+  </Properties>
+  <Body>
+    <TaskList>
+      <StartTask Identifier="StartTask" />
+      <StopTask Identifier="StopTask" />
+      <RuleTask Identifier="StandingOrderRuleTask">
+        <RuleList>
+          <Rule Uuid="73b3138f-b78f-4bba-b830-babaf55bb2b5" />
+        </RuleList>
+      </RuleTask>
+    </TaskList>
+    <NodeList>
+      <TaskNode Task="StartTask" Identifier="startTaskNode1" />
+      <TaskNode Task="StopTask" Identifier="stopTaskNode1" />
+      <TaskNode Task="StandingOrderRuleTask" Identifier="StandingOrderRuleTask" />
+    </NodeList>
+    <TransitionList>
+      <Transition Identifier="transition1" Source="startTaskNode1" Target="StandingOrderRuleTask" />
+      <Transition Identifier="transition2" Source="StandingOrderRuleTask" Target="stopTaskNode1" />
+    </TransitionList>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="StandingOrderRuleTask#Rectangle">-48,208,120,54.92968</Data>
+      <Data Name="StandingOrderRuleTask#TaskAnchors">{{boundsAnchor2;-7.779677E-05,0.0008776701;Top};{boundsAnchor3;-7.779677E-05,0.0001238443;Bottom}}</Data>
+      <Data Name="StandingOrderRuleTask#TaskName"><![CDATA[StandingOrderRuleTask]]></Data>
+      <Data Name="StandingOrderRuleTask#ZOrder">4</Data>
+      <Data Name="startTaskNode1#Rectangle">-8,64,32,32</Data>
+      <Data Name="startTaskNode1#TaskAnchors">{{boundsAnchor1;-0.0001645937,0.0005947331;Bottom}}</Data>
+      <Data Name="startTaskNode1#ZOrder">0</Data>
+      <Data Name="stopTaskNode1#Rectangle">-8,384,32,32</Data>
+      <Data Name="stopTaskNode1#TaskAnchors">{{boundsAnchor4;-2.980232E-08,0;Top}}</Data>
+      <Data Name="stopTaskNode1#ZOrder">1</Data>
+      <Data Name="transition1#EndAnchorName"><![CDATA[boundsAnchor2]]></Data>
+      <Data Name="transition1#LinkPoints">{7.999971,97.02309;7.999969,152.0116;12,152.0116;11.99999,207.057}</Data>
+      <Data Name="transition1#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition1#StartAnchorName"><![CDATA[boundsAnchor1]]></Data>
+      <Data Name="transition1#ZOrder">2</Data>
+      <Data Name="transition2#EndAnchorName"><![CDATA[boundsAnchor4]]></Data>
+      <Data Name="transition2#LinkPoints">{11.99999,263.943;12,324;8,324;8,384}</Data>
+      <Data Name="transition2#LinkShapeType">Orthogonal</Data>
+      <Data Name="transition2#StartAnchorName"><![CDATA[boundsAnchor3]]></Data>
+      <Data Name="transition2#ZOrder">3</Data>
+    </ResourceSet>
+  </Resources>
+</Ruleflow>

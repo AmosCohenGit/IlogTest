@@ -1,0 +1,157 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.RulesGuardian.Guardian</brprop:Package>
+    <brprop:LastModificationAuthor>adiy</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2011-05-29T11:49:27.3021941Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2010-02-28T09:59:15.5412137Z</brprop:CreationDate>
+    <brprop:Author>yonib</brprop:Author>
+    <brprop:Name>GuardianLiquidationOrder</brprop:Name>
+    <brprop:Uuid>e995f72a-191f-487d-b5ff-6b0a5c6f8e05</brprop:Uuid>
+    <Locale xmlns="http://schemas.ilog.com/Rules/1.1/Properties">en_US</Locale>
+  </Properties>
+  <Body>
+    <Properties>
+      <Property Name="Check.Gap">false</Property>
+      <Property Name="Check.Overlap">false</Property>
+    </Properties>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of  the company before after entity pair is not null and the after of the company before after entity pair is liquidation order date defined is true is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[(the before of  the company before after entity pair is not null and the before of the company before after entity pair is liquidation order date defined is true  and the liquidation order date of the before of the company before after entity pair is not the liquidation order date of the after of the company before after entity pair)
+or (the before of  the company before after entity pair is null) is <an object>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[((the after of the company before after entity pair is size defined and the size of the after of the company before after entity pair is the PickList Key for entityType "Company" and field "Size" when the Value of the field is "גדול") or ( the after of the company before after entity pair is is astrategic defined and  the after of the company before after entity pair is is astrategic is true ))is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[<an object> is not MinDate]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set Teststr to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A4">
+          <ExpressionDefinition>
+            <Text><![CDATA[Send the news item received in 'NewsItemCreationParameters' with the  Template Name "LiquidationOrderDate" ,Title  "פירוק " + the PickList Value for the company of 'NewsItemCreationParameters'  and field "CompanyType", Status  Status_Auto , Item Origin  ItemOrigin_Judicial , Summary      "פירוק " + the PickList Value for the company of 'NewsItemCreationParameters'  and field "CompanyType" , Essential  Essential_VeryEssential ,Essential Type EssentialType_Negative , Article summary ""   Destination Destination_External , SubOrigin SubOrigin_KANAR,  StatusSummary "משפטי, כינוס, פירוק:",Main chapter name "בעלות והנהלה" , Main chapter section "מעמד משפטי" ,     NewsItem analyst chapter A "מימון" , Section description A "מידע אחר" , Is pending <a boolean> ,Relate it to the company of 'NewsItemCreationParameters']]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the guardian status  of the after of the company before after entity pair to the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "בפירוק"]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C4">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <Partition DefId="C1">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[the liquidation order date of the after of the company before after entity pair]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA["1"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A4">
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                  </Partition>
+                </Condition>
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <Partition DefId="C1">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[the liquidation order date of the after of the company before after entity pair]]></Param>
+                      </Expression>
+                      <ActionSet>
+                        <Action DefId="A1">
+                          <Expression>
+                            <Param><![CDATA["2"]]></Param>
+                          </Expression>
+                        </Action>
+                        <Action DefId="A4">
+                          <Expression>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                        </Action>
+                      </ActionSet>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[Tester]]></Data>
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[Update Status]]></Data>
+      <Data Name="Definitions(A4)#HeaderText"><![CDATA[Create NewsItem]]></Data>
+      <Data Name="Definitions(A4)#Width">1590</Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[Date not MinDate]]></Data>
+      <Data Name="Definitions(C1)#Width">148</Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[Date Changed]]></Data>
+      <Data Name="Definitions(C2)#Width">260</Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[Big Or Astrategic]]></Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[After Entity Exists]]></Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

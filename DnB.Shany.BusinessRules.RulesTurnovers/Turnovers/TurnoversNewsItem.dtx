@@ -1,0 +1,844 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.RulesTurnovers.Turnovers</brprop:Package>
+    <brprop:LastModificationAuthor>Administrator</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2021-06-06T16:07:13.3252265Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2010-10-18T17:26:45.3618711Z</brprop:CreationDate>
+    <brprop:Author>rane</brprop:Author>
+    <brprop:Name>TurnoversNewsItem</brprop:Name>
+    <brprop:Uuid>2aa40f8f-c813-4fb9-b3a8-e4fa9c831caf</brprop:Uuid>
+    <Locale xmlns="http://schemas.ilog.com/Rules/1.1/Properties">en_US</Locale>
+  </Properties>
+  <Body>
+    <Properties>
+      <Property Name="Check.Gap">false</Property>
+      <Property Name="Check.Overlap">false</Property>
+    </Properties>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the turnovers before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C12">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company is company type defined is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the period of the after of the turnovers before after entity pair is the PickList Key for entityType "Turnovers" and field "Period" when the Value of the field is <a string>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C13">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the turnovers before after entity pair is show on web defined is true and the after of the turnovers before after entity pair is show on web is false is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the record type of the after of the turnovers before after entity pair is the PickList Key for entityType "Turnovers" and field "RecordType" when the Value of the field is <a string>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[AnotherTurnoverFromYearBeforeWithSameType ( the company , the after of the turnovers before after entity pair ) is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C5">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[ForecastFromSameYear ( the company , the after of the turnovers before after entity pair ) is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C6">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[AnotherTurnoverFromFormerYearDifferentType ( the company , the after of the turnovers before after entity pair ) is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C7">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[NoTurnoversExists ( the company the after of the turnovers before after entity pair ) is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C8">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[ForeCastWithNoTurnoverFromSameYearOrAbove ( the company , the after of the turnovers before after entity pair ) is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C9">
+          <Properties>
+            <Property Name="Check.Overlap">false</Property>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[ForeCastFromFormerYearNoTurnovers ( the company , the after of the turnovers before after entity pair ) is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C10">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[NoTurnoversAndNoOtherForecastsExists ( the company the after of the turnovers before after entity pair ) is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C11">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the PickList Key for entityType "Turnovers" and field "ChangeNature" when the Value of the field is  <a string>  equals CheckForGrowthReduction ( the company , the after of the turnovers before after entity pair ) ]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C14">
+          <ExpressionDefinition>
+            <Text><![CDATA[the after of the turnovers before after entity pair is is external is true is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set Teststr to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A3">
+          <ExpressionDefinition>
+            <Text><![CDATA[Send the news item received in 'NewsItemCreationParameters' with the  Template Name <a string>,Title <a string> , Status <a status> , Item Origin <an item origin> , Destination <a destination> , Summary "" , Essential <an essential> , Essential Type <an essential type> , Article summary "" , Main chapter name <a string> , Main chapter section <a string> , StatusSummary <a string> , SummaryA <a string> , SummaryB <a summary B> , NewsItemType <a news item type> , NewsItemSubType <a news item sub type> , Relate it to the company of 'NewsItemCreationParameters']]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C1">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C12">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C4">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA["שנתי"]]></Param>
+                  </Expression>
+                  <Partition DefId="C13">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[true]]></Param>
+                      </Expression>
+                      <Partition DefId="C2">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["מחזור"]]></Param>
+                          </Expression>
+                          <Partition DefId="C3">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C11">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA["קיטון"]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C14">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <ActionSet>
+                                        <Action DefId="A1">
+                                          <Expression>
+                                            <Param><![CDATA["1"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                        <Action DefId="A3">
+                                          <Expression>
+                                            <Param><![CDATA["TurnoverAndTurnovrFromFormerYear"]]></Param>
+                                            <Param><![CDATA["במחזור שנתי חל קיטון"]]></Param>
+                                            <Param><![CDATA[Status_Auto]]></Param>
+                                            <Param><![CDATA[ItemOrigin_BusinessInformation]]></Param>
+                                            <Param><![CDATA[Destination_External]]></Param>
+                                            <Param><![CDATA[Essential_Essential]]></Param>
+                                            <Param><![CDATA[EssentialType_Negative]]></Param>
+                                            <Param><![CDATA["מימון"]]></Param>
+                                            <Param><![CDATA["נתונים פיננסיים"]]></Param>
+                                            <Param><![CDATA["נתונים פיננסיים"]]></Param>
+                                            <Param><![CDATA["קיטון ברווחים"]]></Param>
+                                            <Param><![CDATA[SummaryB_Compny]]></Param>
+                                            <Param><![CDATA[NewsItemType_Turnovers]]></Param>
+                                            <Param><![CDATA[NewsItemSubType_TurnoverSum_Down]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA["גידול"]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C14">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <ActionSet>
+                                        <Action DefId="A1">
+                                          <Expression>
+                                            <Param><![CDATA["11"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                        <Action DefId="A3">
+                                          <Expression>
+                                            <Param><![CDATA["TurnoverAndTurnovrFromFormerYear"]]></Param>
+                                            <Param><![CDATA["במחזור שנתי חל גידול"]]></Param>
+                                            <Param><![CDATA[Status_Auto]]></Param>
+                                            <Param><![CDATA[ItemOrigin_BusinessInformation]]></Param>
+                                            <Param><![CDATA[Destination_External]]></Param>
+                                            <Param><![CDATA[Essential_Essential]]></Param>
+                                            <Param><![CDATA[EssentialType_Positive]]></Param>
+                                            <Param><![CDATA["מימון"]]></Param>
+                                            <Param><![CDATA["נתונים פיננסיים"]]></Param>
+                                            <Param><![CDATA["נתונים פיננסיים"]]></Param>
+                                            <Param><![CDATA["גידול ברווחים"]]></Param>
+                                            <Param><![CDATA[SummaryB_Business]]></Param>
+                                            <Param><![CDATA[NewsItemType_Turnovers]]></Param>
+                                            <Param><![CDATA[NewsItemSubType_TurnoverSum_Up]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <Partition DefId="C5">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C11">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA["קיטון"]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C14">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["2"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A3">
+                                              <Expression>
+                                                <Param><![CDATA["TurnoverAndForecastFromSameYear"]]></Param>
+                                                <Param><![CDATA["במחזור שנתי חל קיטון"]]></Param>
+                                                <Param><![CDATA[Status_Auto]]></Param>
+                                                <Param><![CDATA[ItemOrigin_BusinessInformation]]></Param>
+                                                <Param><![CDATA[Destination_External]]></Param>
+                                                <Param><![CDATA[Essential_Essential]]></Param>
+                                                <Param><![CDATA[EssentialType_Negative]]></Param>
+                                                <Param><![CDATA["מימון"]]></Param>
+                                                <Param><![CDATA["נתונים פיננסיים"]]></Param>
+                                                <Param><![CDATA["נתונים פיננסיים"]]></Param>
+                                                <Param><![CDATA["קיטון ברווחים"]]></Param>
+                                                <Param><![CDATA[SummaryB_Compny]]></Param>
+                                                <Param><![CDATA[NewsItemType_Turnovers]]></Param>
+                                                <Param><![CDATA[NewsItemSubType_TurnoverSum_Down]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA["גידול"]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C14">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["22"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A3">
+                                              <Expression>
+                                                <Param><![CDATA["TurnoverAndForecastFromSameYear"]]></Param>
+                                                <Param><![CDATA["במחזור שנתי חל גידול"]]></Param>
+                                                <Param><![CDATA[Status_Auto]]></Param>
+                                                <Param><![CDATA[ItemOrigin_BusinessInformation]]></Param>
+                                                <Param><![CDATA[Destination_External]]></Param>
+                                                <Param><![CDATA[Essential_Essential]]></Param>
+                                                <Param><![CDATA[EssentialType_Positive]]></Param>
+                                                <Param><![CDATA["מימון"]]></Param>
+                                                <Param><![CDATA["נתונים פיננסיים"]]></Param>
+                                                <Param><![CDATA["נתונים פיננסיים"]]></Param>
+                                                <Param><![CDATA["גידול ברווחים"]]></Param>
+                                                <Param><![CDATA[SummaryB_Business]]></Param>
+                                                <Param><![CDATA[NewsItemType_Turnovers]]></Param>
+                                                <Param><![CDATA[NewsItemSubType_TurnoverSum_Up]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C6">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C11">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA["קיטון"]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C14">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["3"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A3">
+                                                  <Expression>
+                                                    <Param><![CDATA["TurnoverAndTurnovrFromFormerYearDiffrentType"]]></Param>
+                                                    <Param><![CDATA["במחזור שנתי חל קיטון"]]></Param>
+                                                    <Param><![CDATA[Status_Auto]]></Param>
+                                                    <Param><![CDATA[ItemOrigin_BusinessInformation]]></Param>
+                                                    <Param><![CDATA[Destination_External]]></Param>
+                                                    <Param><![CDATA[Essential_Essential]]></Param>
+                                                    <Param><![CDATA[EssentialType_Negative]]></Param>
+                                                    <Param><![CDATA["מימון"]]></Param>
+                                                    <Param><![CDATA["נתונים פיננסיים"]]></Param>
+                                                    <Param><![CDATA["נתונים פיננסיים"]]></Param>
+                                                    <Param><![CDATA["קיטון ברווחים"]]></Param>
+                                                    <Param><![CDATA[SummaryB_Compny]]></Param>
+                                                    <Param><![CDATA[NewsItemType_Turnovers]]></Param>
+                                                    <Param><![CDATA[NewsItemSubType_TurnoverSum_Down]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA["גידול"]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C14">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["33"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A3">
+                                                  <Expression>
+                                                    <Param><![CDATA["TurnoverAndTurnovrFromFormerYearDiffrentType"]]></Param>
+                                                    <Param><![CDATA["במחזור שנתי חל גידול"]]></Param>
+                                                    <Param><![CDATA[Status_Auto]]></Param>
+                                                    <Param><![CDATA[ItemOrigin_BusinessInformation]]></Param>
+                                                    <Param><![CDATA[Destination_External]]></Param>
+                                                    <Param><![CDATA[Essential_Essential]]></Param>
+                                                    <Param><![CDATA[EssentialType_Positive]]></Param>
+                                                    <Param><![CDATA["מימון"]]></Param>
+                                                    <Param><![CDATA["נתונים פיננסיים"]]></Param>
+                                                    <Param><![CDATA["נתונים פיננסיים"]]></Param>
+                                                    <Param><![CDATA["גידול ברווחים"]]></Param>
+                                                    <Param><![CDATA[SummaryB_Business]]></Param>
+                                                    <Param><![CDATA[NewsItemType_Turnovers]]></Param>
+                                                    <Param><![CDATA[NewsItemSubType_TurnoverSum_Up]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C7">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C14">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["4"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A3">
+                                                  <Expression>
+                                                    <Param><![CDATA["OnlyCurrentTurnover"]]></Param>
+                                                    <Param><![CDATA["מחזור שנתי"]]></Param>
+                                                    <Param><![CDATA[Status_Auto]]></Param>
+                                                    <Param><![CDATA[ItemOrigin_BusinessInformation]]></Param>
+                                                    <Param><![CDATA[Destination_External]]></Param>
+                                                    <Param><![CDATA[Essential_Neutral]]></Param>
+                                                    <Param><![CDATA[EssentialType_Neutral]]></Param>
+                                                    <Param><![CDATA["מימון"]]></Param>
+                                                    <Param><![CDATA["נתונים פיננסיים"]]></Param>
+                                                    <Param><![CDATA["נתונים פיננסיים"]]></Param>
+                                                    <Param><![CDATA["ערך חיובי במחזור"]]></Param>
+                                                    <Param><![CDATA[SummaryB_Business]]></Param>
+                                                    <Param><![CDATA[NewsItemType_Turnovers]]></Param>
+                                                    <Param><![CDATA[NewsItemSubType_TurnoverSum_Other]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[false]]></Param>
+                                          </Expression>
+                                          <Partition DefId="C14">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["6"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A3">
+                                                  <Expression />
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA["תחזית"]]></Param>
+                          </Expression>
+                          <Partition DefId="C8">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C11">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA["קיטון"]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C14">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <ActionSet>
+                                        <Action DefId="A1">
+                                          <Expression>
+                                            <Param><![CDATA["5"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                        <Action DefId="A3">
+                                          <Expression>
+                                            <Param><![CDATA["CurrentForecastAndTurnoverFromFormerYear"]]></Param>
+                                            <Param><![CDATA["בתחזית שנתית חל קיטון"]]></Param>
+                                            <Param><![CDATA[Status_Auto]]></Param>
+                                            <Param><![CDATA[ItemOrigin_BusinessInformation]]></Param>
+                                            <Param><![CDATA[Destination_External]]></Param>
+                                            <Param><![CDATA[Essential_Essential]]></Param>
+                                            <Param><![CDATA[EssentialType_Negative]]></Param>
+                                            <Param><![CDATA["מימון"]]></Param>
+                                            <Param><![CDATA["נתונים פיננסיים"]]></Param>
+                                            <Param><![CDATA["נתונים פיננסיים"]]></Param>
+                                            <Param><![CDATA["קיטון ברווחים"]]></Param>
+                                            <Param><![CDATA[SummaryB_Compny]]></Param>
+                                            <Param><![CDATA[NewsItemType_Turnovers]]></Param>
+                                            <Param><![CDATA[NewsItemSubType_TurnoverSum_Down]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA["גידול"]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C14">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <ActionSet>
+                                        <Action DefId="A1">
+                                          <Expression>
+                                            <Param><![CDATA["55"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                        <Action DefId="A3">
+                                          <Expression>
+                                            <Param><![CDATA["CurrentForecastAndTurnoverFromFormerYear"]]></Param>
+                                            <Param><![CDATA["בתחזית שנתית חל גידול"]]></Param>
+                                            <Param><![CDATA[Status_Auto]]></Param>
+                                            <Param><![CDATA[ItemOrigin_BusinessInformation]]></Param>
+                                            <Param><![CDATA[Destination_External]]></Param>
+                                            <Param><![CDATA[Essential_Essential]]></Param>
+                                            <Param><![CDATA[EssentialType_Positive]]></Param>
+                                            <Param><![CDATA["מימון"]]></Param>
+                                            <Param><![CDATA["נתונים פיננסיים"]]></Param>
+                                            <Param><![CDATA["נתונים פיננסיים"]]></Param>
+                                            <Param><![CDATA["גידול ברווחים"]]></Param>
+                                            <Param><![CDATA[SummaryB_Business]]></Param>
+                                            <Param><![CDATA[NewsItemType_Turnovers]]></Param>
+                                            <Param><![CDATA[NewsItemSubType_TurnoverSum_Up]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <Partition DefId="C9">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C11">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA["קיטון"]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C14">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["6"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A3">
+                                              <Expression>
+                                                <Param><![CDATA["CurrentForecastAgainstForecastFromFormerYear"]]></Param>
+                                                <Param><![CDATA["בתחזית שנתית חל קיטון"]]></Param>
+                                                <Param><![CDATA[Status_Auto]]></Param>
+                                                <Param><![CDATA[ItemOrigin_BusinessInformation]]></Param>
+                                                <Param><![CDATA[Destination_External]]></Param>
+                                                <Param><![CDATA[Essential_Essential]]></Param>
+                                                <Param><![CDATA[EssentialType_Negative]]></Param>
+                                                <Param><![CDATA["מימון"]]></Param>
+                                                <Param><![CDATA["נתונים פיננסיים"]]></Param>
+                                                <Param><![CDATA["נתונים פיננסיים"]]></Param>
+                                                <Param><![CDATA["קיטון ברווחים"]]></Param>
+                                                <Param><![CDATA[SummaryB_Compny]]></Param>
+                                                <Param><![CDATA[NewsItemType_Turnovers]]></Param>
+                                                <Param><![CDATA[NewsItemSubType_TurnoverSum_Down]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA["גידול"]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C14">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["66"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A3">
+                                              <Expression>
+                                                <Param><![CDATA["CurrentForecastAgainstForecastFromFormerYear"]]></Param>
+                                                <Param><![CDATA["בתחזית שנתית חל גידול"]]></Param>
+                                                <Param><![CDATA[Status_Auto]]></Param>
+                                                <Param><![CDATA[ItemOrigin_BusinessInformation]]></Param>
+                                                <Param><![CDATA[Destination_External]]></Param>
+                                                <Param><![CDATA[Essential_Essential]]></Param>
+                                                <Param><![CDATA[EssentialType_Positive]]></Param>
+                                                <Param><![CDATA["מימון"]]></Param>
+                                                <Param><![CDATA["נתונים פיננסיים"]]></Param>
+                                                <Param><![CDATA["נתונים פיננסיים"]]></Param>
+                                                <Param><![CDATA["גידול ברווחים"]]></Param>
+                                                <Param><![CDATA[SummaryB_Business]]></Param>
+                                                <Param><![CDATA[NewsItemType_Turnovers]]></Param>
+                                                <Param><![CDATA[NewsItemSubType_TurnoverSum_Up]]></Param>
+                                              </Expression>
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C10">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C11">
+                                        <Condition>
+                                          <Expression />
+                                          <Partition DefId="C14">
+                                            <Condition>
+                                              <Expression>
+                                                <Param><![CDATA[true]]></Param>
+                                              </Expression>
+                                              <ActionSet>
+                                                <Action DefId="A1">
+                                                  <Expression>
+                                                    <Param><![CDATA["7"]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                                <Action DefId="A3">
+                                                  <Expression>
+                                                    <Param><![CDATA["ForecastOnly"]]></Param>
+                                                    <Param><![CDATA["תחזית שנתית"]]></Param>
+                                                    <Param><![CDATA[Status_Auto]]></Param>
+                                                    <Param><![CDATA[ItemOrigin_BusinessInformation]]></Param>
+                                                    <Param><![CDATA[Destination_External]]></Param>
+                                                    <Param><![CDATA[Essential_Essential]]></Param>
+                                                    <Param><![CDATA[EssentialType_Negative]]></Param>
+                                                    <Param><![CDATA["מימון"]]></Param>
+                                                    <Param><![CDATA["נתונים פיננסיים"]]></Param>
+                                                    <Param><![CDATA["נתונים פיננסיים"]]></Param>
+                                                    <Param><![CDATA["ערך חיובי בתחזית"]]></Param>
+                                                    <Param><![CDATA[SummaryB_Compny]]></Param>
+                                                    <Param><![CDATA[NewsItemType_Turnovers]]></Param>
+                                                    <Param><![CDATA[NewsItemSubType_TurnoverSum_Other]]></Param>
+                                                  </Expression>
+                                                </Action>
+                                              </ActionSet>
+                                            </Condition>
+                                          </Partition>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <Partition DefId="C14">
+                                        <Condition>
+                                          <Expression>
+                                            <Param><![CDATA[true]]></Param>
+                                          </Expression>
+                                          <ActionSet>
+                                            <Action DefId="A1">
+                                              <Expression>
+                                                <Param><![CDATA["8"]]></Param>
+                                              </Expression>
+                                            </Action>
+                                            <Action DefId="A3">
+                                              <Expression />
+                                            </Action>
+                                          </ActionSet>
+                                        </Condition>
+                                      </Partition>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[false]]></Param>
+          </Expression>
+          <Partition DefId="C14">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <ActionSet>
+                <Action DefId="A1">
+                  <Expression>
+                    <Param><![CDATA["9"]]></Param>
+                  </Expression>
+                </Action>
+                <Action DefId="A3">
+                  <Expression />
+                </Action>
+              </ActionSet>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[Set Teststr]]></Data>
+      <Data Name="Definitions(A1)#TextAlign">Center</Data>
+      <Data Name="Definitions(A1)#Width">76</Data>
+      <Data Name="Definitions(A3)#Width">916</Data>
+      <Data Name="Definitions(A3)[0]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A3)[1]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A3)[10]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A3)[11]#HeaderText"><![CDATA[a summary B]]></Data>
+      <Data Name="Definitions(A3)[12]#HeaderText"><![CDATA[a news item type]]></Data>
+      <Data Name="Definitions(A3)[13]#HeaderText"><![CDATA[a news item sub type]]></Data>
+      <Data Name="Definitions(A3)[2]#HeaderText"><![CDATA[a status]]></Data>
+      <Data Name="Definitions(A3)[3]#HeaderText"><![CDATA[an item origin]]></Data>
+      <Data Name="Definitions(A3)[4]#HeaderText"><![CDATA[a destination]]></Data>
+      <Data Name="Definitions(A3)[5]#HeaderText"><![CDATA[an essential]]></Data>
+      <Data Name="Definitions(A3)[6]#HeaderText"><![CDATA[an essential type]]></Data>
+      <Data Name="Definitions(A3)[7]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A3)[8]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(A3)[9]#HeaderText"><![CDATA[a string]]></Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[ישות קיימת]]></Data>
+      <Data Name="Definitions(C1)#TextAlign">Center</Data>
+      <Data Name="Definitions(C1)#Width">76</Data>
+      <Data Name="Definitions(C10)#HeaderText"><![CDATA[אין מחזור ואין תחזית משנה קודמת]]></Data>
+      <Data Name="Definitions(C10)#Width">106</Data>
+      <Data Name="Definitions(C11)#HeaderText"><![CDATA[גידול או קיטון]]></Data>
+      <Data Name="Definitions(C11)#TextAlign">Center</Data>
+      <Data Name="Definitions(C11)#Width">67</Data>
+      <Data Name="Definitions(C12)#HeaderText"><![CDATA[מוגדר סוג ישות]]></Data>
+      <Data Name="Definitions(C12)#TextAlign">Center</Data>
+      <Data Name="Definitions(C12)#Width">67</Data>
+      <Data Name="Definitions(C13)#HeaderText"><![CDATA[ לא חסוי]]></Data>
+      <Data Name="Definitions(C13)#TextAlign">Center</Data>
+      <Data Name="Definitions(C13)#Width">63</Data>
+      <Data Name="Definitions(C14)#HeaderText"><![CDATA[is external ]]></Data>
+      <Data Name="Definitions(C14)#Width">75</Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[סוג רשומה]]></Data>
+      <Data Name="Definitions(C2)#TextAlign">Center</Data>
+      <Data Name="Definitions(C2)#Width">72</Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[קיים מחזור שנה קודמת מאותו סוג]]></Data>
+      <Data Name="Definitions(C3)#Width">104</Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[תקופה]]></Data>
+      <Data Name="Definitions(C4)#TextAlign">Center</Data>
+      <Data Name="Definitions(C4)#Width">64</Data>
+      <Data Name="Definitions(C5)#HeaderText"><![CDATA[קיימת תחזית לשנה נוכחית]]></Data>
+      <Data Name="Definitions(C5)#Width">95</Data>
+      <Data Name="Definitions(C6)#HeaderText"><![CDATA[קיים מחזור שנה קודמת סוג שונה]]></Data>
+      <Data Name="Definitions(C6)#Width">96</Data>
+      <Data Name="Definitions(C7)#HeaderText"><![CDATA[לא קיים מחזור נוסף]]></Data>
+      <Data Name="Definitions(C7)#Width">74</Data>
+      <Data Name="Definitions(C8)#HeaderText"><![CDATA[יש רק מחזור משנה קודמת]]></Data>
+      <Data Name="Definitions(C8)#Width">107</Data>
+      <Data Name="Definitions(C9)#HeaderText"><![CDATA[קיימת תחזית משנה קודמת עוקבת]]></Data>
+      <Data Name="Definitions(C9)#Width">118</Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">126eec04-b5aa-4a36-a462-013e9e991b52</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.BusinessRules.Validation.Address</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">Addresss</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">annas</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-08-11T11:54:05.4784771Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2010-06-07T11:12:53.3214106Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">annas</Author>
+    </Properties>
+    <Body><![CDATA[if
+	all of the following conditions are true :
+
+- the after of the address before after entity pair is not null is true
+- the after of the address before after entity pair is address type defined is true
+-the after of the address before after entity pair is address status defined is true
+-the address type of the after of the address before after entity pair is  the PickList Key for entityType "Address" and field "AddressType" when the Value of the field is "ראשי" is true
+-the address status of the after of the address before after entity pair is  the PickList Key for entityType "Address" and field "AddressStatus" when the Value of the field is "עתידי" is true ,
+
+then Add ValidationRequest to 'pShanyValidationResult' with Key "AddressMainAddressTypeFutureStatusNotAllowed" DebugMsg "לא ניתן להגדיר כתובת עתידית כראשית?" FriendlyMsg "לא ניתן להגדיר כתובת עתידית כראשית?" Priority 1 ;]]></Body>
+  </Rule>
+</Rules>

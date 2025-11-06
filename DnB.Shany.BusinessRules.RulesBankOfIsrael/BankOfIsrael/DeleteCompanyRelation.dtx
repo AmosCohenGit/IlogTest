@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.RulesBankOfIsrael.BankOfIsrael</brprop:Package>
+    <brprop:LastModificationAuthor>omerm</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2012-07-04T09:43:37.8187002Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2010-03-04T00:29:02.2846179Z</brprop:CreationDate>
+    <brprop:Author>adiy</brprop:Author>
+    <brprop:Name>DeleteCompanyRelation</brprop:Name>
+    <brprop:Uuid>59818585-7e92-4679-8764-e5ee365792d3</brprop:Uuid>
+    <Locale xmlns="http://schemas.ilog.com/Rules/1.1/Properties">en_US</Locale>
+  </Properties>
+  <Body>
+    <Properties>
+      <Property Name="Check.Gap">false</Property>
+      <Property Name="Check.Overlap">false</Property>
+    </Properties>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the name of the queue status of QueueRecord is <an object>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the account status of the company bank account is not the PickList Key for entityType "CompanyBankAccount" and field "AccountStatus" when the Value of the field is "מבוטל" is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the bank account validation history is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the account status of the company bank account to the PickList Key for entityType "CompanyBankAccount" and field "AccountStatus" when the Value of the field is <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A3">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the comments of the bank account validation history to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[ChangeQueueStatus QueueRecord QueueRecord StatusName <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A4">
+          <ExpressionDefinition>
+            <Text><![CDATA[ set the is pending of the bank account to <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C1">
+        <Condition>
+          <Expression>
+            <Text><![CDATA[<an object> is one of <objects>]]></Text>
+            <Param><![CDATA[{ "מאומת" , "שיוך חשוד" , "לטיפול בהמשך" , "קשר חשוד עם הגבלה ישנה לבירור" , "שיוך חשוד מספק מידע" }]]></Param>
+          </Expression>
+          <Partition DefId="C2">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C3">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A1">
+                      <Expression>
+                        <Param><![CDATA["מבוטל"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A3">
+                      <Expression>
+                        <Param><![CDATA[the comment of 'QueueRecord']]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["טופל"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A4">
+                      <Expression>
+                        <Param><![CDATA[false]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[Set CompanyBankAccount Status]]></Data>
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[Change QueueStatus]]></Data>
+      <Data Name="Definitions(A3)#HeaderText"><![CDATA[Validation Comments]]></Data>
+      <Data Name="Definitions(A4)#HeaderText"><![CDATA[isPending ]]></Data>
+      <Data Name="Definitions(A4)#Width">75</Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[Queue Status]]></Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[CompanyBankAccount Not Deleted]]></Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[BankAccountValidation Exists]]></Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

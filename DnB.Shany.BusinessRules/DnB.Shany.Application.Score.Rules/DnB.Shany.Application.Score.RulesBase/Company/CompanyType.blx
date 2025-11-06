@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rules xmlns="http://schemas.ilog.com/Rules/7.0/RuleLanguage">
+  <Rule>
+    <Properties>
+      <Uuid xmlns="http://schemas.ilog.com/Rules/1.1/Properties">93544b2e-5d11-449a-87aa-8102dd7adc46</Uuid>
+      <Package xmlns="http://schemas.ilog.com/Rules/1.1/Properties">DnB.Shany.Application.Score.RulesBase.Company</Package>
+      <Name xmlns="http://schemas.ilog.com/Rules/1.1/Properties">CompanyType</Name>
+      <LastModificationAuthor xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</LastModificationAuthor>
+      <LastModificationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-28T17:14:27.2655052Z</LastModificationDate>
+      <CreationDate xmlns="http://schemas.ilog.com/Rules/1.1/Properties">2011-03-17T14:28:09.5221548Z</CreationDate>
+      <Author xmlns="http://schemas.ilog.com/Rules/1.1/Properties">adiy</Author>
+    </Properties>
+    <Body><![CDATA[if  all of the following conditions are true : 
+		- the company is not null
+		- the company score is not null
+		- the company is company classification type defined is true
+		- the company is trade in stock market defined is true
+		- (
+				(the company classification type of the company is one of {the PickList Key for entityType "Company" and field  
+			 			"CompanyClassificationType" when the Value of the field is "ציבורית", the PickList Key for entityType "Company" and field  
+						 "CompanyClassificationType" when the Value of the field is "פרטית" })
+			or ( the trade in stock market of the company is the PickList Key for entityType "Company" and field "TradeInStockMarket" when the Value of 				the field is "כן"  )
+			)
+then 
+AddGradeToCompany ( SectionKey= "CompanyClassificationType" , Company= the company , CompanyScore=  the company score , NewGrade= 38 , ShanyScoreGradeResult= ShanyScoreGradeResult ) ;]]></Body>
+  </Rule>
+</Rules>

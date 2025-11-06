@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<Project Guid="c9d57b01-fa61-4874-8c84-bc4cce55e72d" SccAuxPath="SAK" SccLocalPath="SAK" SccProjectName="SAK" SccProvider="SAK" xmlns="http://www.ilog.com/rules/visual_studio/7.0">
+  <Properties AssemblyName="DnB.Shany.BusinessRules.Validation" RulesetNamespace="" DefaultPackage="DnB.Shany.BusinessRules.Validation" RulesetName="ShanyRulesValidation" OutputType="ClassLibrary" PreBuildEvent="" PostBuildEvent="" RunPostBuildEvent="OnBuildSuccessful" AssemblyInfoTitle="" AssemblyInfoDescription="" AssemblyInfoConfiguration="" AssemblyInfoCompany="" AssemblyInfoProduct="" AssemblyInfoCopyright="" AssemblyInfoTrademark="" AssemblyInfoCulture="" AssemblyInfoVersion="1.0.0.0" AssemblyInfoDelaySign="False" AssemblyInfoKeyFile="..\..\Dnb.Shany.Core\Dnb.Shany.Core.Security\ShanyKey.snk" AssemblyInfoKeyName="">
+    <Build>
+      <Config Name="Debug" ExtractorPath="" DebugSymbols="True" TreatWarningsAsErrors="False" EmbedRuleProperties="True" />
+      <Config Name="Release" ExtractorPath="" DebugSymbols="False" TreatWarningsAsErrors="False" EmbedRuleProperties="True" />
+    </Build>
+    <RulesetParameters>
+      <RulesetParameter Name="pIsValid" Type="System.Boolean" Mode="Out" />
+      <RulesetParameter Name="pShanyValidationResult" Type="DnB.Shany.Core.BusinessEntities.ShanyValidationResult" Mode="InOut" />
+    </RulesetParameters>
+    <SynchronizationParameters>
+      <Section name="Project.General.Category">
+        <Parameter name="NewRuleFile" value="" />
+        <Parameter name="FactoryName" value="" />
+        <Parameter name="PublishingLanguage" value="en-US" />
+      </Section>
+      <Section name="JavaRuleTeamServer">
+        <Parameter name="TeamServerURL" value="" />
+        <Parameter name="DataSource" value="" />
+        <Parameter name="ProjectName" value="" />
+      </Section>
+      <Section name="FileSystemTeamServer">
+        <Parameter name="Directory" value="" />
+      </Section>
+      <Section name="WindowsSharePointTeamServer">
+        <Parameter name="SiteURL" value="" />
+        <Parameter name="DocumentLibrary" value="" />
+      </Section>
+    </SynchronizationParameters>
+  </Properties>
+  <References>
+    <Reference Name="DnB.Shany.BusinessRules.Bom.Validation" AssemblyName="DnB.Shany.BusinessRules.Bom.Validation" Project="fcff81a6-10bc-4d23-af87-8189a482554f" Private="True" />
+  </References>
+  <Files>
+    <File Path="Company\Company.blx" BuildAction="Compile" />
+    <File Path="Company\Company.rfx" BuildAction="Compile" />
+    <File Path="CompanyActivity\CompanyActivity.blx" BuildAction="Compile" />
+    <File Path="CompanyActivity\CompanyActivity.rfx" BuildAction="Compile" />
+    <File Path="CompanySic\CompanySic.blx" BuildAction="Compile" />
+    <File Path="CompanySic\CompanySic.rfx" BuildAction="Compile" />
+    <File Path="EmployeesStatistics\EmployeesStatistics.blx" BuildAction="Compile" />
+    <File Path="EmployeesStatistics\EmployeesStatistics.rfx" BuildAction="Compile" />
+    <File Path="Project\Project.dtx" BuildAction="Compile" />
+    <File Path="Project\Project.rfx" BuildAction="Compile" />
+    <File Path="Project\ProjectDates.dtx" BuildAction="Compile" />
+    <File Path="Properties\AssemblyInfo.cs" BuildAction="Content" />
+    <File Path="RepresentedCompany\RepresentedCompany.blx" BuildAction="Compile" />
+    <File Path="RepresentedCompany\RepresentedCompany.rfx" BuildAction="Compile" />
+    <File Path="Turnovers\Turnovers.blx" BuildAction="Compile" />
+    <File Path="Turnovers\Turnovers.rfx" BuildAction="Compile" />
+  </Files>
+</Project>

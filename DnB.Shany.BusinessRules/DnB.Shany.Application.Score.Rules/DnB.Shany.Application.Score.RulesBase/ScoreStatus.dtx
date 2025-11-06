@@ -1,0 +1,321 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.Score.RulesBase</brprop:Package>
+    <brprop:LastModificationAuthor>omerm</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2021-04-13T09:00:18.7103745Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2012-10-30T15:49:57.5522781Z</brprop:CreationDate>
+    <brprop:Author>adiy</brprop:Author>
+    <brprop:Name>ScoreStatus</brprop:Name>
+    <brprop:Uuid>14eaac33-5a43-42cf-a2b6-38f31e533788</brprop:Uuid>
+  </Properties>
+  <Body>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C1">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[ the company is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C7">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company is company type defined is true is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C8">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the company type of the company is <an object>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the primary status of the company is  one of <objects>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[ the company  is inquiry status defined is <an object>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C6">
+          <Properties>
+            <Property Name="Check.Overlap">false</Property>
+            <Property Name="Check.Gap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the inquiry status of the company is one of {the PickList Key for entityType "Company" and field "InquiryStatus" when the Value of the field is "פעיל",the PickList Key for entityType "Company" and field "InquiryStatus" when the Value of the field is "פעילה בכינוס נכסים",the PickList Key for entityType "Company" and field "InquiryStatus" when the Value of the field is "פעילה תחת מפרק",the PickList Key for entityType "Company" and field "InquiryStatus" when the Value of the field is "חשוד כלא פעיל", the PickList Key for entityType "Company" and field "InquiryStatus" when the Value of the field is "שגוי" , the PickList Key for entityType "Company" and field "InquiryStatus" when the Value of the field is "אין תשובה", the PickList Key for entityType "Company" and field "InquiryStatus" when the Value of the field is "בשלבי הפסקת פעילות" } is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C5">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[ the company   is guardian status defined is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the guardian status of  the company  is one of { the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "ביטול צו פש\"ר/כינוס" , the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "ביטול צו פש\"ר" , the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "ביטול צו כינוס" , the PickList Key for entityType "Company" and field "GuardianStatus" when the Value of the field is "ביטול צו פירוק" , 0 } is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A1">
+          <ExpressionDefinition>
+            <Text><![CDATA[set the score status of the company  to the PickList Key for entityType "Company" and field "ScoreStatus" when the Value of the field is <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[set Teststr to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C1">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C7">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C8">
+                <Condition>
+                  <Expression />
+                  <Partition DefId="C2">
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[{ the PickList Key for entityType "Company" and field "PrimaryStatus" when the Value of the field is "לא פעיל" }]]></Param>
+                      </Expression>
+                      <Partition DefId="C3">
+                        <Condition>
+                          <Expression />
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression />
+                              <Partition DefId="C5">
+                                <Condition>
+                                  <Expression />
+                                  <Partition DefId="C4">
+                                    <Condition>
+                                      <Expression />
+                                      <ActionSet>
+                                        <Action DefId="A1">
+                                          <Expression>
+                                            <Param><![CDATA["לא פעיל"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                        <Action DefId="A2">
+                                          <Expression>
+                                            <Param><![CDATA["Not Active"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                    <Condition>
+                      <Expression>
+                        <Param><![CDATA[{ the PickList Key for entityType "Company" and field "PrimaryStatus" when the Value of the field is "פעיל" , the PickList Key for entityType "Company" and field "PrimaryStatus" when the Value of the field is "ללא סטאטוס משפטי" }]]></Param>
+                      </Expression>
+                      <Partition DefId="C3">
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[false]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression />
+                              <Partition DefId="C5">
+                                <Condition>
+                                  <Expression />
+                                  <Partition DefId="C4">
+                                    <Condition>
+                                      <Expression />
+                                      <ActionSet>
+                                        <Action DefId="A1">
+                                          <Expression>
+                                            <Param><![CDATA["פעיל"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                        <Action DefId="A2">
+                                          <Expression>
+                                            <Param><![CDATA["Active"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                        <Condition>
+                          <Expression>
+                            <Param><![CDATA[true]]></Param>
+                          </Expression>
+                          <Partition DefId="C6">
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[false]]></Param>
+                              </Expression>
+                              <Partition DefId="C5">
+                                <Condition>
+                                  <Expression />
+                                  <Partition DefId="C4">
+                                    <Condition>
+                                      <Expression />
+                                      <ActionSet>
+                                        <Action DefId="A1">
+                                          <Expression>
+                                            <Param><![CDATA["לא פעיל"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                        <Action DefId="A2">
+                                          <Expression>
+                                            <Param><![CDATA["Not Active"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                            <Condition>
+                              <Expression>
+                                <Param><![CDATA[true]]></Param>
+                              </Expression>
+                              <Partition DefId="C5">
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[true]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C4">
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[false]]></Param>
+                                      </Expression>
+                                      <ActionSet>
+                                        <Action DefId="A1">
+                                          <Expression>
+                                            <Param><![CDATA["פעיל"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                        <Action DefId="A2">
+                                          <Expression>
+                                            <Param><![CDATA["Active"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                    <Condition>
+                                      <Expression>
+                                        <Param><![CDATA[true]]></Param>
+                                      </Expression>
+                                      <ActionSet>
+                                        <Action DefId="A1">
+                                          <Expression>
+                                            <Param><![CDATA["פעיל"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                        <Action DefId="A2">
+                                          <Expression>
+                                            <Param><![CDATA["Active"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                                <Condition>
+                                  <Expression>
+                                    <Param><![CDATA[false]]></Param>
+                                  </Expression>
+                                  <Partition DefId="C4">
+                                    <Condition>
+                                      <Expression />
+                                      <ActionSet>
+                                        <Action DefId="A1">
+                                          <Expression>
+                                            <Param><![CDATA["פעיל"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                        <Action DefId="A2">
+                                          <Expression>
+                                            <Param><![CDATA["Active"]]></Param>
+                                          </Expression>
+                                        </Action>
+                                      </ActionSet>
+                                    </Condition>
+                                  </Partition>
+                                </Condition>
+                              </Partition>
+                            </Condition>
+                          </Partition>
+                        </Condition>
+                      </Partition>
+                    </Condition>
+                  </Partition>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A1)#HeaderText"><![CDATA[Set ScoreStatus]]></Data>
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[Teststr]]></Data>
+      <Data Name="Definitions(C1)#HeaderText"><![CDATA[Company Exists]]></Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[Check PrimaryStatus ]]></Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[inquiry status is not null]]></Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[the guardian status]]></Data>
+      <Data Name="Definitions(C4)#Width">119</Data>
+      <Data Name="Definitions(C5)#HeaderText"><![CDATA[Check GuardianStatus ]]></Data>
+      <Data Name="Definitions(C6)#HeaderText"><![CDATA[Check InquiryStatus ]]></Data>
+      <Data Name="Definitions(C6)#Width">122</Data>
+      <Data Name="Definitions(C7)#HeaderText"><![CDATA[CompanyType Exists]]></Data>
+      <Data Name="Definitions(C8)#HeaderText"><![CDATA[Company Type]]></Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>

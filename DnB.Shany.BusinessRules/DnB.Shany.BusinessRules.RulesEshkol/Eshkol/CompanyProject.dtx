@@ -1,0 +1,291 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DecisionTable xmlns="http://schemas.ilog.com/Rules/7.0/DecisionTable">
+  <Properties xmlns:brprop="http://schemas.ilog.com/Rules/1.1/Properties">
+    <brprop:Package>DnB.Shany.BusinessRules.RulesEshkol.Eshkol</brprop:Package>
+    <brprop:LastModificationAuthor>Administrator</brprop:LastModificationAuthor>
+    <brprop:LastModificationDate>2021-06-06T16:06:30.9884549Z</brprop:LastModificationDate>
+    <brprop:CreationDate>2010-04-26T09:31:28.7327319Z</brprop:CreationDate>
+    <brprop:Author>rane</brprop:Author>
+    <brprop:Name>CompanyProject</brprop:Name>
+    <brprop:Uuid>cef3ce77-fc17-4985-acd3-7244d4711ef2</brprop:Uuid>
+    <Locale xmlns="http://schemas.ilog.com/Rules/1.1/Properties">en_US</Locale>
+  </Properties>
+  <Body>
+    <Properties>
+      <Property Name="Check.Gap">false</Property>
+      <Property Name="Check.Overlap">false</Property>
+    </Properties>
+    <Structure>
+      <ConditionDefinitions>
+        <ConditionDefinition Id="C2">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the before of the company project relationship before after entity pair is not null is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C3">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the classifications count of <a company project relationship> is 1 is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+        <ConditionDefinition Id="C4">
+          <Properties>
+            <Property Name="Check.Gap">false</Property>
+            <Property Name="Check.Overlap">false</Property>
+          </Properties>
+          <ExpressionDefinition>
+            <Text><![CDATA[the classifications count of <a company project relationship> is more than 1 is <a boolean>]]></Text>
+          </ExpressionDefinition>
+        </ConditionDefinition>
+      </ConditionDefinitions>
+      <ActionDefinitions>
+        <ActionDefinition Id="A4">
+          <ExpressionDefinition>
+            <Text><![CDATA[Send the news item received in 'NewsItemCreationParameters' with the Template Name <a string> , Title <a string> , Status <a status> , Item Origin <an item origin> , Destination <a destination> , Summary <a string> , Essential <an essential> , Essential Type <an essential type> , Article summary <a string> , Main chapter name <a string> , Main chapter section <a string> , SummaryA <a string> , SummaryB <a summary B> , Relate it to the company of 'NewsItemCreationParameters']]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A3">
+          <ExpressionDefinition>
+            <Text><![CDATA[Send the after of the company project relationship before after entity pair to queue <a string> with userName : <a string> , priority : <a number> , status Name <a string> with 'QueueRecord' received]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+        <ActionDefinition Id="A2">
+          <ExpressionDefinition>
+            <Text><![CDATA[set Teststr to <a string>]]></Text>
+          </ExpressionDefinition>
+        </ActionDefinition>
+      </ActionDefinitions>
+    </Structure>
+    <Contents>
+      <Partition DefId="C2">
+        <Condition>
+          <Expression>
+            <Param><![CDATA[true]]></Param>
+          </Expression>
+          <Partition DefId="C3">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[the before of the company project relationship before after entity pair]]></Param>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C4">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[the before of the company project relationship before after entity pair]]></Param>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A4">
+                      <Expression>
+                        <Param><![CDATA["InfoUpdateProjectSingle"]]></Param>
+                        <Param><![CDATA["שינוי בפרויקט של חברה"]]></Param>
+                        <Param><![CDATA[Status_Auto]]></Param>
+                        <Param><![CDATA[ItemOrigin_EshkolMeyda]]></Param>
+                        <Param><![CDATA[Destination_External]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[Essential_LessEssential]]></Param>
+                        <Param><![CDATA[EssentialType_Positive]]></Param>
+                        <Param><![CDATA["הרחבת פעילות ביצוע פרויקט"]]></Param>
+                        <Param><![CDATA["פעילות"]]></Param>
+                        <Param><![CDATA["פרויקטים עיקריים"]]></Param>
+                        <Param><![CDATA["הרחבת פעילות"]]></Param>
+                        <Param><![CDATA[SummaryB_CarryingOutOfProject]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["1"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+              </Partition>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[the before of the company project relationship before after entity pair]]></Param>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C4">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[the before of the company project relationship before after entity pair]]></Param>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A4">
+                      <Expression>
+                        <Param><![CDATA["InfoUpdateProjectMulti"]]></Param>
+                        <Param><![CDATA["שינוי בפרויקט של חברה"]]></Param>
+                        <Param><![CDATA[Status_Auto]]></Param>
+                        <Param><![CDATA[ItemOrigin_EshkolMeyda]]></Param>
+                        <Param><![CDATA[Destination_External]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[Essential_LessEssential]]></Param>
+                        <Param><![CDATA[EssentialType_Positive]]></Param>
+                        <Param><![CDATA["הרחבת פעילות ביצוע פרויקט"]]></Param>
+                        <Param><![CDATA["פעילות"]]></Param>
+                        <Param><![CDATA["פרויקטים עיקריים"]]></Param>
+                        <Param><![CDATA["הרחבת פעילות"]]></Param>
+                        <Param><![CDATA[SummaryB_CarryingOutOfProject]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["2"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+        <Condition>
+          <Expression>
+            <Param><![CDATA[false]]></Param>
+          </Expression>
+          <Partition DefId="C3">
+            <Condition>
+              <Expression>
+                <Param><![CDATA[the after of the company project relationship before after entity pair]]></Param>
+                <Param><![CDATA[true]]></Param>
+              </Expression>
+              <Partition DefId="C4">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[the after of the company project relationship before after entity pair]]></Param>
+                    <Param><![CDATA[false]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A4">
+                      <Expression>
+                        <Param><![CDATA["InfoNewProjectSingle"]]></Param>
+                        <Param><![CDATA["ביצוע פרויקט של חברה"]]></Param>
+                        <Param><![CDATA[Status_Auto]]></Param>
+                        <Param><![CDATA[ItemOrigin_EshkolMeyda]]></Param>
+                        <Param><![CDATA[Destination_External]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[Essential_LessEssential]]></Param>
+                        <Param><![CDATA[EssentialType_Positive]]></Param>
+                        <Param><![CDATA["הרחבת פעילות ביצוע פרויקט"]]></Param>
+                        <Param><![CDATA["פעילות"]]></Param>
+                        <Param><![CDATA["פרויקטים עיקריים"]]></Param>
+                        <Param><![CDATA["הרחבת פעילות"]]></Param>
+                        <Param><![CDATA[SummaryB_CarryingOutOfProject]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A3">
+                      <Expression>
+                        <Param><![CDATA["EshkolQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[0]]></Param>
+                        <Param><![CDATA["לטיפול"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["3"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+              </Partition>
+            </Condition>
+            <Condition>
+              <Expression>
+                <Param><![CDATA[the after of the company project relationship before after entity pair]]></Param>
+                <Param><![CDATA[false]]></Param>
+              </Expression>
+              <Partition DefId="C4">
+                <Condition>
+                  <Expression>
+                    <Param><![CDATA[the after of the company project relationship before after entity pair]]></Param>
+                    <Param><![CDATA[true]]></Param>
+                  </Expression>
+                  <ActionSet>
+                    <Action DefId="A4">
+                      <Expression>
+                        <Param><![CDATA["InfoNewProjectMulti"]]></Param>
+                        <Param><![CDATA["ביצוע פרויקט של חברה"]]></Param>
+                        <Param><![CDATA[Status_Auto]]></Param>
+                        <Param><![CDATA[ItemOrigin_EshkolMeyda]]></Param>
+                        <Param><![CDATA[Destination_External]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[Essential_LessEssential]]></Param>
+                        <Param><![CDATA[EssentialType_Positive]]></Param>
+                        <Param><![CDATA["הרחבת פעילות ביצוע פרויקט"]]></Param>
+                        <Param><![CDATA["פעילות"]]></Param>
+                        <Param><![CDATA["פרויקטים עיקריים"]]></Param>
+                        <Param><![CDATA["הרחבת פעילות"]]></Param>
+                        <Param><![CDATA[SummaryB_CarryingOutOfProject]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A3">
+                      <Expression>
+                        <Param><![CDATA["EshkolQueue"]]></Param>
+                        <Param><![CDATA[""]]></Param>
+                        <Param><![CDATA[0]]></Param>
+                        <Param><![CDATA["לטיפול"]]></Param>
+                      </Expression>
+                    </Action>
+                    <Action DefId="A2">
+                      <Expression>
+                        <Param><![CDATA["4"]]></Param>
+                      </Expression>
+                    </Action>
+                  </ActionSet>
+                </Condition>
+              </Partition>
+            </Condition>
+          </Partition>
+        </Condition>
+      </Partition>
+    </Contents>
+  </Body>
+  <Resources DefaultLocale="en_US">
+    <ResourceSet Locale="en_US">
+      <Data Name="Definitions(A2)#HeaderText"><![CDATA[Set Test String]]></Data>
+      <Data Name="Definitions(A2)#TextAlign">Center</Data>
+      <Data Name="Definitions(A3)#HeaderText"><![CDATA[העלה לתור עבודה]]></Data>
+      <Data Name="Definitions(A3)#TextAlign">Center</Data>
+      <Data Name="Definitions(A3)#Width">407</Data>
+      <Data Name="Definitions(A3)[0]#HeaderText"><![CDATA[Queue name]]></Data>
+      <Data Name="Definitions(A3)[1]#HeaderText"><![CDATA[User name]]></Data>
+      <Data Name="Definitions(A3)[2]#HeaderText"><![CDATA[Priority]]></Data>
+      <Data Name="Definitions(A3)[3]#HeaderText"><![CDATA[Status]]></Data>
+      <Data Name="Definitions(A4)#HeaderText"><![CDATA[הכן ושלח ידיעה]]></Data>
+      <Data Name="Definitions(A4)#Width">664</Data>
+      <Data Name="Definitions(A4)[0]#HeaderText"><![CDATA[template name]]></Data>
+      <Data Name="Definitions(A4)[1]#HeaderText"><![CDATA[Tilte]]></Data>
+      <Data Name="Definitions(A4)[10]#HeaderText"><![CDATA[chapter section]]></Data>
+      <Data Name="Definitions(A4)[11]#HeaderText"><![CDATA[SummaryA]]></Data>
+      <Data Name="Definitions(A4)[12]#HeaderText"><![CDATA[SummaryB]]></Data>
+      <Data Name="Definitions(A4)[2]#HeaderText"><![CDATA[status]]></Data>
+      <Data Name="Definitions(A4)[3]#HeaderText"><![CDATA[an item origin]]></Data>
+      <Data Name="Definitions(A4)[4]#HeaderText"><![CDATA[a destination]]></Data>
+      <Data Name="Definitions(A4)[5]#HeaderText"><![CDATA[Summary]]></Data>
+      <Data Name="Definitions(A4)[6]#HeaderText"><![CDATA[an essential]]></Data>
+      <Data Name="Definitions(A4)[7]#HeaderText"><![CDATA[an essential type]]></Data>
+      <Data Name="Definitions(A4)[8]#HeaderText"><![CDATA[Article Summary]]></Data>
+      <Data Name="Definitions(A4)[9]#HeaderText"><![CDATA[chapter name]]></Data>
+      <Data Name="Definitions(C2)#HeaderText"><![CDATA[קשר חברה פרויקט קיים]]></Data>
+      <Data Name="Definitions(C2)#TextAlign">Center</Data>
+      <Data Name="Definitions(C3)#HeaderText"><![CDATA[classifications count  = 1]]></Data>
+      <Data Name="Definitions(C3)#TextAlign">Center</Data>
+      <Data Name="Definitions(C3)[0]#HeaderText"><![CDATA[a company project relationship]]></Data>
+      <Data Name="Definitions(C3)[1]#HeaderText"><![CDATA[a boolean]]></Data>
+      <Data Name="Definitions(C4)#HeaderText"><![CDATA[classifications count  > 1]]></Data>
+      <Data Name="Definitions(C4)#TextAlign">Center</Data>
+      <Data Name="Definitions(C4)[0]#HeaderText"><![CDATA[a company project relationship]]></Data>
+      <Data Name="Definitions(C4)[1]#HeaderText"><![CDATA[a boolean]]></Data>
+    </ResourceSet>
+  </Resources>
+</DecisionTable>
